@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Resrvus</title>
+<style>
+@font-face{font-family:ID;src:url(fonts/InterDisplay-Light.otf);font-weight:300}
+@font-face{font-family:ID;src:url(fonts/InterDisplay-Regular.otf);font-weight:400}
+@font-face{font-family:ID;src:url(fonts/InterDisplay-Medium.otf);font-weight:500}
+@font-face{font-family:ID;src:url(fonts/InterDisplay-SemiBold.otf);font-weight:600}
+@font-face{font-family:ID;src:url(fonts/InterDisplay-Bold.otf);font-weight:700}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#ov{position:absolute;inset:0;font-family:ID,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;pointer-events:none}
+.blk{position:absolute;opacity:0}
+.a{display:block;opacity:0;will-change:transform,opacity,filter}
+.kick{font-size:21px;font-weight:600;letter-spacing:.38em;color:#7fe0ff;text-transform:uppercase;display:flex;align-items:center;gap:18px}
+.kick i{display:inline-block;width:44px;height:2px;background:linear-gradient(90deg,#3fb6ff,#7fffd0);border-radius:2px}
+h1{margin:22px 0 0;font-weight:600;font-size:68px;line-height:1.06;letter-spacing:-.022em}
+h2{margin:14px 0 0;font-weight:700;font-size:104px;line-height:1;letter-spacing:-.035em}
+p.sub{margin:26px 0 0;font-weight:300;font-size:34px;line-height:1.3;color:rgba(225,238,255,.78);letter-spacing:-.005em}
+.num{font-size:22px;font-weight:500;letter-spacing:.3em;color:#7fe0ff}
+.num b{color:rgba(255,255,255,.35);font-weight:400}
+#brand{left:0;right:0;top:640px;text-align:center}
+#word{font-size:128px;font-weight:700;letter-spacing:.26em;margin-left:.26em;line-height:1}
+#word span{display:inline-block;opacity:0}
+#tag{margin-top:34px;font-size:44px;font-weight:300;letter-spacing:.01em;color:rgba(232,242,255,.92)}
+#tag b{font-weight:600;color:#fff}
+#url{margin-top:40px;font-size:22px;font-weight:500;letter-spacing:.32em;color:#7fe0ff}
+.grad{background:linear-gradient(92deg,#ffffff 30%,#9fe7ff 70%,#7dffc4);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ov">
+ <div class="blk" id="t_intro" style="left:150px;top:380px">
+  <div class="a kick" data-in="6.75"><i></i>Introducing Resrvus</div>
+  <h1><span class="a" data-in="6.95">The next generation</span><span class="a" data-in="7.08">of business management.</span></h1>
+  <p class="sub a" data-in="7.3" style="max-width:640px">Reservations, operations and an AI assistant — in one intelligent platform.</p>
+ </div>
+ <div class="blk" id="t_ind0" style="left:1080px;top:350px"><div class="a num" data-in="0.25">01 <b>/ 03</b></div><h2 class="a grad" data-in="0.35">Restaurants</h2><p class="sub a" data-in="0.55">Every table and every booking,<br>perfectly organized.</p></div>
+ <div class="blk" id="t_ind1" style="left:1080px;top:350px"><div class="a num" data-in="0.25">02 <b>/ 03</b></div><h2 class="a grad" data-in="0.35">Hotels</h2><p class="sub a" data-in="0.55">Rooms, stays and guests,<br>effortlessly managed.</p></div>
+ <div class="blk" id="t_ind2" style="left:1080px;top:350px"><div class="a num" data-in="0.25">03 <b>/ 03</b></div><h2 class="a grad" data-in="0.35">Beauty salons</h2><p class="sub a" data-in="0.55">Every appointment,<br>right on time.</p></div>
+ <div class="blk" id="t_ph0" style="left:150px;top:420px"><div class="a kick" data-in="0.3"><i></i>Smart reservations</div><h1><span class="a" data-in="0.45">Every booking,</span><span class="a" data-in="0.55">confirmed instantly.</span></h1></div>
+ <div class="blk" id="t_ph1" style="left:150px;top:420px"><div class="a kick" data-in="0.3"><i></i>Automated operations</div><h1><span class="a" data-in="0.45">Tables, schedules</span><span class="a" data-in="0.55">and arrivals — live.</span></h1></div>
+ <div class="blk" id="t_ph2" style="left:150px;top:420px"><div class="a kick" data-in="0.3"><i></i>AI assistant</div><h1><span class="a" data-in="0.45">Answers your customers,</span><span class="a" data-in="0.55">day and night.</span></h1></div>
+ <div class="blk" id="t_eco" style="left:0;right:0;top:880px;text-align:center"><div class="a kick" data-in="0.35" style="justify-content:center"><i></i>One ecosystem<i></i></div><h1 style="font-size:56px"><span class="a" data-in="0.55">Restaurants, hotels and salons — connected.</span></h1></div>
+ <div class="blk" id="brand"><div id="word"></div><div id="tag" class="a">One platform. <b>Smarter business.</b></div><div id="url" class="a">RESRVUS.COM</div></div>
+</div>
+<script type="module" src="film.js"></script>
+</body></html>
