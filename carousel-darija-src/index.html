@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:CA;src:url(fonts/cairo-arabic-400-normal.woff2);font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:CA;src:url(fonts/cairo-arabic-600-normal.woff2);font-weight:600;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:CA;src:url(fonts/cairo-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:CA;src:url(fonts/cairo-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:CA;src:url(fonts/cairo-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:CA;src:url(fonts/cairo-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-00FF}
+@font-face{font-family:CA;src:url(fonts/cairo-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF}
+@font-face{font-family:CA;src:url(fonts/cairo-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF}
+@font-face{font-family:KU;src:url(fonts/noto-kufi-arabic-arabic-800-normal.woff2);font-weight:800}
+@font-face{font-family:KU;src:url(fonts/noto-kufi-arabic-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:EMO;src:url(fonts/NotoColorEmoji.ttf)}
+:root{--bg:#060f29;--cyan:#2fd6f5;--blue:#2f7bff;--txt:#eef4ff;--mute:#9db0d6;--gold:#f2c46d}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{width:6480px;height:1350px;font-family:CA,EMO,sans-serif;color:var(--txt);direction:rtl}
+#wide{position:relative;width:6480px;height:1350px;overflow:hidden;
+  background:radial-gradient(1400px 900px at 50% 0%,#0f2a6b 0%,rgba(15,42,107,0) 70%),linear-gradient(180deg,#081639 0%,#060f29 60%,#040a1d 100%)}
+#zel{position:absolute;inset:0}
+.glow{position:absolute;border-radius:50%;filter:blur(110px)}
+.s{position:absolute;top:0;width:1080px;height:1350px;direction:rtl}
+.brand{position:absolute;right:80px;top:76px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px;letter-spacing:.14em;direction:ltr}
+.brand img{width:54px;height:54px;border-radius:14px}
+.pg{position:absolute;left:80px;top:86px;font-size:26px;font-weight:600;color:var(--mute);direction:ltr;letter-spacing:.06em}
+.tag{display:inline-block;font-weight:700;font-size:30px;color:var(--bg);background:linear-gradient(90deg,var(--cyan),#7de9ff);padding:6px 26px 10px;border-radius:999px}
+.h{font-family:KU,CA;font-weight:900;font-size:96px;line-height:1.35;margin:0}
+.h2{font-family:KU,CA;font-weight:900;font-size:82px;line-height:1.38;margin:0}
+.c{color:var(--cyan);text-shadow:0 0 30px rgba(47,214,245,.45)}
+.lead{font-size:36px;line-height:1.6;color:var(--mute);margin:0;font-weight:600}
+.card{position:absolute;border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+  border:1.5px solid rgba(125,220,255,.22);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.row{display:flex;align-items:center;gap:30px;padding:0 40px}
+.ic{width:96px;height:96px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:50px;background:rgba(47,214,245,.12);border:1px solid rgba(47,214,245,.3)}
+.t1{font-size:46px;font-weight:800;line-height:1.3}.t2{font-size:30px;color:var(--mute);font-weight:600;line-height:1.4}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:6px 26px 10px;font-size:28px;font-weight:700}
+.ok{background:rgba(52,211,130,.16);color:#5ff0a3;border:1px solid rgba(52,211,130,.4)}
+.up{background:rgba(47,214,245,.14);color:var(--cyan);border:1px solid rgba(47,214,245,.4)}
+.bub{position:absolute;padding:20px 34px 26px;border-radius:32px;font-size:34px;line-height:1.5;font-weight:600;max-width:640px}
+.me{left:80px;background:linear-gradient(135deg,#2f7bff,#22b8f0);color:#fff;border-bottom-left-radius:10px}
+.bot{right:80px;background:rgba(255,255,255,.1);border:1.5px solid rgba(125,220,255,.25);border-bottom-right-radius:10px}
+.swipe{position:absolute;bottom:96px;left:80px;font-size:30px;font-weight:700;color:var(--cyan);display:flex;align-items:center;gap:16px}
+.lat{direction:ltr;unicode-bidi:isolate}
+.note{font-size:24px;color:#6f82ab;font-weight:600}
+</style></head>
+<body><div id="wide">
+<svg id="zel" width="6480" height="1350">
+  <defs>
+    <pattern id="z" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#5fd8ff" stroke-width="1.3" stroke-opacity=".10">
+        <rect x="30" y="30" width="60" height="60"/>
+        <rect x="30" y="30" width="60" height="60" transform="rotate(45 60 60)"/>
+        <circle cx="60" cy="60" r="12"/>
+        <path d="M0 0 L30 30 M120 0 L90 30 M0 120 L30 90 M120 120 L90 90"/>
+      </g>
+    </pattern>
+    <radialGradient id="fade" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></radialGradient>
+    <mask id="m"><rect width="6480" height="1350" fill="url(#fade)"/></mask>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd6f5"/><stop offset="1" stop-color="#2f7bff" stop-opacity=".2"/></linearGradient>
+  </defs>
+  <rect width="6480" height="1350" fill="url(#z)" mask="url(#m)"/>
+  <!-- continuous gold thread across slides -->
+  <path d="M -20 1305 C 700 1275, 1300 1325, 2160 1295 S 3600 1270, 4320 1305 S 5800 1330, 6500 1300" fill="none" stroke="#f2c46d" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M -20 1322 C 700 1292, 1300 1342, 2160 1312 S 3600 1287, 4320 1322 S 5800 1347, 6500 1317" fill="none" stroke="#2fd6f5" stroke-opacity=".35" stroke-width="2"/>
+</svg>
+<div class="glow" style="left:180px;top:620px;width:700px;height:600px;background:rgba(47,123,255,.35)"></div>
+<div class="glow" style="left:5560px;top:120px;width:700px;height:600px;background:rgba(47,214,245,.25)"></div>
+<div class="glow" style="left:3280px;top:900px;width:500px;height:400px;background:rgba(47,123,255,.25)"></div>
+
+<!-- 1 COVER -->
+<div class="s" style="left:0">
+  <div class="brand"><img src="img/logo.png">RESRVUS</div><div class="pg">1/6</div>
+  <div style="position:absolute;right:80px;top:210px;width:920px">
+    <span class="tag">قريبا</span>
+    <p class="h" style="margin-top:26px">وقتك يستاهل<br><span class="c">شي حاجة أذكى.</span></p>
+  </div>
+  <svg style="position:absolute;left:250px;top:610px" width="580" height="640" viewBox="0 0 580 640">
+    <path d="M20 640 V300 C20 150 150 40 290 10 C430 40 560 150 560 300 V640" fill="rgba(47,214,245,.06)" stroke="url(#arch)" stroke-width="4"/>
+    <path d="M50 640 V305 C50 172 165 75 290 46 C415 75 530 172 530 305 V640" fill="none" stroke="#f2c46d" stroke-opacity=".5" stroke-width="2"/>
+  </svg>
+  <img src="img/robot.png" style="position:absolute;left:300px;top:760px;width:480px;filter:drop-shadow(0 0 40px rgba(47,214,245,.35)) drop-shadow(0 30px 40px rgba(0,0,0,.4))">
+  <div class="swipe">زيد شوف <span style="font-size:40px">←</span></div>
+</div>
+
+<!-- 2 CATEGORIES -->
+<div class="s" style="left:1080px">
+  <div class="brand"><img src="img/logo.png">RESRVUS</div><div class="pg">2/6</div>
+  <div style="position:absolute;right:80px;top:210px;width:920px">
+    <span class="tag">تطبيق واحد</span>
+    <p class="h2" style="margin-top:26px">كلشي اللي محتاج<br><span class="c">فبلاصة وحدة.</span></p>
+  </div>
+  <div class="card row" style="right:80px;top:660px;width:920px;height:170px"><div class="ic">🍽️</div><div><div class="t1">المطاعم</div><div class="t2">حجز الطابلة ديالك</div></div></div>
+  <div class="card row" style="right:80px;top:860px;width:920px;height:170px"><div class="ic">🏨</div><div><div class="t1">الأوطيلات</div><div class="t2">حجز الإقامة الجاية ديالك</div></div></div>
+  <div class="card row" style="right:80px;top:1060px;width:920px;height:170px"><div class="ic">💇‍♀️</div><div><div class="t1">صالونات التجميل</div><div class="t2">خود الموعد ديالك فالوقت اللي بغيتي</div></div></div>
+</div>
+
+<!-- 3 BOOKING -->
+<div class="s" style="left:2160px">
+  <div class="brand"><img src="img/logo.png">RESRVUS</div><div class="pg">3/6</div>
+  <div style="position:absolute;right:80px;top:210px;width:920px">
+    <span class="tag">حجز ساهل</span>
+    <p class="h2" style="margin-top:26px">الطابلة ديالك<br><span class="c">غير بشي كليكات.</span></p>
+  </div>
+  <div class="card" style="right:150px;top:660px;width:780px;height:560px;overflow:hidden">
+    <div style="height:240px;background:url(img/rest_pano.jpg) center/cover;border-bottom:1.5px solid rgba(125,220,255,.22)"></div>
+    <div style="padding:30px 44px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:44px;font-weight:800">الحجز تأكد</div>
+        <div style="width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#2bd47f,#18a65a);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(43,212,127,.5)">✓</div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:26px">
+        <span class="pill up">اليوم</span><span class="pill up lat">20:00</span><span class="pill up">2 أشخاص</span>
+      </div>
+      <div class="note" style="margin-top:28px">مثال توضيحي</div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 ASSISTANT -->
+<div class="s" style="left:3240px">
+  <div class="brand"><img src="img/logo.png">RESRVUS</div><div class="pg">4/6</div>
+  <div style="position:absolute;right:80px;top:210px;width:920px">
+    <span class="tag">المساعد ديالك</span>
+    <p class="h2" style="margin-top:26px">تعرّف على المساعد<br><span class="c">ديال الحجوزات.</span></p>
+  </div>
+  <div class="bub bot" style="top:650px">سلام! بغيت نريزيرفي ريسطو اليوم.</div>
+  <div class="bub me" style="top:780px">مرحبا! 😊 شحال من واحد؟</div>
+  <div class="bub bot" style="top:910px">جوج ديال الناس.</div>
+  <div class="bub me" style="top:1040px;max-width:560px">زوين! غادي نعاونك تلقى ريزيرفاسيون مناسبة.</div>
+  <img src="img/robot.png" style="position:absolute;right:60px;top:1010px;width:270px;filter:drop-shadow(0 0 30px rgba(47,214,245,.35))">
+</div>
+
+<!-- 5 MY BOOKINGS -->
+<div class="s" style="left:4320px">
+  <div class="brand"><img src="img/logo.png">RESRVUS</div><div class="pg">5/6</div>
+  <div style="position:absolute;right:80px;top:210px;width:920px">
+    <span class="tag">الحجوزات ديالي</span>
+    <p class="h2" style="margin-top:26px">تجربة وحدة.<br><span class="c">إمكانيات كثر.</span></p>
+  </div>
+  <div class="card row" style="right:80px;top:660px;width:920px;height:170px"><div class="ic">🍽️</div><div style="flex:1"><div class="t1">مطعم</div><div class="t2">طابلة لجوج</div></div><span class="pill ok">مأكد</span></div>
+  <div class="card row" style="right:80px;top:860px;width:920px;height:170px"><div class="ic">🏨</div><div style="flex:1"><div class="t1">أوطيل</div><div class="t2">جوج ليالي</div></div><span class="pill ok">مأكد</span></div>
+  <div class="card row" style="right:80px;top:1060px;width:920px;height:170px"><div class="ic">💇‍♀️</div><div style="flex:1"><div class="t1">صالون التجميل</div><div class="t2">قص و براشينغ</div></div><span class="pill up">جاي</span></div>
+</div>
+
+<!-- 6 FINALE -->
+<div class="s" style="left:5400px">
+  <div class="pg">6/6</div>
+  <svg style="position:absolute;left:290px;top:90px" width="500" height="560" viewBox="0 0 500 560">
+    <path d="M20 560 V260 C20 130 130 35 250 8 C370 35 480 130 480 260 V560" fill="rgba(47,214,245,.06)" stroke="url(#arch)" stroke-width="4"/>
+  </svg>
+  <img src="img/robot.png" style="position:absolute;left:340px;top:200px;width:400px;filter:drop-shadow(0 0 40px rgba(47,214,245,.35))">
+  <div style="position:absolute;left:0;width:1080px;top:660px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:22px;direction:ltr"><img src="img/logo.png" style="width:90px;height:90px;border-radius:24px;box-shadow:0 0 40px rgba(47,123,255,.5)"><span style="font-size:104px;font-weight:800;letter-spacing:.06em">RESRVUS</span></div>
+    <div style="font-size:42px;color:var(--mute);margin-top:14px;font-weight:600">الحجوزات ديالك… <span class="c" style="font-weight:800">بطريقة جديدة.</span></div>
+    <div style="font-family:KU;font-weight:900;font-size:120px;margin-top:40px;line-height:1.3" class="c">قريبا</div>
+    <div class="lat" style="font-size:26px;letter-spacing:.5em;color:var(--gold);font-weight:700;margin-top:4px">COMING SOON</div>
+    <div style="font-size:30px;color:var(--mute);margin-top:44px;font-weight:600">تابعنا باش تكون أول واحد يعرف.</div>
+  </div>
+</div>
+</div></body></html>
