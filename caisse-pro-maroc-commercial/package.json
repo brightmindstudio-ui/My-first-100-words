@@ -1,0 +1,30 @@
+{
+  "name": "caisse-pro-maroc-commercial",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "audio": "node scripts/gen-audio.mjs 68",
+    "render": "remotion render src/index.ts CaisseProMaroc renders/caisse-pro-maroc.mp4 --codec h264 --crf 18 --audio-bitrate 320k",
+    "still": "remotion still src/index.ts CaisseProMaroc",
+    "typecheck": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/noto-sans-arabic": "^5.3.1",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
