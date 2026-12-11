@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useVideoConfig } from "remotion";
+import { useSceneFrame } from "../animations/timeScale";
 import { ASSETS, COLORS } from "../data/brand";
 import { COPY } from "../data/script";
 import { ramp, soft, EASE_IN_OUT, mix } from "../animations/easing";
@@ -11,7 +12,7 @@ import { Sfx } from "../audio/Sfx";
 
 // SCENE 03 — The order lands on the touchscreen register.
 export const Scene03POS: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const { fps } = useVideoConfig();
 
   const img = soft(f, fps, 10, 20);

@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useVideoConfig } from "remotion";
+import { useSceneFrame } from "../animations/timeScale";
 import { ASSETS, COLORS } from "../data/brand";
 import { COPY } from "../data/script";
 import { inter } from "../fonts";
@@ -31,7 +32,7 @@ const ItemCard: React.FC<{ emoji: string; name: string; appear: number; added: n
 
 // SCENE 02 — The self-order kiosk (real product photo, untouched).
 export const Scene02Kiosk: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const { fps } = useVideoConfig();
 
   const enter = soft(f, fps, 16, 20);
@@ -87,7 +88,7 @@ export const Scene02Kiosk: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 60, right: 60, top: 1600, opacity: confirmed * (1 - cardsOut), transform: `translateY(${(1 - confirmed) * 80}px)` }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 1540, opacity: confirmed * (1 - cardsOut), transform: `translateY(${(1 - confirmed) * 80}px)` }}>
         <Notification tone="green" title="Borne self-order" text={COPY.kiosk.confirmed} check={ramp(f, 252, 16)} />
       </div>
 

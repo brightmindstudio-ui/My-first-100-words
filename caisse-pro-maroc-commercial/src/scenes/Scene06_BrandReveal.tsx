@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, staticFile, useVideoConfig } from "remotion";
+import { useSceneFrame } from "../animations/timeScale";
 import { ASSETS, COLORS, SITE } from "../data/brand";
 import { COPY } from "../data/script";
 import { inter, montserrat } from "../fonts";
@@ -8,7 +9,7 @@ import { Sfx } from "../audio/Sfx";
 
 // SCENE 06 — Brand reveal. The official logo is shown exactly as supplied, on pure white.
 export const Scene06BrandReveal: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const { fps } = useVideoConfig();
   const logo = soft(f, fps, 14, 22);
   const blur = interpolate(logo, [0, 1], [24, 0]);

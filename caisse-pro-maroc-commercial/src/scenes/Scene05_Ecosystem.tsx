@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useVideoConfig } from "remotion";
+import { useSceneFrame } from "../animations/timeScale";
 import { ASSETS, COLORS } from "../data/brand";
 import { COPY } from "../data/script";
 import { inter, montserrat } from "../fonts";
@@ -10,8 +11,8 @@ import { OrderToken } from "../components/OrderToken";
 import { Sfx } from "../audio/Sfx";
 
 const A: Bezier = [[245, 540], [245, 440], [740, 440], [740, 580]]; // kiosk → register
-const B: Bezier = [[740, 990], [740, 1090], [640, 1090], [640, 1200]]; // register → kitchen
-const C: Bezier = [[245, 1040], [245, 1120], [420, 1110], [420, 1200]]; // kiosk → kitchen
+const B: Bezier = [[740, 990], [740, 1070], [640, 1070], [640, 1150]]; // register → kitchen
+const C: Bezier = [[245, 1040], [245, 1100], [420, 1080], [420, 1150]]; // kiosk → kitchen
 
 const Label: React.FC<{ text: string; x: number; y: number; p: number }> = ({ text, x, y, p }) => (
   <div style={{
@@ -23,7 +24,7 @@ const Label: React.FC<{ text: string; x: number; y: number; p: number }> = ({ te
 
 // SCENE 05 — The reveal: three devices, one connected restaurant.
 export const Scene05Ecosystem: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const { fps } = useVideoConfig();
   const t1 = ramp(f, 12, 24), t2 = ramp(f, 30, 24);
   const k = soft(f, fps, 24, 18), p = soft(f, fps, 38, 18), d = soft(f, fps, 52, 18);
@@ -58,15 +59,15 @@ export const Scene05Ecosystem: React.FC = () => {
       <ProductShot src={ASSETS.pos} width={540} aspect={1152 / 864} radius={32}
         style={{ left: 470, top: 580, opacity: p, transform: `scale(${0.85 + p * 0.15})` }} />
       <ProductShot src={ASSETS.kds} width={800} aspect={1344 / 756} radius={32}
-        style={{ left: 140, top: 1200, opacity: d, transform: `scale(${0.85 + d * 0.15})` }} />
+        style={{ left: 140, top: 1150, opacity: d, transform: `scale(${0.85 + d * 0.15})` }} />
 
       <Label text={COPY.ecosystem.nodes[0]} x={245} y={1040} p={k} />
       <Label text={COPY.ecosystem.nodes[1]} x={740} y={985} p={p} />
-      <Label text={COPY.ecosystem.nodes[2]} x={540} y={1650} p={d} />
+      <Label text={COPY.ecosystem.nodes[2]} x={540} y={1597} p={d} />
 
       <OrderToken x={tokenPos[0]} y={tokenPos[1]} scale={0.7 * tokenVis} opacity={tokenVis} />
 
-      <div style={{ position: "absolute", top: 1740, width: "100%", display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", top: 1650, width: "100%", display: "flex", justifyContent: "center" }}>
         <div style={{
           display: "flex", alignItems: "center", gap: 16, padding: "20px 40px", borderRadius: 60, background: COLORS.navy,
           opacity: all, transform: `translateY(${(1 - all) * 40}px) scale(${0.9 + all * 0.1})`,

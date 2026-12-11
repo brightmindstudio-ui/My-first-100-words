@@ -1,7 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, staticFile } from "remotion";
 import { ASSETS } from "./data/brand";
-import { OVERLAP, SCENES, TOTAL_FRAMES, VO_OFFSET } from "./data/timeline";
+import { OVERLAP, SCENES, TOTAL_FRAMES, VO_END, VO_OFFSET } from "./data/timeline";
+import { TimeScale } from "./animations/timeScale";
+import { Watermark } from "./components/Watermark";
+import { Subtitles } from "./components/Subtitles";
 import { Background } from "./components/Background";
 import { SceneWrap } from "./components/SceneWrap";
 import { Scene01Hook } from "./scenes/Scene01_Hook";
@@ -12,7 +15,6 @@ import { Scene05Ecosystem } from "./scenes/Scene05_Ecosystem";
 import { Scene06BrandReveal } from "./scenes/Scene06_BrandReveal";
 import "./fonts";
 
-const VO_END = VO_OFFSET + Math.round(65.11 * 30);
 
 const list = [
   { key: "hook", C: Scene01Hook },
@@ -26,19 +28,24 @@ const list = [
 export const CaisseProCommercial: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#fff" }}>
     <Background />
+    <Watermark />
     {list.map(({ key, C }, i) => {
       const s = SCENES[key];
       const first = i === 0, last = i === list.length - 1;
       const from = first ? s.from : s.from - OVERLAP;
       return (
         <Sequence key={key} name={key} from={from} durationInFrames={s.to - from} premountFor={30}>
-          <SceneWrap first={first} last={last}><C /></SceneWrap>
+          <TimeScale k={s.design / (s.to - s.from)}>
+            <SceneWrap first={first} last={last}><C /></SceneWrap>
+          </TimeScale>
         </Sequence>
       );
     })}
 
+    <Subtitles />
+
     <Sequence from={VO_OFFSET} name="voice-over">
-      <Audio src={staticFile(ASSETS.voiceover)} volume={1} />
+      <Audio src={staticFile(ASSETS.voiceoverTight)} volume={1} />
     </Sequence>
     <Audio
       src={staticFile(ASSETS.music)}

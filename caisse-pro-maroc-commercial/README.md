@@ -1,12 +1,13 @@
 # Caisse Pro Maroc — "One order. Three destinations."
 
-Vertical commercial (1080×1920, 30 fps, 68 s), built with Remotion. The length follows the supplied Darija voice-over.
+Vertical commercial (1080×1920, 30 fps, ~49 s), built with Remotion. Voice-over pauses are removed and it is sped up 1.2× (pitch kept); the scenes follow it automatically. Logo watermark in the background and Darija subtitles throughout.
 
 ## Commands
 ```bash
 npm install
 npm run studio     # live preview
 npm run audio      # regenerate the music bed + SFX (made locally, no external service)
+python3 scripts/tighten-vo.py 1.2   # remove pauses + speed up the voice-over (change 1.2 for another speed)
 npm run render     # -> renders/caisse-pro-maroc.mp4
 ```
 If Chromium is somewhere else, set `REMOTION_BROWSER=/path/to/chrome-headless-shell`.
@@ -17,14 +18,7 @@ If Chromium is somewhere else, set `REMOTION_BROWSER=/path/to/chrome-headless-sh
 - `src/scenes/` — 01 Hook · 02 Kiosk · 03 POS · 04 KDS · 05 Ecosystem · 06 Brand reveal
 - `src/components/` — notification, order token, order card, connectors, glass panels
 
-## Timing (cut on the voice-over's pauses)
-| Scene | Time |
-|---|---|
-| 01 Hook | 0.0 – 10.2 s |
-| 02 Borne self-order | 10.2 – 25.9 s |
-| 03 Caisse tactile | 25.9 – 37.7 s |
-| 04 Écran cuisine KDS | 37.7 – 47.9 s |
-| 05 Écosystème | 47.9 – 58.1 s |
-| 06 Logo + tagline | 58.1 – 68.0 s |
-
-Edit `src/data/timeline.ts` to move the cuts.
+## Editing
+- Scene cuts and speed: `src/data/timeline.ts` (computed from `src/data/voMap.json`)
+- Subtitles: `src/data/subtitles.ts` (times in seconds of the original voice-over)
+- On-screen copy: `src/data/script.ts`

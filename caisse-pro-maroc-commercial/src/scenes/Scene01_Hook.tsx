@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useVideoConfig } from "remotion";
+import { useSceneFrame } from "../animations/timeScale";
 import { COLORS, ASSETS } from "../data/brand";
 import { COPY } from "../data/script";
 import { arabic, inter, montserrat } from "../fonts";
@@ -10,7 +11,7 @@ import { Sfx } from "../audio/Sfx";
 
 // SCENE 01 — The open loop: a notification, an unanswered question, the order becomes an object.
 export const Scene01Hook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const { fps } = useVideoConfig();
   const words = COPY.hook.question.split(" ");
 

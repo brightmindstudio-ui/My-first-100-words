@@ -16,6 +16,7 @@ export const ASSETS = {
   pos: "assets/products/pos-pack.jpg",
   kds: "assets/products/kds.jpg",
   voiceover: "assets/audio/voiceover.wav",
+  voiceoverTight: "assets/audio/voiceover_tight.wav", // pauses removed, 1.2x
   music: "assets/audio/music.wav",
   sfx: {
     ping: "assets/audio/ping.wav",

@@ -10,7 +10,7 @@ export const SceneWrap: React.FC<{ children: React.ReactNode; first?: boolean; l
   const outP = last ? 1 : interpolate(f, [durationInFrames - OVERLAP, durationInFrames], [1, 0], { extrapolateLeft: "clamp" });
   const p = Math.min(inP, outP);
   return (
-    <AbsoluteFill style={{ opacity: p, filter: p < 1 ? `blur(${(1 - p) * 14}px)` : undefined, transform: `scale(${1 + (1 - outP) * 0.04 + (1 - inP) * -0.03})` }}>
+    <AbsoluteFill style={{ opacity: p, filter: p < 1 ? `blur(${(1 - p) * 8}px)` : undefined, transform: `scale(${1 + (1 - outP) * 0.04 + (1 - inP) * -0.03})` }}>
       {children}
     </AbsoluteFill>
   );

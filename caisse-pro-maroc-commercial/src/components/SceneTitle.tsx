@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { useSceneFrame as useCurrentFrame } from "../animations/timeScale";
 import { COLORS } from "../data/brand";
 import { inter, montserrat } from "../fonts";
 import { ramp } from "../animations/easing";
