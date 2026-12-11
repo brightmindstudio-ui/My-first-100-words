@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Robot wave</title>
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(1400px 900px at 50% 38%,#ffffff 0%,#f6faff 45%,#e9f2fd 78%,#dfeafb 100%)}
+#floor{position:absolute;left:0;right:0;top:760px;bottom:0;
+  background:linear-gradient(180deg,rgba(214,228,248,0) 0%,rgba(214,228,248,.5) 55%,rgba(206,222,246,.75) 100%)}
+#haze{position:absolute;left:360px;top:120px;width:1200px;height:700px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));}
+.rig{position:absolute;left:0;top:0;width:1230px;height:1279px;transform-origin:0 0}
+.rig img,.rig .sh{position:absolute;left:0;top:0;width:1230px;height:1279px}
+.sh{pointer-events:none;mix-blend-mode:screen;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+#shadow{position:absolute;width:600px;height:80px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(40,70,130,.34),rgba(40,70,130,.14) 55%,rgba(40,70,130,0));filter:blur(6px)}
+#shadow2{position:absolute;width:340px;height:34px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(20,40,90,.38),rgba(20,40,90,0));filter:blur(3px)}
+#refl{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:.13;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 920px,#000 930px,transparent 1075px);
+  mask-image:linear-gradient(180deg,transparent 0,transparent 920px,#000 930px,transparent 1075px)}
+</style></head>
+<body>
+<div id="stage">
+  <div id="haze"></div>
+  <div id="floor"></div>
+  <div id="shadow"></div><div id="shadow2"></div>
+  <div id="refl"></div>
+  <div id="main"></div>
+</div>
+<script>
+const IMG='img/';
+const S=0.6;                 // robot scale (image px -> frame px)
+const FLOOR=920;              // y of contact line in frame
+const BOT=1272;               // image y of robot bottom
+function mk(tag,cls,parent){const e=document.createElement(tag);if(cls)e.className=cls;parent.appendChild(e);return e;}
+function buildRig(parent){
+  const r={};
+  r.root=mk('div','rig',parent);           // positioned + scaled + tilted
+  r.body=mk('div','rig',r.root);           // body lean (3D)
+  const part=(name,sheen)=>{const g=mk('div','rig',r.body);const i=mk('img','',g);i.src=IMG+name+'.png';
+     let s=null; if(sheen){s=mk('div','sh',g);s.style.webkitMaskImage=s.style.maskImage=`url(${IMG}${name}.png)`;}
+     return {g,s};};
+  r.base=part('base',true);
+  r.armL=part('armL',true);
+  r.head=part('head',true);
+  r.glow=mk('img','',r.head.g); r.glow.src=IMG+'eyeglow.png'; r.glow.style.mixBlendMode='screen';
+  r.armR=part('armR',true);
+  r.base.g.style.transformOrigin='615px 1272px';
+  r.head.g.style.transformOrigin='618px 712px';
+  r.armR.g.style.transformOrigin='900px 935px';
+  r.armL.g.style.transformOrigin='318px 1040px';
+  r.body.style.transformOrigin='615px 1272px';
+  return r;
+}
+const main=buildRig(document.getElementById('main'));
+const refl=buildRig(document.getElementById('refl'));
+// ---------- easing / helpers ----------
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ss=t=>{t=clamp(t);return t*t*(3-2*t)};
+const s5=t=>{t=clamp(t);return t*t*t*(t*(t*6-15)+10)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eoc=t=>1-Math.pow(1-clamp(t),3);
+const eo4=t=>1-Math.pow(1-clamp(t),4);
+const eic=t=>{t=clamp(t);return t*t*t};
+// damped spring impulse response starting at time t0: amplitude A, freq f(Hz), decay z(1/s)
+const spring=(t,t0,A,f,z)=>t<t0?0:A*Math.exp(-(t-t0)*z)*Math.sin(2*Math.PI*f*(t-t0));
+// keyframe track with smootherstep between keys: [[t,v],...]
+function track(keys,t){if(t<=keys[0][0])return keys[0][1];for(let i=1;i<keys.length;i++){if(t<=keys[i][0]){const [a,va]=keys[i-1],[b,vb]=keys[i];return lerp(va,vb,s5((t-a)/(b-a)));}}return keys[keys.length-1][1];}
+// ---------- the performance ----------
+function pose(t){
+  const p={};
+  // horizontal glide: from off-screen right, fast, decelerating hard into a sudden stop at 1.55s
+  const xStart=2420, xStop=905, xRest=960;
+  if(t<0.15) p.x=xStart;
+  else if(t<1.55){const u=seg(t,0.15,1.55); p.x=lerp(xStart,xStop,1-Math.pow(1-u,2.2));}
+  else { // after the stop it rocks back and settles at centre
+    p.x=lerp(xStop,xRest,eoc(seg(t,1.75,3.05))) + spring(t,1.55,-10,1.1,3.2);
+  }
+  // velocity-driven lean (leaning into the glide), then the stumble
+  const glideLean = t<1.55 ? lerp(4.5,7.5,ss(seg(t,0.15,1.2))) * (1-ss(seg(t,1.35,1.55))) : 0;   // + = top leans back (to the right) while sliding? no: lean into motion (left) -> negative
+  // forward stumble at the stop: body tips toward motion direction (left = negative rotate)
+  const tip = t<1.5?0: (-15.5*eoc(seg(t,1.5,1.86)))*(1-s5(seg(t,1.95,2.75)));
+  const wob = spring(t,2.25,4.2,1.35,3.4) + spring(t,1.62,-1.6,4.2,6);
+  p.rz = -glideLean*0.55 + tip + wob;                         // degrees, about bottom contact
+  // sideways teeter toward camera during stumble
+  p.rx = 7*ss(seg(t,1.5,1.85))*(1-ss(seg(t,2.0,2.75))) + spring(t,2.3,-2.2,1.3,3.5);
+  // facing: turned toward travel direction (screen-left), then turns to camera
+  p.ry = track([[0,-24],[1.5,-20],[2.4,-17],[3.25,-15],[3.95,0],[9,0]],t) + spring(t,3.95,1.6,1.6,4);
+  p.headRy = track([[0,-12],[3.05,-10],[3.65,0],[9,0]],t) + spring(t,3.65,2,1.8,4.5);  // head leads the turn (extra on top of body)
+  // head lag: during stop it keeps moving forward, then whips back
+  p.headRz = t<1.5?0: (-7*eoc(seg(t,1.55,1.85))*(1-ss(seg(t,1.85,2.35)))) + spring(t,2.15,5,1.7,3.6)
+     + 4.5*ss(seg(t,4.05,4.5))*(1-ss(seg(t,6.7,7.3)))   // friendly head tilt while waving
+     + Math.sin(2*Math.PI*0.6*(t-4.2))*1.2*ss(seg(t,4.3,5));
+  // right (waving) arm: trailing behind during glide, flails up at the stop, lowers on recovery, then waves
+  const flail = t<1.5?0: spring(t,1.56,-9,3.1,4.2);
+  const armBase = track([[0,24],[1.48,22],[1.72,-27],[2.15,-20],[2.75,12],[3.3,10],[4.0,-4],[9,-4]],t);
+  const waveEnv = ss(seg(t,4.0,4.35))*(1-ss(seg(t,6.15,6.7)));
+  const wave = Math.sin(2*Math.PI*1.65*(t-4.05))*13*waveEnv;
+  const idle = Math.sin(2*Math.PI*0.75*(t-6.3))*3.2*ss(seg(t,6.3,6.9));
+  p.armR = armBase + flail + wave + idle;
+  // left (fist) arm: swings forward/up to catch itself
+  p.armL = t<1.5?0: (-11*eoc(seg(t,1.52,1.8))*(1-s5(seg(t,1.95,2.7)))) + spring(t,2.2,3.0,1.6,3.8) + spring(t,1.6,-2,4.5,6);
+  // vertical: tiny hop on the happy moment + breathing bob
+  p.y = -12*Math.sin(Math.PI*seg(t,3.92,4.3)) + Math.sin(2*Math.PI*0.5*(t-4.4))*2.4*ss(seg(t,4.4,5.2))
+        + (t<1.55? Math.sin(2*Math.PI*1.4*t)*1.6*ss(seg(t,0.2,0.6)) : 0);   // hover jitter while gliding
+  p.sq = 1 - 0.025*Math.sin(Math.PI*seg(t,4.28,4.48)) ;                     // landing squash
+  p.glow = 0.12 + 0.55*Math.sin(Math.PI*seg(t,3.85,4.7)) + 0.08*Math.sin(2*Math.PI*0.8*t);
+  p.sheen = seg(t,0.3,7.2);
+  return p;
+}
+function applyRig(r,p,mirror){
+  const sx=S*(1-Math.abs(p.ry)/180*0.25);   // slight width compression when turned
+  const W=1230*S;
+  // root: place image so bottom-centre (615,BOT) lands on (p.x, FLOOR+p.y)
+  const tx=p.x-615*S, ty=FLOOR-BOT*S + (mirror? 0 : p.y);
+  if(!mirror){
+    r.root.style.transform=`translate(${tx}px,${ty}px) scale(${S})`;
+    r.body.style.transform=`perspective(2600px) rotateZ(${p.rz}deg) rotateX(${p.rx}deg) rotateY(${p.ry}deg) scale(${2-p.sq},${p.sq})`;
+  } else {
+    // reflection: flip vertically about the floor line
+    r.root.style.transform=`translate(${tx}px,${2*FLOOR-(FLOOR-BOT*S+p.y)}px) scale(${S},${-S})`;
+    r.body.style.transform=`perspective(2600px) rotateZ(${p.rz}deg) rotateX(${p.rx}deg) rotateY(${p.ry}deg) scale(${2-p.sq},${p.sq})`;
+  }
+  r.head.g.style.transform=`perspective(2200px) rotateZ(${p.headRz}deg) rotateY(${p.headRy}deg)`;
+  r.armR.g.style.transform=`rotateZ(${p.armR}deg)`;
+  r.armL.g.style.transform=`rotateZ(${p.armL}deg)`;
+  r.glow.style.opacity=clamp(p.glow,0,1);
+  // specular sweep across glossy shell (moves left->right over time)
+  const sp = -40 + 180*p.sheen;
+  const grad=`linear-gradient(105deg, rgba(255,255,255,0) ${sp-22}%, rgba(255,255,255,.28) ${sp-6}%, rgba(255,255,255,.42) ${sp}%, rgba(255,255,255,.28) ${sp+6}%, rgba(255,255,255,0) ${sp+22}%)`;
+  for(const k of ['base','head','armR','armL']) if(r[k].s) r[k].s.style.background=grad;
+}
+window.renderAt=function(t){
+  const p=pose(t);
+  applyRig(main,p,false);
+  applyRig(refl,p,true);
+  // contact shadows follow the body; widen/darken when grounded, offset with tilt
+  const lift = Math.max(0,-p.y);
+  const shx = p.x + p.rz*-3.2;
+  const sh=document.getElementById('shadow'), sh2=document.getElementById('shadow2');
+  const k = 1 - lift/60;
+  sh.style.transform=`translate(${shx-300}px,${FLOOR-38}px) scale(${k*(1+Math.abs(p.rz)/60)},${k})`; sh.style.opacity=0.9*k;
+  sh2.style.transform=`translate(${shx-170}px,${FLOOR-16}px) scale(${k},${k})`; sh2.style.opacity=k;
+};
+Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=r;i.onerror=r;}))).then(()=>{window.renderAt(0);window.READY=true;});
+</script>
+</body></html>
