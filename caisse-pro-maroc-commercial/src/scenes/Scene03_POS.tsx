@@ -9,18 +9,20 @@ import { ProductShot } from "../components/ProductShot";
 import { OrderCard } from "../components/OrderCard";
 import { OrderToken } from "../components/OrderToken";
 import { Sfx } from "../audio/Sfx";
+import { usePick } from "../animations/layout";
 
 // SCENE 03 — The order lands on the touchscreen register.
 export const Scene03POS: React.FC = () => {
   const f = useSceneFrame();
   const { fps } = useVideoConfig();
+  const pick = usePick();
 
   const img = soft(f, fps, 10, 20);
   const push = interpolate(f, [0, 360], [1, 1.05]);
 
   const tin = ramp(f, 8, 40, EASE_IN_OUT);
-  const tokenX = mix(tin, -100, 540);
-  const tokenY = mix(tin, 500, 1380) - Math.sin(tin * Math.PI) * 200;
+  const tokenX = mix(tin, -100, pick(540, 470));
+  const tokenY = mix(tin, 500, pick(1380, 640)) - Math.sin(tin * Math.PI) * 200;
   const absorb = ramp(f, 50, 14);
 
   const card = soft(f, fps, 54, 16);
@@ -28,8 +30,8 @@ export const Scene03POS: React.FC = () => {
   const done = ramp(f, 150, 18);
 
   const out = ramp(f, 300, 40, EASE_IN_OUT);
-  const tokenOutY = mix(out, 1500, 2100);
-  const tokenOutX = mix(out, 540, 900);
+  const tokenOutY = mix(out, pick(1500, 900), pick(2100, 1300));
+  const tokenOutX = mix(out, pick(540, 470), pick(900, 900));
 
   return (
     <AbsoluteFill>
@@ -40,18 +42,18 @@ export const Scene03POS: React.FC = () => {
 
       <SceneTitle index={COPY.pos.index} label={COPY.pos.label} title={COPY.pos.title} delay={12} />
 
-      <ProductShot src={ASSETS.pos} width={960} aspect={1152 / 864}
-        style={{ left: 60, top: 470, opacity: img, transform: `translateY(${(1 - img) * 120}px) scale(${push})` }} />
+      <ProductShot src={ASSETS.pos} width={pick(960, 900)} aspect={1152 / 864}
+        style={{ left: pick(60, 940), top: pick(470, 190), opacity: img, transform: `translateY(${(1 - img) * 120}px) scale(${push})` }} />
 
       <OrderCard
         title={COPY.pos.ticket} subtitle="Borne" rows={["1 × Burger", "1 × Frites"]} rowsP={rows}
         status={COPY.pos.received} statusDone={done}
-        style={{ position: "absolute", left: 110, right: 110, top: 1260, opacity: card * (1 - out), transform: `translateY(${(1 - card) * 60 + out * 40}px) scale(${0.94 + card * 0.06})` }}
+        style={{ position: "absolute", ...pick({ left: 110, right: 110, top: 1260 }, { left: 120, width: 700, top: 460 }), opacity: card * (1 - out), transform: `translateY(${(1 - card) * 60 + out * 40}px) scale(${0.94 + card * 0.06})` }}
       />
 
       {f < 66 ? <OrderToken x={tokenX} y={tokenY} scale={1 - absorb} opacity={1 - absorb} /> : null}
       {f > 296 ? <OrderToken x={tokenOutX} y={tokenOutY} scale={ramp(f, 296, 10)} /> : null}
-      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: `radial-gradient(circle at 50% 72%, ${COLORS.blue}22, transparent 30%)`, opacity: Math.sin(absorb * Math.PI) }} />
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: `radial-gradient(circle at ${pick("50% 72%", "25% 60%")}, ${COLORS.blue}22, transparent 30%)`, opacity: Math.sin(absorb * Math.PI) }} />
     </AbsoluteFill>
   );
 };

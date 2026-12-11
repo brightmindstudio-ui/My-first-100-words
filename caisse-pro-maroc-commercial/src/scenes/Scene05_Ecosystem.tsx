@@ -9,10 +9,16 @@ import { ProductShot } from "../components/ProductShot";
 import { BlueConnector, Bezier, bezierPoint } from "../components/BlueConnector";
 import { OrderToken } from "../components/OrderToken";
 import { Sfx } from "../audio/Sfx";
+import { usePick } from "../animations/layout";
 
-const A: Bezier = [[245, 540], [245, 440], [740, 440], [740, 580]]; // kiosk → register
-const B: Bezier = [[740, 990], [740, 1070], [640, 1070], [640, 1150]]; // register → kitchen
-const C: Bezier = [[245, 1040], [245, 1100], [420, 1080], [420, 1150]]; // kiosk → kitchen
+const VA: Bezier = [[245, 540], [245, 440], [740, 440], [740, 580]]; // kiosk → register
+const VB: Bezier = [[740, 990], [740, 1070], [640, 1070], [640, 1150]]; // register → kitchen
+const VC: Bezier = [[245, 1040], [245, 1100], [420, 1080], [420, 1150]]; // kiosk → kitchen
+
+// Landscape (16:9): the three devices side by side
+const LA: Bezier = [[425, 515], [500, 470], [530, 470], [600, 515]];
+const LB: Bezier = [[1105, 515], [1180, 470], [1210, 470], [1280, 515]];
+const LC: Bezier = [[280, 750], [280, 880], [1540, 880], [1540, 690]];
 
 const Label: React.FC<{ text: string; x: number; y: number; p: number }> = ({ text, x, y, p }) => (
   <div style={{
@@ -26,6 +32,8 @@ const Label: React.FC<{ text: string; x: number; y: number; p: number }> = ({ te
 export const Scene05Ecosystem: React.FC = () => {
   const f = useSceneFrame();
   const { fps } = useVideoConfig();
+  const pick = usePick();
+  const A = pick(VA, LA), B = pick(VB, LB), C = pick(VC, LC);
   const t1 = ramp(f, 12, 24), t2 = ramp(f, 30, 24);
   const k = soft(f, fps, 24, 18), p = soft(f, fps, 38, 18), d = soft(f, fps, 52, 18);
   const lA = ramp(f, 76, 34, EASE_IN_OUT), lB = ramp(f, 96, 34, EASE_IN_OUT), lC = ramp(f, 112, 34, EASE_IN_OUT);
@@ -45,7 +53,7 @@ export const Scene05Ecosystem: React.FC = () => {
       <Sfx at={174} src={ASSETS.sfx.ping} volume={0.3} />
       <Sfx at={212} src={ASSETS.sfx.success} volume={0.4} />
 
-      <div style={{ position: "absolute", top: 150, width: "100%", textAlign: "center", fontFamily: montserrat, fontWeight: 800, fontSize: 92, letterSpacing: -2, lineHeight: 1.08 }}>
+      <div style={{ position: "absolute", top: pick(150, 60), width: "100%", textAlign: "center", fontFamily: montserrat, fontWeight: 800, fontSize: pick(92, 72), display: pick("block", "flex"), justifyContent: "center", gap: 22, letterSpacing: -2, lineHeight: 1.08 }}>
         <div style={{ color: COLORS.navy, opacity: t1, transform: `translateY(${(1 - t1) * 30}px)`, filter: `blur(${(1 - t1) * 10}px)` }}>{COPY.ecosystem.title1}</div>
         <div style={{ color: COLORS.blue, opacity: t2, transform: `translateY(${(1 - t2) * 30}px)`, filter: `blur(${(1 - t2) * 10}px)` }}>{COPY.ecosystem.title2}</div>
       </div>
@@ -54,20 +62,20 @@ export const Scene05Ecosystem: React.FC = () => {
       <BlueConnector curve={B} progress={lB} />
       <BlueConnector curve={C} progress={lC} color={COLORS.green} />
 
-      <ProductShot src={ASSETS.kiosk} width={330} aspect={1664 / 2496} radius={32}
-        style={{ left: 80, top: 540, opacity: k, transform: `scale(${0.85 + k * 0.15})` }} />
-      <ProductShot src={ASSETS.pos} width={540} aspect={1152 / 864} radius={32}
-        style={{ left: 470, top: 580, opacity: p, transform: `scale(${0.85 + p * 0.15})` }} />
-      <ProductShot src={ASSETS.kds} width={800} aspect={1344 / 756} radius={32}
-        style={{ left: 140, top: 1150, opacity: d, transform: `scale(${0.85 + d * 0.15})` }} />
+      <ProductShot src={ASSETS.kiosk} width={pick(330, 280)} aspect={1664 / 2496} radius={32}
+        style={{ left: pick(80, 140), top: pick(540, 300), opacity: k, transform: `scale(${0.85 + k * 0.15})` }} />
+      <ProductShot src={ASSETS.pos} width={pick(540, 500)} aspect={1152 / 864} radius={32}
+        style={{ left: pick(470, 600), top: pick(580, 330), opacity: p, transform: `scale(${0.85 + p * 0.15})` }} />
+      <ProductShot src={ASSETS.kds} width={pick(800, 520)} aspect={1344 / 756} radius={32}
+        style={{ left: pick(140, 1280), top: pick(1150, 370), opacity: d, transform: `scale(${0.85 + d * 0.15})` }} />
 
-      <Label text={COPY.ecosystem.nodes[0]} x={245} y={1040} p={k} />
-      <Label text={COPY.ecosystem.nodes[1]} x={740} y={985} p={p} />
-      <Label text={COPY.ecosystem.nodes[2]} x={540} y={1597} p={d} />
+      <Label text={COPY.ecosystem.nodes[0]} x={pick(245, 280)} y={pick(1040, 720)} p={k} />
+      <Label text={COPY.ecosystem.nodes[1]} x={pick(740, 850)} y={pick(985, 705)} p={p} />
+      <Label text={COPY.ecosystem.nodes[2]} x={pick(540, 1540)} y={pick(1597, 662)} p={d} />
 
       <OrderToken x={tokenPos[0]} y={tokenPos[1]} scale={0.7 * tokenVis} opacity={tokenVis} />
 
-      <div style={{ position: "absolute", top: 1650, width: "100%", display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", top: pick(1650, 175), width: "100%", display: "flex", justifyContent: "center" }}>
         <div style={{
           display: "flex", alignItems: "center", gap: 16, padding: "20px 40px", borderRadius: 60, background: COLORS.navy,
           opacity: all, transform: `translateY(${(1 - all) * 40}px) scale(${0.9 + all * 0.1})`,

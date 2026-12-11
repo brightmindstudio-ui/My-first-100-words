@@ -5,6 +5,7 @@ import { OVERLAP, SCENES, TOTAL_FRAMES, VO_END, VO_OFFSET } from "./data/timelin
 import { TimeScale } from "./animations/timeScale";
 import { Watermark } from "./components/Watermark";
 import { Subtitles } from "./components/Subtitles";
+import { LayoutProvider } from "./animations/layout";
 import { Background } from "./components/Background";
 import { SceneWrap } from "./components/SceneWrap";
 import { Scene01Hook } from "./scenes/Scene01_Hook";
@@ -25,7 +26,8 @@ const list = [
   { key: "brand", C: Scene06BrandReveal },
 ] as const;
 
-export const CaisseProCommercial: React.FC = () => (
+export const CaisseProCommercial: React.FC<{ landscape: boolean }> = ({ landscape }) => (
+  <LayoutProvider landscape={landscape}>
   <AbsoluteFill style={{ backgroundColor: "#fff" }}>
     <Background />
     <Watermark />
@@ -56,4 +58,5 @@ export const CaisseProCommercial: React.FC = () => (
       }
     />
   </AbsoluteFill>
+  </LayoutProvider>
 );

@@ -12,6 +12,7 @@ import { Notification } from "../components/Notification";
 import { OrderToken } from "../components/OrderToken";
 import { CheckIcon } from "../components/Icons";
 import { Sfx } from "../audio/Sfx";
+import { usePick } from "../animations/layout";
 
 const ItemCard: React.FC<{ emoji: string; name: string; appear: number; added: number }> = ({ emoji, name, appear, added }) => (
   <GlassPanel style={{
@@ -34,11 +35,12 @@ const ItemCard: React.FC<{ emoji: string; name: string; appear: number; added: n
 export const Scene02Kiosk: React.FC = () => {
   const f = useSceneFrame();
   const { fps } = useVideoConfig();
+  const pick = usePick();
 
   const enter = soft(f, fps, 16, 20);
   const push = interpolate(f, [0, 480], [1, 1.05]);
-  const kioskW = 720;
-  const kioskTop = mix(enter, 1900, 560);
+  const kioskW = pick(720, 600);
+  const kioskTop = mix(enter, pick(1900, 1200), pick(560, 90));
 
   const item1 = soft(f, fps, 84, 15);
   const add1 = ramp(f, 96, 14);
@@ -52,8 +54,8 @@ export const Scene02Kiosk: React.FC = () => {
   // Order leaves the kiosk screen
   const tokenAppear = soft(f, fps, 330, 12);
   const fly = ramp(f, 408, 40, EASE_IN_OUT);
-  const tokenX = mix(fly, 300, 1180);
-  const tokenY = mix(fly, 880, 300) - Math.sin(fly * Math.PI) * 160;
+  const tokenX = mix(fly, pick(300, 1420), pick(1180, 2100));
+  const tokenY = mix(fly, pick(880, 380), pick(300, 150)) - Math.sin(fly * Math.PI) * 160;
   const cardsOut = ramp(f, 395, 25);
 
   return (
@@ -68,9 +70,9 @@ export const Scene02Kiosk: React.FC = () => {
       <SceneTitle index={COPY.kiosk.index} label={COPY.kiosk.label} title={COPY.kiosk.title} delay={14} />
 
       <ProductShot src={ASSETS.kiosk} width={kioskW} aspect={1664 / 2496}
-        style={{ left: 20, top: kioskTop, transform: `scale(${push})`, transformOrigin: "50% 30%", opacity: enter }} />
+        style={{ left: pick(20, 1150), top: kioskTop, transform: `scale(${push})`, transformOrigin: "50% 30%", opacity: enter }} />
 
-      <div style={{ position: "absolute", left: 640, width: 400, top: 760, display: "flex", flexDirection: "column", gap: 22, opacity: 1 - cardsOut }}>
+      <div style={{ position: "absolute", left: pick(640, 120), width: pick(400, 460), top: pick(760, 470), display: "flex", flexDirection: "column", gap: 22, opacity: 1 - cardsOut }}>
         {COPY.kiosk.items.map((it, i) => (
           <ItemCard key={it.name} emoji={it.emoji} name={it.name} appear={i === 0 ? item1 : item2} added={i === 0 ? add1 : add2} />
         ))}
@@ -88,7 +90,7 @@ export const Scene02Kiosk: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 60, right: 60, top: 1540, opacity: confirmed * (1 - cardsOut), transform: `translateY(${(1 - confirmed) * 80}px)` }}>
+      <div style={{ position: "absolute", ...pick({ left: 60, right: 60, top: 1540 }, { left: 640, width: 640, top: 690 }), opacity: confirmed * (1 - cardsOut), transform: `translateY(${(1 - confirmed) * 80}px)` }}>
         <Notification tone="green" title="Borne self-order" text={COPY.kiosk.confirmed} check={ramp(f, 252, 16)} />
       </div>
 

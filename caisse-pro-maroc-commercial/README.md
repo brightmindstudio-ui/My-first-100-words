@@ -8,7 +8,8 @@ npm install
 npm run studio     # live preview
 npm run audio      # regenerate the music bed + SFX (made locally, no external service)
 python3 scripts/tighten-vo.py 1.2   # remove pauses + speed up the voice-over (change 1.2 for another speed)
-npm run render     # -> renders/caisse-pro-maroc.mp4
+npm run render          # 9:16 Reels/TikTok -> renders/caisse-pro-maroc.mp4
+npm run render:youtube  # 16:9 YouTube      -> renders/caisse-pro-maroc-youtube.mp4
 ```
 If Chromium is somewhere else, set `REMOTION_BROWSER=/path/to/chrome-headless-shell`.
 
