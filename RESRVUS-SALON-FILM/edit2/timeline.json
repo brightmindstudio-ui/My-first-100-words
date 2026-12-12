@@ -1,0 +1,140 @@
+{
+ "lines": [
+  {
+   "code": "L01",
+   "who": "NADIA",
+   "start": 7.09,
+   "dur": 2.26,
+   "text": "أهلا! مرحبا بيك، تفضلي.",
+   "emotion": "warm, welcoming"
+  },
+  {
+   "code": "L02",
+   "who": "YASMINE",
+   "start": 9.99,
+   "dur": 2.4,
+   "text": "السلام! كيف داير معاك الصالون؟",
+   "emotion": "friendly, curious"
+  },
+  {
+   "code": "L03",
+   "who": "NADIA",
+   "start": 13.11,
+   "dur": 4.79,
+   "text": "والله تعبت! التيليفون ما كيحبسش، والكليان كيجيو كاملين فنفس الوقت.",
+   "emotion": "stressed, complaining, fast"
+  },
+  {
+   "code": "L04",
+   "who": "NADIA",
+   "start": 19.35,
+   "dur": 1.6,
+   "text": "وكلشي كيتخلط عليا!",
+   "emotion": "frustrated, almost crying"
+  },
+  {
+   "code": "L05",
+   "who": "YASMINE",
+   "start": 21.04,
+   "dur": 3.29,
+   "text": "ما تقلقيش، عندي ليك الحل: RESRVUS.",
+   "emotion": "confident, smiling"
+  },
+  {
+   "code": "L06",
+   "who": "YASMINE",
+   "start": 24.87,
+   "dur": 2.63,
+   "text": "صفحة ديال الحجز خاصة بالصالون ديالك.",
+   "emotion": "convincing"
+  },
+  {
+   "code": "L07",
+   "who": "YASMINE",
+   "start": 28.01,
+   "dur": 3.19,
+   "text": "تعطي الليان ولا الـQR كود، والكليان يحجزو بوحدهم.",
+   "emotion": "enthusiastic"
+  },
+  {
+   "code": "L08",
+   "who": "NADIA",
+   "start": 31.59,
+   "dur": 0.95,
+   "text": "بصح؟",
+   "emotion": "surprised"
+  },
+  {
+   "code": "L09",
+   "who": "NADIA",
+   "start": 32.97,
+   "dur": 2.27,
+   "text": "وأنا كيفاش غادي نعرف شكون حاجز؟",
+   "emotion": "curious, a bit doubtful"
+  },
+  {
+   "code": "L10",
+   "who": "YASMINE",
+   "start": 37.4,
+   "dur": 1.91,
+   "text": "كاع الحجوزات كيبانو ليك",
+   "emotion": "calm, reassuring"
+  },
+  {
+   "code": "L11",
+   "who": "YASMINE",
+   "start": 39.65,
+   "dur": 0.9,
+   "text": "فبلاصة وحدة.",
+   "emotion": "calm, smiling"
+  },
+  {
+   "code": "L12",
+   "who": "NADIA",
+   "start": 41.33,
+   "dur": 1.29,
+   "text": "ساهلة بزاف!",
+   "emotion": "delighted"
+  },
+  {
+   "code": "L13",
+   "who": "NADIA",
+   "start": 42.96,
+   "dur": 1.03,
+   "text": "هادشي زوين!",
+   "emotion": "amazed"
+  },
+  {
+   "code": "L14",
+   "who": "NADIA",
+   "start": 45.87,
+   "dur": 1.85,
+   "text": "دابا نركز غير على خدمتي.",
+   "emotion": "relieved, happy"
+  },
+  {
+   "code": "L15",
+   "who": "YASMINE",
+   "start": 52.01,
+   "dur": 0.79,
+   "text": "RESRVUS…",
+   "emotion": "to camera, proud"
+  },
+  {
+   "code": "L16",
+   "who": "YASMINE",
+   "start": 53.23,
+   "dur": 1.01,
+   "text": "حجوزاتك بلا صداع.",
+   "emotion": "to camera, warm"
+  },
+  {
+   "code": "L17",
+   "who": "YASMINE",
+   "start": 54.51,
+   "dur": 2.38,
+   "text": "سجل دابا فـ resrvus.com",
+   "emotion": "upbeat call to action"
+  }
+ ]
+}
