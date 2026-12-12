@@ -1,0 +1,6 @@
+previews/*_frames/
+previews/*_post/
+blender/renders/
+blender/scenes/test_rig.blend
+*.blend1
+remotion/node_modules/
