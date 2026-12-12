@@ -5,9 +5,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from edl import SCENES
 CL, WK = sys.argv[1], sys.argv[2]; os.makedirs(WK, exist_ok=True)
 MID = '--midframes' in sys.argv
-W, H, FPS = 1080, 1920, 30
+WIDE = '--wide' in sys.argv
+W, H, FPS = (1920, 1080, 30) if WIDE else (1080, 1920, 30)
 
 def vf(cx0, cx1, z, dur):
+    if WIDE:  # full 16:9 frame; zoom only to remove letterbox bars
+        return (f"scale=1920:1080:flags=lanczos,crop={1920/z:.2f}:{1080/z:.2f},scale=1920:1080:flags=lanczos,fps={FPS},setsar=1,"
+                f"eq=contrast=1.05:saturation=1.06,colorbalance=rm=0.02:bh=-0.02")
     cw, ch = 607.5 / z, 1080 / z
     x = f"min(max({cx0}+({cx1}-{cx0})*t/{dur}-{cw/2},0),1920-{cw})"
     return (f"scale=1920:1080:flags=lanczos,crop={cw:.2f}:{ch:.2f}:'{x}':{(1080-ch)/2:.2f},"

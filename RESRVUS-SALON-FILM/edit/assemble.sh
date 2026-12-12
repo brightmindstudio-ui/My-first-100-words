@@ -20,7 +20,7 @@ D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WK/cut.mkv")
 OFF=$(python3 -c "print(round($D-0.5,3))")
 SUBF=""
 if [ -n "$SUBS" ]; then SUBF=",ass=$SUBS:fontsdir=$HERE/../assets/fonts"; fi
-ffmpeg -loglevel error -y -i "$WK/cut.mkv" -framerate 30 -i "$WK/../end/e_%04d.png" -i "$WK/endchime.wav" \
+ffmpeg -loglevel error -y -i "$WK/cut.mkv" -framerate 30 -i "${END_DIR:-$WK/../end}/e_%04d.png" -i "$WK/endchime.wav" \
   -filter_complex "[0:v]fps=30,format=yuv420p,setsar=1,settb=AVTB,setpts=PTS-STARTPTS${SUBF}[v0];[1:v]fps=30,format=yuv420p,setsar=1,settb=AVTB,setpts=PTS-STARTPTS[v1];[v0][v1]xfade=transition=fade:duration=0.5:offset=$OFF[v];\
 [0:a]afade=t=out:st=$(python3 -c "print(round($D-0.8,3))"):d=0.8[a0];[2:a]adelay=$(python3 -c "print(int(($D-0.5)*1000))")|$(python3 -c "print(int(($D-0.5)*1000))")[a2];\
 [a0][a2]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
