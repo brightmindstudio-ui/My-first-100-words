@@ -1,0 +1,163 @@
+[
+ {
+  "n": 1,
+  "start": 6.88,
+  "end": 7.86,
+  "scene": "S2 The Unexpected Meeting",
+  "text": ""
+ },
+ {
+  "n": 2,
+  "start": 8.46,
+  "end": 9.12,
+  "scene": "S2 The Unexpected Meeting",
+  "text": ""
+ },
+ {
+  "n": 3,
+  "start": 9.8,
+  "end": 11.0,
+  "scene": "S2 The Unexpected Meeting",
+  "text": ""
+ },
+ {
+  "n": 4,
+  "start": 11.24,
+  "end": 12.08,
+  "scene": "S2 The Unexpected Meeting",
+  "text": ""
+ },
+ {
+  "n": 5,
+  "start": 12.92,
+  "end": 13.62,
+  "scene": "S3 The Salon Problems",
+  "text": ""
+ },
+ {
+  "n": 6,
+  "start": 14.22,
+  "end": 18.72,
+  "scene": "S3 The Salon Problems",
+  "text": ""
+ },
+ {
+  "n": 7,
+  "start": 19.08,
+  "end": 20.44,
+  "scene": "S3 The Salon Problems",
+  "text": ""
+ },
+ {
+  "n": 8,
+  "start": 20.68,
+  "end": 22.26,
+  "scene": "S3 The Salon Problems",
+  "text": ""
+ },
+ {
+  "n": 9,
+  "start": 22.8,
+  "end": 27.68,
+  "scene": "S4 The Solution",
+  "text": ""
+ },
+ {
+  "n": 10,
+  "start": 28.14,
+  "end": 29.64,
+  "scene": "S4 The Solution",
+  "text": ""
+ },
+ {
+  "n": 11,
+  "start": 31.1,
+  "end": 31.42,
+  "scene": "S5 The Big Question",
+  "text": ""
+ },
+ {
+  "n": 12,
+  "start": 31.96,
+  "end": 32.48,
+  "scene": "S5 The Big Question",
+  "text": ""
+ },
+ {
+  "n": 13,
+  "start": 33.34,
+  "end": 35.58,
+  "scene": "S5 The Big Question",
+  "text": ""
+ },
+ {
+  "n": 14,
+  "start": 38.0,
+  "end": 39.24,
+  "scene": "S5 The Big Question",
+  "text": ""
+ },
+ {
+  "n": 15,
+  "start": 40.22,
+  "end": 42.74,
+  "scene": "S6 The RESRVUS Reveal",
+  "text": ""
+ },
+ {
+  "n": 16,
+  "start": 43.12,
+  "end": 43.96,
+  "scene": "S6 The RESRVUS Reveal",
+  "text": ""
+ },
+ {
+  "n": 17,
+  "start": 44.78,
+  "end": 46.04,
+  "scene": "S6 The RESRVUS Reveal",
+  "text": ""
+ },
+ {
+  "n": 18,
+  "start": 46.44,
+  "end": 47.42,
+  "scene": "S6 The RESRVUS Reveal",
+  "text": ""
+ },
+ {
+  "n": 19,
+  "start": 47.82,
+  "end": 48.86,
+  "scene": "S6 The RESRVUS Reveal",
+  "text": ""
+ },
+ {
+  "n": 20,
+  "start": 49.1,
+  "end": 49.64,
+  "scene": "S6 The RESRVUS Reveal",
+  "text": ""
+ },
+ {
+  "n": 21,
+  "start": 52.94,
+  "end": 53.66,
+  "scene": "S7 The Final Call to Action",
+  "text": ""
+ },
+ {
+  "n": 22,
+  "start": 54.16,
+  "end": 55.18,
+  "scene": "S7 The Final Call to Action",
+  "text": ""
+ },
+ {
+  "n": 23,
+  "start": 55.48,
+  "end": 57.82,
+  "scene": "S7 The Final Call to Action",
+  "text": ""
+ }
+]
