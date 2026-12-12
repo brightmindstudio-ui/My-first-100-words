@@ -1,0 +1,3 @@
+build/work_*/
+build/__pycache__/
+build/cut_check.png
