@@ -12,6 +12,9 @@ export const COLORS = {
 
 export const ASSETS = {
   logo: "assets/logo/caisse-pro-maroc-logo.png",
+  // same logo, white background made transparent (colors kept): for the watermark on dark skies
+  logoTransparent: "assets/logo/caisse-pro-maroc-logo-transparent.png",
+  musicDay: "assets/audio/music-day.wav",
   kiosk: "assets/products/kiosk.jpg",
   pos: "assets/products/pos-pack.jpg",
   kds: "assets/products/kds.jpg",
@@ -24,6 +27,9 @@ export const ASSETS = {
     success: "assets/audio/success.wav",
     whoosh: "assets/audio/whoosh.wav",
     reveal: "assets/audio/reveal.wav",
+    tick: "assets/audio/tick.wav",
+    rewind: "assets/audio/rewind.wav",
+    riser: "assets/audio/riser.wav",
   },
 };
 

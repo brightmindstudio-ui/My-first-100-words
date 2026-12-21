@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, staticFile } from "remotion";
 import { ASSETS } from "./data/brand";
-import { OVERLAP, SCENES, TOTAL_FRAMES, VO_END, VO_OFFSET } from "./data/timeline";
+import { FPS, OVERLAP, SCENES, TOTAL_FRAMES, VO_END, VO_OFFSET, voTime } from "./data/timeline";
+import { SUBTITLES } from "./data/subtitles";
 import { TimeScale } from "./animations/timeScale";
 import { Watermark } from "./components/Watermark";
 import { Subtitles } from "./components/Subtitles";
@@ -16,6 +17,10 @@ import { Scene05Ecosystem } from "./scenes/Scene05_Ecosystem";
 import { Scene06BrandReveal } from "./scenes/Scene06_BrandReveal";
 import "./fonts";
 
+
+const SUB_FRAMES = SUBTITLES.map((s) => ({
+  a: VO_OFFSET + voTime(s.from) * FPS, b: VO_OFFSET + voTime(s.to) * FPS, text: s.text,
+}));
 
 const list = [
   { key: "hook", C: Scene01Hook },
@@ -44,7 +49,7 @@ export const CaisseProCommercial: React.FC<{ landscape: boolean }> = ({ landscap
       );
     })}
 
-    <Subtitles />
+    <Subtitles subs={SUB_FRAMES} />
 
     <Sequence from={VO_OFFSET} name="voice-over">
       <Audio src={staticFile(ASSETS.voiceoverTight)} volume={1} />

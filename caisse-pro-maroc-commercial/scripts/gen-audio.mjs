@@ -57,7 +57,7 @@ function lowpass(x, cutoff) {
 }
 
 // ---------- MUSIC BED ----------
-function music(dur) {
+function music(dur, name = "music.wav") {
   const n = Math.floor(dur * SR);
   const L = new Float32Array(n), R = new Float32Array(n);
   const bar = 2.4; // 100 bpm, 4/4
@@ -131,7 +131,7 @@ function music(dur) {
     const f = Math.min(1, t / 2) * Math.min(1, (dur - t) / 3);
     oL[i] *= f; oR[i] *= f;
   }
-  writeWav("music.wav", oL, oR);
+  writeWav(name, oL, oR);
 }
 
 // ---------- SFX ----------
@@ -183,6 +183,55 @@ function sfx() {
   }
 }
 
+// ---------- SFX for the "day" film ----------
+function daySfx() {
+  // clock tick: tiny wooden click + bright ping
+  {
+    const n = Math.floor(0.25 * SR), o = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / SR;
+      o[i] = rnd() * Math.exp(-t * 380) * 0.6 + Math.sin(2 * Math.PI * 3150 * t) * Math.exp(-t * 90) * 0.35 + Math.sin(2 * Math.PI * 1180 * t) * Math.exp(-t * 60) * 0.25;
+    }
+    writeWav("tick.wav", ...stereo(o, 0.12));
+  }
+  // rewind: tape-style sweep down + reversed swell
+  {
+    const dur = 1.9, n = Math.floor(dur * SR);
+    const L = new Float32Array(n), R = new Float32Array(n);
+    let ph = 0, yl = 0, yr = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / SR, p = t / dur;
+      const env = Math.pow(Math.sin(Math.PI * p), 0.8);
+      const f = 1400 * Math.pow(0.12, p) + 90;
+      ph += (2 * Math.PI * f) / SR;
+      const warble = Math.sin(ph) * 0.35 + Math.sin(ph * 2.01) * 0.15 + Math.sin(ph * 0.5) * 0.2;
+      const a = 1 - Math.exp((-2 * Math.PI * (600 + 5000 * (1 - p))) / SR);
+      yl += a * (rnd() - yl); yr += a * (rnd() - yr);
+      const tick = Math.sin(2 * Math.PI * (18 - 14 * p) * t) > 0.97 ? 0.5 : 0; // ratchet clicks slowing down
+      L[i] = (warble + yl * 0.6 + tick) * env; R[i] = (warble + yr * 0.6 + tick) * env;
+    }
+    writeWav("rewind.wav", ...reverb(L, R, 0.3));
+  }
+  // riser: tension before 13:00
+  {
+    const dur = 3.2, n = Math.floor(dur * SR);
+    const o = new Float32Array(n);
+    let ph1 = 0, ph2 = 0, y = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / SR, p = t / dur;
+      ph1 += (2 * Math.PI * (110 + 330 * p * p)) / SR;
+      ph2 += (2 * Math.PI * (111.5 + 336 * p * p)) / SR;
+      const a = 1 - Math.exp((-2 * Math.PI * (300 + 6000 * p * p)) / SR);
+      y += a * (rnd() - y);
+      const env = Math.pow(p, 1.6) * (p > 0.97 ? (1 - p) / 0.03 : 1);
+      o[i] = (Math.sin(ph1) * 0.4 + Math.sin(ph2) * 0.4 + y * 0.5) * env;
+    }
+    writeWav("riser.wav", ...stereo(o, 0.4));
+  }
+}
+
 const dur = Number(process.argv[2] ?? 68);
-music(dur);
+const name = process.argv[3] ?? "music.wav";
+music(dur, name);
 sfx();
+daySfx();
