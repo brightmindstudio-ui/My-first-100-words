@@ -26,7 +26,7 @@ const kf = (f: number, keys: [number, number][]) =>
   interpolate(f, keys.map((k) => k[0]), keys.map((k) => k[1]), { ...clamp, easing: EASE_IN_OUT });
 
 // ---------- set geometry ----------
-const KIOSK = { src: "assets/products/kiosk-cut.png", left: 40, top: 760, w: 257, h: 800 };
+const KIOSK = { src: "assets/products/kiosk-cut.png", left: 40, top: 760, w: 266, h: 800 };
 const POS = { src: "assets/products/pos-pack-cut.png", left: 650, top: 872, w: 340, h: 299 };
 const KDS = { src: "assets/products/kds-cut.png", left: 500, top: 575, w: 290, h: 207 };
 const WIN = { x: 470, y: 500, w: 560, h: 360 }; // kitchen window
@@ -287,7 +287,7 @@ const Headline: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ---------- order flow ----------
-const K_SCREEN: [number, number] = [KIOSK.left + 128, KIOSK.top + 150];
+const K_SCREEN: [number, number] = [KIOSK.left + 94, KIOSK.top + 211];
 const P_SCREEN: [number, number] = [POS.left + 150, POS.top + 80];
 const D_SCREEN: [number, number] = [KDS.left + 145, KDS.top + 100];
 const A: Bezier = [K_SCREEN, [K_SCREEN[0] + 150, K_SCREEN[1] - 260], [P_SCREEN[0] - 220, P_SCREEN[1] - 240], P_SCREEN];
@@ -353,7 +353,7 @@ export const Stage: React.FC = () => {
       {["🍔 Burger", "🍟 Frites", "🥤 Soda"].map((t, i) => (
         <Pill key={t} v={win(f, 548 + i * 15, 612)} x={335} y={712 + i * 66} size={28}>{t}</Pill>
       ))}
-      <Pill v={win(f, 592, 640)} x={KIOSK.left + 128} y={KIOSK.top + 330} bg={COLORS.blue} size={28} center>Commande #047 ✓</Pill>
+      <Pill v={win(f, 592, 640)} x={KIOSK.left + 110} y={KIOSK.top + 330} bg={COLORS.blue} size={28} center>Commande #047 ✓</Pill>
       {/* flow */}
       <BlueConnector curve={A} progress={ramp(f, 626, 40) * (1 - ramp(f, 790, 20))} />
       <BlueConnector curve={B} progress={ramp(f, 700, 36) * (1 - ramp(f, 790, 20))} />
@@ -364,7 +364,7 @@ export const Stage: React.FC = () => {
       {/* evening */}
       <Pill v={win(f, 896, 962)} x={POS.left + 170} y={POS.top - 96} center>Commande #128 · <span style={{ color: COLORS.green }}>Encaissée ✓</span></Pill>
       {/* reveal: the three devices, one system */}
-      <Pill v={win(f, 1017, 1138, 10)} x={KIOSK.left + 128} y={KIOSK.top - 84} bg={COLORS.blue} center>Borne</Pill>
+      <Pill v={win(f, 1017, 1138, 10)} x={KIOSK.left + 110} y={KIOSK.top - 84} bg={COLORS.blue} center>Borne</Pill>
       <Pill v={win(f, 1045, 1138, 10)} x={POS.left + 170} y={POS.top - 96} bg={COLORS.blue} center>Caisse</Pill>
       <Pill v={win(f, 1075, 1138, 10)} x={KDS.left + 145} y={KDS.top - 4} bg={COLORS.green} center>KDS</Pill>
       <BlueConnector curve={A} progress={lines} color={COLORS.green} />
