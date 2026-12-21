@@ -1,31 +1,29 @@
 import React from "react";
-import { AbsoluteFill, useVideoConfig } from "remotion";
-import { ASSETS, KDS_AR, KIOSK_AR, POS_AR, ProductShot, Sfx, inter, ramp, soft, useDay, usePick, useSceneFrame } from "./common";
+import { AbsoluteFill } from "remotion";
+import { ASSETS, COLORS, Sfx, inter, ramp, soft, useDay, useSceneFrame } from "./common";
+import { CAST, Person } from "../Person";
+import { useVideoConfig } from "remotion";
 
 // 23:30 — the end of the day, first. Open loop: "this restaurant did ONE thing differently".
 export const S1Hook: React.FC = () => {
   const f = useSceneFrame();
   const { fps } = useVideoConfig();
-  const pick = usePick();
   const { sub } = useDay();
-  const a = soft(f, fps, 34, 18), b = soft(f, fps, 42, 18), c = soft(f, fps, 50, 18);
-  const label = ramp(f, 30, 18);
+  const owner = soft(f, fps, 18, 16);
+  const label = ramp(f, 30, 18) * (1 - ramp(f, 128, 12));
+  const loop = ramp(f, 138, 14);
   return (
     <AbsoluteFill>
-      <Sfx at={2} src={ASSETS.sfx.tick} volume={0.5} />
-      <Sfx at={32} src={ASSETS.sfx.tick} volume={0.35} />
-      <Sfx at={62} src={ASSETS.sfx.tick} volume={0.35} />
-      <Sfx at={92} src={ASSETS.sfx.tick} volume={0.35} />
-      <div style={{ position: "absolute", ...pick({ top: 1160, left: 0, right: 0, textAlign: "center" as const }, { top: 540, left: 1018 }),
-        fontFamily: inter, fontWeight: 600, fontSize: pick(40, 40), color: sub, letterSpacing: 6, opacity: label }}>
-        FERMETURE · 😌
+      {[2, 32, 62, 92].map((t) => <Sfx key={t} at={t} src={ASSETS.sfx.tick} volume={t === 2 ? 0.5 : 0.35} />)}
+      <Sfx at={138} src={ASSETS.sfx.ping} volume={0.35} />
+      <div style={{ position: "absolute", top: 1160, left: 0, right: 0, textAlign: "center", fontFamily: inter, fontWeight: 600, fontSize: 40,
+        color: sub, letterSpacing: 6, opacity: label }}>FERMETURE · 😌</div>
+      <div style={{ position: "absolute", top: 1150, left: 0, right: 0, textAlign: "center", opacity: loop, transform: `scale(${0.9 + loop * 0.1})` }}>
+        <span style={{ fontFamily: inter, fontWeight: 800, fontSize: 40, color: "#fff", background: COLORS.green, padding: "12px 28px", borderRadius: 40 }}>
+          1 chose différente… ❓
+        </span>
       </div>
-      <ProductShot src={ASSETS.kiosk} width={pick(210, 170)} aspect={KIOSK_AR} radius={26}
-        style={{ ...pick({ left: 120, top: 1260 }, { left: 1020, top: 640 }), opacity: a, transform: `translateY(${(1 - a) * 40}px)` }} />
-      <ProductShot src={ASSETS.pos} width={pick(330, 290)} aspect={POS_AR} radius={26}
-        style={{ ...pick({ left: 365, top: 1310 }, { left: 1215, top: 670 }), opacity: b, transform: `translateY(${(1 - b) * 40}px)` }} />
-      <ProductShot src={ASSETS.kds} width={pick(250, 300)} aspect={KDS_AR} radius={26}
-        style={{ ...pick({ left: 720, top: 1350 }, { left: 1530, top: 700 }), opacity: c, transform: `translateY(${(1 - c) * 40}px)` }} />
+      <Person look={CAST.owner} frame={f} x={380} y={1240} scale={0.9} rise={owner} pose={f > 100 ? "wave" : "idle"} mood={f > 100 ? "smile" : "calm"} />
     </AbsoluteFill>
   );
 };

@@ -28,6 +28,7 @@ const clockPose = (key: DayKey, p: number, landscape: boolean): Pose => {
       const inn = mix(corner, test, interpolate(p, [0, 0.22], [0, 1], clamp));
       return mix(inn, { ...test, s: 0 }, interpolate(p, [0.9, 1], [0, 1], clamp));
     }
+    case "reveal": return mix({ ...test, s: 0 }, test, interpolate(p, [0.62, 0.72], [0, 1], clamp));
     default: return { ...corner, s: 0 };
   }
 };
@@ -37,8 +38,8 @@ const Clock: React.FC = () => {
   const { landscape } = useLayout();
   const { key, p, minutes, tension } = useDay();
   const pose = clockPose(key, p, landscape);
-  const ok = key === "loop2" ? 0 : 0;
-  const rim = interpolateColors(tension, [0, 1], [COLORS.blue, RED]);
+  const ok = key === "reveal" ? 0.4 : 0;
+  const rim = key === "reveal" ? COLORS.green : interpolateColors(tension, [0, 1], [COLORS.blue, RED]);
   const minuteA = -((minutes % 60) / 60) * Math.PI * 2;
   const hourA = -(((minutes / 60) % 12) / 12) * Math.PI * 2;
   const wobble = Math.sin(f / 45) * 0.12;

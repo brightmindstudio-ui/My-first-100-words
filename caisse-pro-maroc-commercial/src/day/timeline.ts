@@ -4,20 +4,22 @@ import { Easing, interpolate } from "remotion";
 
 export const DAY_FPS = 30;
 export const DAY_SCENES = [
-  { key: "hook", design: 120 },
+  { key: "hook", design: 199 },
   { key: "rewind", design: 60 },
   { key: "morning", design: 120 },
   { key: "loop2", design: 90 },
   { key: "rush", design: 180 },
-  { key: "flow", design: 180 },
+  { key: "flow", design: 228 },
   { key: "evening", design: 150 },
-  { key: "reveal", design: 120 },
+  { key: "reveal", design: 255 },
   { key: "brand", design: 120 },
 ] as const;
 export type DayKey = (typeof DAY_SCENES)[number]["key"];
 
-// Frame where each scene starts (+ total at the end). null = use design lengths.
-export const CUTS: number[] | null = null;
+// Frame where each scene starts (+ total at the end), cut on the voice-over's pauses
+// (voice-over starts at VO_OFFSET). null = use design lengths.
+export const VO_OFFSET = 9;
+export const CUTS: number[] | null = [0, 199, 241, 379, 495, 608, 836, 965, 1220, 1352];
 
 const starts = CUTS ?? DAY_SCENES.reduce<number[]>((acc, s) => [...acc, acc[acc.length - 1] + s.design], [0]);
 export const DAY_TOTAL = starts[starts.length - 1];
@@ -43,7 +45,7 @@ export const storyMinutes = (key: DayKey, p: number) => {
     case "rush": return lerp(p, 0, 1, 13 * 60, 13 * 60 + 10);
     case "flow": return lerp(p, 0, 1, 13 * 60 + 10, 13 * 60 + 20);
     case "evening": return lerp(p, 0, 0.35, 13 * 60 + 20, 21 * 60);
-    case "reveal": return lerp(p, 0.55, 1, 21 * 60, 23 * 60 + 30);
+    case "reveal": return lerp(p, 0.5, 0.7, 21 * 60, 23 * 60 + 30);
     case "brand": return 23 * 60 + 30;
   }
 };

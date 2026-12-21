@@ -17,8 +17,6 @@ export const RemotionRoot: React.FC = () => (
     {/* Video 2: "23:30… وكلشي مرتاح" */}
     <Composition id="JourneeVertical" component={DayVideo} durationInFrames={DAY_TOTAL} fps={FPS}
       width={1080} height={1920} defaultProps={{ landscape: false }} />
-    <Composition id="JourneeYouTube" component={DayVideo} durationInFrames={DAY_TOTAL} fps={FPS}
-      width={1920} height={1080} defaultProps={{ landscape: true }} />
     {/* YouTube thumbnail */}
     <Still id="YouTubeThumbnail" component={Thumbnail} width={1280} height={720} />
   </>

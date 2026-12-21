@@ -1,12 +1,16 @@
 import React from "react";
 import { AbsoluteFill, interpolateColors } from "remotion";
-import { ASSETS, Sfx, inter, ramp, useDay, usePick, useSceneFrame } from "./common";
+import { useVideoConfig } from "remotion";
+import { CAST, Person } from "../Person";
+import { ASSETS, Sfx, inter, ramp, soft, useDay, usePick, useSceneFrame } from "./common";
 
 // Open loop 2: "the real test starts at 13:00"
 export const S4Test: React.FC = () => {
   const f = useSceneFrame();
   const pick = usePick();
   const { tension } = useDay();
+  const { fps } = useVideoConfig();
+  const crowd = [CAST.hijab, CAST.cap, CAST.grey, CAST.bun];
   const a = ramp(f, 10, 16) * (1 - ramp(f, 80, 10));
   return (
     <AbsoluteFill>
@@ -19,6 +23,10 @@ export const S4Test: React.FC = () => {
           ⚠️ LE VRAI TEST
         </span>
       </div>
+      {crowd.map((c, i) => (
+        <Person key={i} look={c} frame={f} phase={i * 23} x={-10 + i * 210} y={1330} scale={0.7} rise={soft(f, fps, 30 + i * 7, 14)} mood="focus" flip={i % 2 === 1} />
+      ))}
+      <Person look={CAST.owner} frame={f} x={830} y={1330} scale={0.7} rise={soft(f, fps, 58, 14)} mood={tension > 0.4 ? "stressed" : "smile"} />
     </AbsoluteFill>
   );
 };

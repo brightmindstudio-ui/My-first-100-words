@@ -16,11 +16,12 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const BigTime: React.FC = () => {
   const { key, p, minutes, ink, tension } = useDay();
   const pick = usePick();
-  if (!["hook", "rewind", "loop2"].includes(key)) return null;
+  if (!["hook", "rewind", "loop2", "reveal"].includes(key)) return null;
   const vis = key === "hook" ? interpolate(p, [0.12, 0.35], [0, 1], clamp)
-    : key === "loop2" ? interpolate(p, [0.1, 0.28, 0.88, 1], [0, 1, 1, 0], clamp) : 1;
-  const color = interpolateColors(tension, [0, 1], [ink, RED]);
-  const test = key === "loop2";
+    : key === "loop2" ? interpolate(p, [0.1, 0.28, 0.88, 1], [0, 1, 1, 0], clamp)
+    : key === "reveal" ? interpolate(p, [0.66, 0.74], [0, 1], clamp) : 1;
+  const color = key === "reveal" ? COLORS.green : interpolateColors(tension, [0, 1], [ink, RED]);
+  const test = key === "loop2" || key === "reveal";
   const pos: React.CSSProperties = test
     ? pick({ top: 1095, left: 0, right: 0, textAlign: "center" }, { top: 865, left: 0, right: 0, textAlign: "center" })
     : pick({ top: 935, left: 0, right: 0, textAlign: "center" }, { top: 300, left: 1010, textAlign: "left" });
@@ -41,11 +42,11 @@ export const HudClock: React.FC = () => {
   const { key, p, minutes, night, tension } = useDay();
   const pick = usePick();
   const show: Record<string, [number, number]> = {
-    morning: [0.25, 1], rush: [0, 1], flow: [0, 1], evening: [0, 1], reveal: [0, 1],
+    morning: [0.25, 1], rush: [0, 1], flow: [0, 1], evening: [0, 1], reveal: [0, 0.58],
   };
   if (!show[key]) return null;
-  const vis = interpolate(p, [show[key][0], show[key][0] + 0.12], [0, 1], clamp);
-  const done = key === "flow" ? interpolate(p, [0.72, 0.82], [0, 1], clamp) : key === "reveal" ? interpolate(p, [0.92, 1], [0, 1], clamp) : 0;
+  const vis = interpolate(p, [show[key][0], show[key][0] + 0.12], [0, 1], clamp) * interpolate(p, [show[key][1] - 0.05, show[key][1]], [1, 0], clamp);
+  const done = key === "flow" ? interpolate(p, [0.72, 0.82], [0, 1], clamp) : 0;
   const accent = done > 0.5 ? COLORS.green : interpolateColors(tension, [0, 1], [COLORS.blue, RED]);
   const mA = ((minutes % 60) / 60) * 360, hA = (((minutes / 60) % 12) / 12) * 360;
   return (

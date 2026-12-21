@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
+import { CAST, Person } from "../Person";
 import { ASSETS, Chip, DayTitle, KIOSK_AR, ProductShot, Sfx, mix, ramp, soft, usePick, useSceneFrame, EASE_IN_OUT } from "./common";
 
 const ITEMS = ["🍔 Burger", "🍟 Frites", "🥤 Soda", "🍕 Pizza", "🌯 Tacos", "☕ Café", "🥗 Salade", "🍗 Poulet"];
@@ -36,12 +37,14 @@ export const S5Rush: React.FC = () => {
           </div>
         );
       })}
-      <div style={{ position: "absolute", ...pick({ left: 0, right: 0, top: 1490, textAlign: "center" as const }, { left: 120, top: 470 }),
+      <div style={{ position: "absolute", ...pick({ left: 90, top: 420 }, { left: 120, top: 470 }),
         opacity: counter, transform: `scale(${0.9 + counter * 0.1})` }}>
         <Chip dark style={{ fontSize: pick(40, 38) }}>
           Commandes <span style={{ color: "#7BCB55", fontVariantNumeric: "tabular-nums" }}>{count}</span>
         </Chip>
       </div>
+      <Person look={CAST.hijab} frame={f} x={40} y={1250} scale={0.85} rise={soft(f, fps, 14, 14)} pose="tap" mood="smile" />
+      <Person look={CAST.cap} frame={f} phase={30} x={790} y={1310} scale={0.72} rise={soft(f, fps, 26, 14)} mood="smile" flip />
     </AbsoluteFill>
   );
 };
