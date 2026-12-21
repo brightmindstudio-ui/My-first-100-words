@@ -17,8 +17,8 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const mix = (a: Pose, b: Pose, t: number): Pose => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, s: a.s + (b.s - a.s) * t });
 
 const clockPose = (key: DayKey, p: number, landscape: boolean): Pose => {
-  const hero: Pose = landscape ? { x: -2.1, y: 0.15, s: 0.8 } : { x: 0, y: 1.15, s: 0.6 };
-  const test: Pose = landscape ? { x: 0, y: 0.5, s: 0.8 } : { x: 0, y: 0.85, s: 0.7 };
+  const hero: Pose = landscape ? { x: -2.1, y: 0.15, s: 0.8 } : { x: 0, y: 1.15, s: 0.36 };
+  const test: Pose = landscape ? { x: 0, y: 0.5, s: 0.8 } : { x: 0, y: 0.85, s: 0.42 };
   const corner: Pose = landscape ? { x: 3.9, y: 2.1, s: 0 } : { x: 1.1, y: 2.3, s: 0 };
   switch (key) {
     case "hook": return mix({ ...hero, s: hero.s * 0.85 }, hero, interpolate(p, [0, 0.4], [0, 1], clamp));

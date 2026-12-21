@@ -23,8 +23,8 @@ export const BigTime: React.FC = () => {
   const color = key === "reveal" ? COLORS.green : interpolateColors(tension, [0, 1], [ink, RED]);
   const test = key === "loop2" || key === "reveal";
   const pos: React.CSSProperties = test
-    ? pick({ top: 1095, left: 0, right: 0, textAlign: "center" }, { top: 865, left: 0, right: 0, textAlign: "center" })
-    : pick({ top: 935, left: 0, right: 0, textAlign: "center" }, { top: 300, left: 1010, textAlign: "left" });
+    ? pick({ top: 930, left: 0, right: 0, textAlign: "center" }, { top: 865, left: 0, right: 0, textAlign: "center" })
+    : pick({ top: 790, left: 0, right: 0, textAlign: "center" }, { top: 300, left: 1010, textAlign: "left" });
   return (
     <div style={{ position: "absolute", ...pos, opacity: vis, transform: `translateY(${(1 - vis) * 30}px)` }}>
       <div style={{
