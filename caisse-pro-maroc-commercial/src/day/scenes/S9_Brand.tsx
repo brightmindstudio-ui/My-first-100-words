@@ -12,7 +12,7 @@ export const S9Brand: React.FC = () => {
   const t1 = ramp(f, 30, 18), t2 = ramp(f, 40, 18), line = ramp(f, 52, 22), site = soft(f, fps, 64, 14);
   return (
     <AbsoluteFill style={{ background: "#FFFFFF" }}>
-      <Sfx at={4} src={ASSETS.sfx.reveal} volume={0.5} />
+      <Sfx at={4} src={ASSETS.sfx.reveal} volume={0.14} />
       <Img src={staticFile(ASSETS.logo)} style={{ position: "absolute",
         ...pick({ left: 40, top: 330, width: 1000, height: 562 }, { left: 535, top: 60, width: 850, height: 478 }),
         opacity: logo, filter: blur > 0.1 ? `blur(${blur}px)` : undefined, transform: `scale(${0.92 + logo * 0.08})` }} />

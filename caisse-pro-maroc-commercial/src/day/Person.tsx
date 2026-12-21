@@ -10,7 +10,7 @@ export type Mood = "smile" | "happy" | "calm" | "stressed" | "focus";
 
 export type Look = {
   skin: string; hair: Hair; hairColor: string; top: string; accent?: string;
-  apron?: string; beard?: boolean; mustache?: boolean; chef?: boolean;
+  apron?: string; beard?: boolean; mustache?: boolean; chef?: boolean; pants?: string; shoes?: string;
 };
 
 export const CAST: Record<string, Look> = {
@@ -25,6 +25,21 @@ export const CAST: Record<string, Look> = {
 type Props = {
   look: Look; pose?: Pose; mood?: Mood; frame: number; phase?: number;
   x: number; y: number; scale?: number; flip?: boolean; opacity?: number; rise?: number;
+  /** full body with legs (y = top of the figure, 800 units tall) */
+  full?: boolean;
+  /** walking: legs and arms swing */
+  walking?: boolean;
+};
+
+const Leg: React.FC<{ hx: number; a: number; pants: string; shoes: string }> = ({ hx, a, pants, shoes }) => {
+  const r = (a * Math.PI) / 180, L = 250;
+  const fx = hx + Math.sin(r) * L, fy = 470 + Math.cos(r) * L;
+  return (
+    <g>
+      <path d={`M ${hx} 470 L ${fx} ${fy}`} stroke={pants} strokeWidth={50} strokeLinecap="round" />
+      <ellipse cx={fx + 14} cy={fy + 22} rx={36} ry={18} fill={shoes} />
+    </g>
+  );
 };
 
 const Arm: React.FC<{ sx: number; sy: number; a1: number; a2: number; color: string; skin: string; thumb?: boolean }> = ({ sx, sy, a1, a2, color, skin, thumb }) => {
@@ -42,9 +57,11 @@ const Arm: React.FC<{ sx: number; sy: number; a1: number; a2: number; color: str
   );
 };
 
-export const Person: React.FC<Props> = ({ look, pose = "idle", mood = "smile", frame, phase = 0, x, y, scale = 1, flip, opacity = 1, rise = 1 }) => {
+export const Person: React.FC<Props> = ({ look, pose = "idle", mood = "smile", frame, phase = 0, x, y, scale = 1, flip, opacity = 1, rise = 1, full, walking }) => {
   const f = frame + phase;
-  const bob = Math.sin(f / 18) * 3;
+  const stride = Math.sin(f / 4.2);
+  const bob = walking ? -Math.abs(stride) * 9 : Math.sin(f / 18) * 3;
+  const VH = full ? 800 : 480;
   const blink = (f % 97) < 4 ? 0.12 : 1;
   const sleeve = look.chef ? "#FFFFFF" : look.top;
 
@@ -56,6 +73,7 @@ export const Person: React.FC<Props> = ({ look, pose = "idle", mood = "smile", f
   if (pose === "tap") R = [105 + Math.sin(f / 6) * 6, -25 - Math.max(0, Math.sin(f / 6)) * 15];
   if (pose === "phone") R = [35, 140];
   if (pose === "cheer") { R = [160 + Math.sin(f / 6) * 8, 10]; Lf = [-160 - Math.sin(f / 6) * 8, -10]; }
+  if (walking) { Lf = [-stride * 22, -12]; if (pose === "idle") R = [stride * 22, 12]; }
 
   const brow = mood === "stressed" ? 8 : mood === "focus" ? 4 : 0;
   const mouth =
@@ -69,11 +87,17 @@ export const Person: React.FC<Props> = ({ look, pose = "idle", mood = "smile", f
 
   return (
     <div style={{
-      position: "absolute", left: x, top: y + (1 - rise) * 260, width: 320 * scale, height: 480 * scale, opacity,
+      position: "absolute", left: x, top: y + (1 - rise) * 260, width: 320 * scale, height: VH * scale, opacity,
       transform: flip ? "scaleX(-1)" : undefined,
     }}>
-      <svg viewBox="0 0 320 480" width={320 * scale} height={480 * scale} style={{ overflow: "visible" }}>
+      <svg viewBox={`0 0 320 ${VH}`} width={320 * scale} height={VH * scale} style={{ overflow: "visible" }}>
         <g transform={`translate(0 ${bob})`}>
+          {full ? (
+            <g>
+              <Leg hx={124} a={walking ? stride * 20 : 2} pants={look.pants ?? "#2B3A4A"} shoes={look.shoes ?? "#1E2328"} />
+              <Leg hx={196} a={walking ? -stride * 20 : -2} pants={look.pants ?? "#2B3A4A"} shoes={look.shoes ?? "#1E2328"} />
+            </g>
+          ) : null}
           {/* hair behind head */}
           {look.hair === "bun" ? <circle cx={160} cy={58} r={40} fill={look.hairColor} /> : null}
           {look.hair === "hijab" ? (
