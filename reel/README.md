@@ -44,16 +44,16 @@ npm run manifest                 # rebuild docs/timing-manifest.md
 |---|---|---|
 | PACK_01 | `IMG_7878.WEBP` | باك الطابليت |
 | PACK_02 | `IMG_7876.WEBP` | باك الشاشة التاكتيل |
-| PACK_03 | `IMG_7876_01.WEBP` | Close view of PACK_02, because the two files are byte-identical |
+| PACK_03 | `IMG_7879.WEBP` | باك تاكتيل بالسكانر |
 | PACK_04 | `IMG_7875.WEBP` | باك تاكتيل بلا خيوط |
 
-If you supply a genuinely different third image, add its crop, masks and coordinates to `scripts/prepare_assets.py`. The carousel and the end card then show it as a separate pack.
+To add another pack, add its crop, masks and coordinates to `scripts/prepare_assets.py`, then its beat in `src/scenes/Carousel.tsx` and its place in `LINEUP`.
 
 ## What was done to the product photos
 
 - Hardware is cut out and upscaled 4×. Shapes are not redrawn.
 - All amounts on the POS screens and receipts are replaced by blank grey bars, as are the receipt text lines.
-- The tiny Caisse Pro Maroc marks on the `IMG_7875` and `IMG_7876` hardware are re-set from the real logo, because they were illegible in the source.
+- The tiny Caisse Pro Maroc marks on the `IMG_7875`, `IMG_7876` and `IMG_7879` hardware are re-set from the real logo, because they were illegible in the source.
 - For the assembly shot, the parts of the drawer and printer hidden behind other parts are filled in from neighbouring pixels.
 
 ## Licences

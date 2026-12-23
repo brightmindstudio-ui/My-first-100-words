@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the four square promo creatives into clean, price-free reel assets.
+"""Turn the square promo creatives into clean, price-free reel assets.
 
   source/*.WEBP -> crop hardware -> 4x upscale -> mask amounts on screens/receipts
                 -> cut out -> split IMG_7875 into screen / printer / paper / drawer
@@ -19,9 +19,9 @@ CACHE = Path(os.environ.get("REEL_CACHE", ROOT / ".cache")); CACHE.mkdir(exist_o
 SR_URL = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth"
 
 FILES = {"PACK_01": "IMG_7878.WEBP", "PACK_02": "IMG_7876.WEBP",
-         "PACK_03": "IMG_7876_01.WEBP", "PACK_04": "IMG_7875.WEBP"}
+         "PACK_03": "IMG_7879.WEBP", "PACK_04": "IMG_7875.WEBP"}
 CROP = {"IMG_7878": (10, 375, 910, 970), "IMG_7876": (60, 365, 815, 930),
-        "IMG_7875": (80, 362, 950, 970), "LOGO": (405, 10, 860, 135)}
+        "IMG_7875": (80, 362, 950, 970), "IMG_7879": (75, 365, 960, 984), "LOGO": (405, 10, 860, 135)}
 LOGO_FROM = "IMG_7875"
 
 # Blank areas that hold amounts: (x0,y0,x1,y1, [skeleton bars])
@@ -29,13 +29,18 @@ AMOUNTS = {
     "IMG_7875": [(1990, 505, 2385, 645, [(2010, 545, 2240, 590)])],
     "IMG_7878": [(2870, 455, 3240, 585, [(2895, 500, 3120, 542)])],
     "IMG_7876": [(1445, 970, 1550, 1125, [(1475, 992, 1532, 1010), (1475, 1036, 1532, 1054), (1475, 1084, 1532, 1106)])],
+    "IMG_7879": [(2050, 478, 2430, 596, [(2075, 512, 2300, 556)])],
 }
 # Receipt paper quads TL,TR,BR,BL
 PAPER = {
     "IMG_7875": [(2730, 1242), (3162, 1245), (3210, 1525), (2750, 1525)],
     "IMG_7878": [(502, 54), (1098, 58), (1056, 396), (474, 394)],
     "IMG_7876": [(346, 1008), (787, 1000), (798, 1278), (357, 1288)],
+    "IMG_7879": [(2876, 1441), (3216, 1441), (3250, 1667), (2893, 1667)],
 }
+# Curled paper keeps its photographed shape and shading; only the print is replaced by blank bars
+CURL = {"IMG_7879": [(2859, 1441), (3196, 1440), (3212, 1466), (3226, 1500), (3237, 1535), (3246, 1590), (3252, 1625), (3252, 1667), (2891, 1667),
+                     (2890, 1610), (2881, 1526), (2847, 1525), (2848, 1500), (2852, 1465)]}
 # Regions where hardware may exist (keeps floor shadows out)
 KEEP = {
     "IMG_7875": [[(0, 0), (2620, 0), (2620, 1300), (3480, 1300), (3480, 2352), (2620, 2354), (2590, 2342), (2512, 2200),
@@ -43,6 +48,9 @@ KEEP = {
     "IMG_7878": [[(0, 0), (3600, 0), (3600, 2052), (3395, 2052), (3385, 2086), (3275, 2086), (3265, 2052), (402, 2052), (395, 2080), (285, 2080), (278, 2052), (0, 2052)]],
     "IMG_7876": [[(0, 0), (3020, 0), (3020, 2042), (2875, 2046), (2868, 2086), (2795, 2088), (2786, 2050), (1402, 2114), (1396, 2154), (1322, 2154), (1312, 2119), (1262, 2119),
                   (1150, 1950), (1142, 2114), (88, 2124), (0, 2124)]],
+    "IMG_7879": [[(0, 0), (2650, 0), (2650, 1700), (2674, 1830), (2668, 2338), (2652, 2351), (2597, 2352), (2590, 2388), (2572, 2395), (2505, 2395), (2487, 2386), (2480, 2352),
+                  (256, 2352), (248, 2388), (230, 2395), (152, 2395), (136, 2386), (127, 2352), (72, 2351), (54, 2338), (0, 2300)],
+                 [(2673, 1500), (3520, 1500), (3520, 2300), (3488, 2352), (3466, 2374), (3420, 2386), (2800, 2390), (2768, 2374), (2735, 2310), (2673, 2172)]],
 }
 # Keys hanging below the drawer: filled polygons + ring arcs (polyline, stroke width)
 KEYS = {
@@ -53,7 +61,13 @@ KEYS = {
     "IMG_7876": ([[(2650, 2056), (2672, 2043), (2700, 2075), (2693, 2146), (2661, 2141), (2645, 2100)],
                   [(2665, 2138), (2691, 2138), (2690, 2200), (2675, 2203), (2668, 2190)]],
                  [([(2630, 2046), (2648, 2064)], 9), ([(2713, 2046), (2692, 2066)], 9)]),
+    "IMG_7879": ([[(1406, 2340), (1433, 2340), (1432, 2370), (1427, 2378), (1424, 2394), (1426, 2410), (1425, 2462), (1421, 2468), (1413, 2468), (1410, 2456), (1411, 2425), (1413, 2400), (1411, 2378), (1406, 2370)]], []),
 }
+# Background seen between the parts (stays transparent), and glossy surfaces that must stay opaque
+GAPS = {"IMG_7879": [(1600, 1240), (2215, 1240), (2215, 1400), (2262, 1545), (2225, 1556), (2212, 1580), (2140, 1470), (1700, 1470), (1680, 1440)]}
+SOLID = {"IMG_7879": [[(70, 1832), (2655, 1832), (2650, 2338), (70, 2338)], [(450, 1480), (2130, 1480), (2215, 1590), (2560, 1590), (2590, 1760), (2640, 1832), (85, 1820)],
+                      [(2690, 1535), (2835, 1535), (2835, 1790), (3470, 1790), (3480, 2340), (2790, 2375), (2690, 2170)],
+                      [(1090, 1262), (1650, 1262), (1685, 1440), (1690, 1475), (1055, 1475), (1055, 1445)], [(2236, 1562), (2565, 1562), (2575, 1760), (2222, 1760)]]}
 # The tiny white brand marks on the hardware lose legibility in the source; the same mark is re-set crisply.
 MARKS = {
     "IMG_7875": [((1240, 1147), (1534, 1147), (1534, 1222), (1240, 1222)),
@@ -62,6 +76,9 @@ MARKS = {
     "IMG_7876": [((1782, 1249), (1986, 1246), (1987, 1302), (1783, 1305)),
                  ((1368, 1777), (1594, 1771), (1595, 1829), (1369, 1835)),
                  ((268, 1424), (496, 1424), (496, 1484), (268, 1484))],
+    "IMG_7879": [((1226, 1117), (1589, 1117), (1589, 1208), (1226, 1208)),
+                 ((224, 1936), (588, 1936), (588, 2034), (224, 2034)),
+                 ((2848, 1845), (3100, 1845), (3100, 1915), (2848, 1915))],
 }
 
 
@@ -103,11 +120,23 @@ def paste_paper(img, quad, long=1.0):
     return cv2.warpPerspective(paper_texture(w, h), M, size, flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE), poly((size[1], size[0]), q2), off
 
 
-def mark(img, quad, logo_a):
-    q = np.float32(quad); x0, y0 = q.min(0).astype(int) - 12; x1, y1 = q.max(0).astype(int) + 12
+def curled(img, bars, m):
+    """Photographed paper without its print (rows of ink are filled from the paper around them), with the blank bars multiplied in."""
+    x0, y0, w, h = cv2.boundingRect((m > .5).astype(np.uint8)); r = np.s_[y0:y0 + h, x0:x0 + w]
+    g = cv2.cvtColor(img[r], cv2.COLOR_RGB2GRAY)
+    ink = (cv2.morphologyEx(g, cv2.MORPH_BLACKHAT, np.ones((31, 1), np.uint8)) > 4) & (np.arange(w) > 36) & (np.arange(w) < w - 14)
+    clean = cv2.inpaint(img[r], cv2.dilate(ink.astype(np.uint8), np.ones((9, 9))), 7, cv2.INPAINT_TELEA).astype(np.float32)
+    clean[:, 48:-24] = cv2.GaussianBlur(clean, (0, 0), 6)[:, 48:-24]
+    b = bars[r].astype(np.float32); ratio = np.where(b.min(2, keepdims=True) < 232, b / 245, 1)
+    out = img.copy(); out[r] = (clean * ratio * .975).clip(0, 255).astype(np.uint8)
+    return out
+
+
+def mark(img, quad, logo_a, grow=9):
+    q = np.float32(quad); x0, y0 = q.min(0).astype(int) - 3 - grow; x1, y1 = q.max(0).astype(int) + 3 + grow
     r = img[y0:y1, x0:x1]
     m = (r.max(2) > 74).astype(np.uint8)
-    img[y0:y1, x0:x1] = cv2.GaussianBlur(cv2.inpaint(r, cv2.dilate(m, np.ones((9, 9))), 5, cv2.INPAINT_TELEA), (0, 0), 1.5)
+    img[y0:y1, x0:x1] = cv2.GaussianBlur(cv2.inpaint(r, cv2.dilate(m, np.ones((grow, grow))), 5, cv2.INPAINT_TELEA), (0, 0), 1.5)
     h, w = logo_a.shape; c = q.mean(0); s = 0.96 * (q[1, 0] - q[0, 0]) / w      # keep the real logo's proportions
     ax = (q[1] - q[0]) / (q[1, 0] - q[0, 0]) * s; ay = np.float32([0, s])
     A = np.float32([[ax[0], ay[0], 0], [ax[1], ay[1], 0]]); A[:, 2] = c - A[:, :2] @ np.float32([w / 2, h / 2])
@@ -119,7 +148,7 @@ def cutout(name, img):
     L = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_RGB2GRAY), (0, 0), 1).astype(np.float32)
     dark = np.clip((190 - L) / 50, 0, 1)
     keep = sum(poly(img.shape, p) for p in KEEP[name]).clip(0, 1)
-    pm = poly(img.shape, PAPER[name])
+    pm = poly(img.shape, CURL.get(name, PAPER[name]))
     body = np.maximum(dark * keep, pm)
     b = (body > .5).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(b)
@@ -127,6 +156,8 @@ def cutout(name, img):
     inv = np.pad(1 - big, 1, constant_values=1); ff = inv.copy()
     cv2.floodFill(ff, None, (0, 0), 0); holes = ff[1:-1, 1:-1]                    # enclosed light areas = screens, logos
     a = np.maximum(body * cv2.dilate(big, np.ones((5, 5))), holes.astype(np.float32))
+    if name in GAPS: a = np.where(poly(img.shape, GAPS[name]) > .5, np.minimum(a, np.clip((150 - L) / 50, 0, 1)), a)
+    a = np.maximum.reduce([a] + [poly(img.shape, p) for p in SOLID.get(name, [])])
     k = np.zeros(a.shape, np.uint8)
     for line, w in KEYS[name][1]: cv2.polylines(k, [np.int32(line)], False, 255, w, cv2.LINE_AA)
     return np.maximum.reduce([a, k / 255.0] + [poly(img.shape, p) for p in KEYS[name][0]]).clip(0, 1).astype(np.float32)
@@ -179,7 +210,7 @@ def main():
                        route=svg_path((cv2.GaussianBlur(s, (0, 0), 2) > .5).astype(np.uint8), 1.6))
 
     # ---- packs ----
-    for k in ("IMG_7878", "IMG_7876", "IMG_7875"):
+    for k in ("IMG_7878", "IMG_7876", "IMG_7879", "IMG_7875"):
         img = up[k]; alpha = cutout(k, img)
         if k == "IMG_7875": alpha = np.maximum(alpha, poly(img.shape, [(2740, 1346), (3170, 1346), (3204, 1362), (3420, 1600), (2760, 1600)]))
         for x0, y0, x1, y1, bars in AMOUNTS[k]:
@@ -187,9 +218,11 @@ def main():
             m = cv2.GaussianBlur(poly(img.shape, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]), (0, 0), 3)[..., None]
             img[:] = (img * (1 - m) + col * m).astype(np.uint8)
             for b in bars: rr(img, b, (190, 201, 216))
-        for q in MARKS.get(k, []): img = mark(img, q, a)
+        for i, q in enumerate(MARKS.get(k, [])): img = mark(img, q, a, (13, 31, 31)[i] if k == "IMG_7879" else 9)
         clean = img.copy()
-        t, m, _ = paste_paper(img, PAPER[k]); m = m[..., None]
+        t, m, _ = paste_paper(img, PAPER[k])
+        if k in CURL: t, m = curled(img, t, poly(img.shape, CURL[k])), poly(img.shape, CURL[k])
+        m = m[..., None]
         img = (img * (1 - m) + t * m).astype(np.uint8)
         man["packs"][k] = dict(canvas=[img.shape[1], img.shape[0]], full=save(OUT / f"{k.lower()}_cut.webp", img, alpha, .5))
         if k != "IMG_7875": continue

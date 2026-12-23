@@ -1,5 +1,5 @@
 import { interpolate } from "remotion";
-import { COLORS, COPY, PACK_01_IMAGE, PACK_02_IMAGE, PACK_03_IMAGE, PACK_03_IS_DUPLICATE, PACK_04_IMAGE } from "../config";
+import { COLORS, COPY, PACK_01_IMAGE, PACK_02_IMAGE, PACK_03_IMAGE, PACK_04_IMAGE } from "../config";
 import { Abs, INOUT, Kinetic, Product, Receipt, Studio, glide, pop, tw } from "../lib";
 
 const CY = 880, CH = 1060, CW = 900, STEP = 1120;
@@ -48,18 +48,8 @@ export const Carousel: React.FC<{ l: number }> = ({ l }) => {
         <div style={{ position: "absolute", inset: 0, transform: `scale(${1 - 0.07 * Math.sin((flip * Math.PI) / 180)}) rotateY(${flip < 90 ? flip : flip - 180}deg)`, transformOrigin: `540px ${CY}px` }}>
           {flip < 90 ? beat(1, PACK_02_IMAGE, 1 - step, 36) : (
             <>
-              <Card style={{ overflow: "hidden" }}>
-                <div style={{ position: "absolute", left: -90, top: -CY + CH / 2, width: 1080, height: 1920 }}>
-                  <Product
-                    id={PACK_03_IS_DUPLICATE ? PACK_02_IMAGE : PACK_03_IMAGE}
-                    cx={PACK_03_IS_DUPLICATE ? tw(l, 74, 114, 610, 250, INOUT) : 540}
-                    cy={PACK_03_IS_DUPLICATE ? 810 : REST.cy}
-                    width={PACK_03_IS_DUPLICATE ? 1560 + (l - 72) * 1.6 : REST.width}
-                    sweep={(l - 78) / 24}
-                  />
-                </div>
-                <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 270, background: "linear-gradient(180deg,#fff 60%,rgba(255,255,255,0))" }} />
-              </Card>
+              <Card />
+              <Product id={PACK_03_IMAGE} cx={540} cy={REST.cy} width={850} lift={20 * pop(l, 76, 120, 15)} sweep={(l - 78) / 24} />
               <Label i={2} l={l} at={76} out={999} />
             </>
           )}

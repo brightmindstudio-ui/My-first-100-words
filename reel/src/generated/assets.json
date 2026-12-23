@@ -26,6 +26,19 @@
     "h": 2162
    }
   },
+  "IMG_7879": {
+   "canvas": [
+    3540,
+    2476
+   ],
+   "full": {
+    "src": "reel-assets/img_7879_cut.webp",
+    "x": 50,
+    "y": 38,
+    "w": 3445,
+    "h": 2432
+   }
+  },
   "IMG_7875": {
    "canvas": [
     3480,
@@ -50,8 +63,8 @@
    "md5": "9441d4a8e3dbc9c0b27f5cd99a714433"
   },
   "PACK_03": {
-   "file": "IMG_7876_01.WEBP",
-   "md5": "9441d4a8e3dbc9c0b27f5cd99a714433"
+   "file": "IMG_7879.WEBP",
+   "md5": "a43a85b9766c394d4d93452f856bf261"
   },
   "PACK_04": {
    "file": "IMG_7875.WEBP",

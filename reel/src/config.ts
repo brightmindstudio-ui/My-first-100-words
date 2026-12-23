@@ -3,7 +3,7 @@ import assets from "./generated/assets.json";
 /** Everything you are likely to edit lives here. */
 export const PACK_01_IMAGE = "IMG_7878";
 export const PACK_02_IMAGE = "IMG_7876";
-export const PACK_03_IMAGE = "IMG_7876_01"; // byte-identical to IMG_7876 today, see README
+export const PACK_03_IMAGE = "IMG_7879"; // the pack with the scanner
 export const PACK_04_IMAGE = "IMG_7875";
 
 export const COLORS = {
@@ -26,7 +26,7 @@ export const COPY = {
   packs: [
     { title: "باك الطابليت", parts: "طابليت + طابعة + درج النقود" },
     { title: "باك الشاشة التاكتيل", parts: "شاشة + طابعة + درج النقود" },
-    { title: "واجد للخدمة", parts: "" },
+    { title: "باك تاكتيل بالسكانر", parts: "شاشة + سكانر + طابعة + درج النقود" },
     { title: "باك تاكتيل بلا خيوط", parts: "شاشة + طابعة + درج النقود" },
   ],
   assembly1: "كلشي فبلاصة وحدة",
@@ -60,10 +60,7 @@ export const daysLeft = (publishDate: string) => {
 
 const packs = assets.packs as Record<string, { canvas: number[]; full: Layer }>;
 export type Layer = { src: string; x: number; y: number; w: number; h: number };
-const h = assets.hashes as Record<string, { md5: string }>;
-export const PACK_03_IS_DUPLICATE = h.PACK_03.md5 === h.PACK_02.md5;
-export const pack = (id: string) => packs[id] ?? packs[id.replace("_01", "")];
-export const LINEUP = PACK_03_IS_DUPLICATE
-  ? [PACK_02_IMAGE, PACK_01_IMAGE, PACK_04_IMAGE]
-  : [PACK_01_IMAGE, PACK_02_IMAGE, PACK_03_IMAGE, PACK_04_IMAGE];
+export const pack = (id: string) => packs[id];
+/** End card, top row then bottom row */
+export const LINEUP = [PACK_01_IMAGE, PACK_02_IMAGE, PACK_04_IMAGE, PACK_03_IMAGE];
 export { assets };

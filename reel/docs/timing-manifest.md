@@ -8,7 +8,7 @@
 | 2 | brand | 66–125 | 2.20 | 4.20 | 2.00 | Receipt-paper wipe, the logo grows from the top to the centre | باكات واجدين للخلاص / Caisse Pro Maroc |
 | 3 | pack1 | 126–161 | 4.20 | 5.40 | 1.20 | Carousel: PACK_01 tablet pack (ring match-cut in) | باك الطابليت |
 | 4 | pack2 | 162–197 | 5.40 | 6.60 | 1.20 | Carousel: PACK_02 touch-screen pack (vertical slide) | باك الشاشة التاكتيل |
-| 5 | pack3 | 198–233 | 6.60 | 7.80 | 1.20 | 3D card flip: PACK_03 (duplicate file, so shown as a close view of the same pack) | واجد للخدمة |
+| 5 | pack3 | 198–233 | 6.60 | 7.80 | 1.20 | 3D card flip: PACK_03 touch pack with scanner | باك تاكتيل بالسكانر / شاشة + سكانر + طابعة + درج النقود |
 | 6 | pack4 | 234–269 | 7.80 | 9.00 | 1.20 | Receipt wipe: PACK_04 wireless pack | باك تاكتيل بلا خيوط |
 | 7 | assembly | 270–359 | 9.00 | 12.00 | 3.00 | Magnetic assembly: screen, printer, drawer separate, scan line, snap | كلشي فبلاصة وحدة / باش تخدم بسهولة |
 | 8 | macro-screen | 360–386 | 12.00 | 12.90 | 0.90 | Macro 1: touch screen, tap on the button | سهلة. |

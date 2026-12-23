@@ -6,7 +6,7 @@
     {"id": "brand", "in": 66, "out": 126, "title": "Receipt-paper wipe, the logo grows from the top to the centre", "copy": "باكات واجدين للخلاص / Caisse Pro Maroc"},
     {"id": "pack1", "in": 126, "out": 162, "title": "Carousel: PACK_01 tablet pack (ring match-cut in)", "copy": "باك الطابليت"},
     {"id": "pack2", "in": 162, "out": 198, "title": "Carousel: PACK_02 touch-screen pack (vertical slide)", "copy": "باك الشاشة التاكتيل"},
-    {"id": "pack3", "in": 198, "out": 234, "title": "3D card flip: PACK_03 (duplicate file, so shown as a close view of the same pack)", "copy": "واجد للخدمة"},
+    {"id": "pack3", "in": 198, "out": 234, "title": "3D card flip: PACK_03 touch pack with scanner", "copy": "باك تاكتيل بالسكانر / شاشة + سكانر + طابعة + درج النقود"},
     {"id": "pack4", "in": 234, "out": 270, "title": "Receipt wipe: PACK_04 wireless pack", "copy": "باك تاكتيل بلا خيوط"},
     {"id": "assembly", "in": 270, "out": 360, "title": "Magnetic assembly: screen, printer, drawer separate, scan line, snap", "copy": "كلشي فبلاصة وحدة / باش تخدم بسهولة"},
     {"id": "macro-screen", "in": 360, "out": 387, "title": "Macro 1: touch screen, tap on the button", "copy": "سهلة."},

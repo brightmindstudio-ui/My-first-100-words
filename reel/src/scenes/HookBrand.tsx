@@ -58,7 +58,7 @@ export const RING = (() => {
   return { x: 110 + (assets.logo.symbol.x + assets.logo.symbol.w / 2) * s, y: 860 - (assets.logo.h * s) / 2 + 272 * s, r: 92 * s };
 })();
 
-const SMALL = { w: 340, cy: 232 }, BIG = { w: 860, cy: 860 }, END = { w: 720, cy: 400 };
+const SMALL = { w: 340, cy: 232 }, BIG = { w: 860, cy: 860 }, END = { w: 720, cy: 336 };
 /** The one logo of the film: on screen from first to last frame, transparent, in its own colours. */
 export const BrandLogo: React.FC<{ f: number }> = ({ f }) => {
   const up = pop(f, 57, 130, 16) * (1 - tw(f, 118, 131, 0, 1, INOUT));

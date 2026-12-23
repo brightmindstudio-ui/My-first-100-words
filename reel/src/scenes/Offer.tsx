@@ -4,7 +4,7 @@ import { AR, LAT } from "../fonts";
 import { Abs, INOUT, Kinetic, Product, Studio, glide, pop, tw } from "../lib";
 import { TILE } from "./UseCases";
 
-const PILL = { cx: 540, cy: 1212, w: 640, h: 136 };
+const PILL = { cx: 540, cy: 1262, w: 640, h: 136 };
 const TAG = { cx: 500, cy: 846, w: 640, h: 172, rot: -5 };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -21,11 +21,8 @@ export const Offer: React.FC<{ l: number; publishDate: string }> = ({ l, publish
   const pulse = 1 - 0.05 * Math.sin(Math.PI * tw(l, 153, 161, 0, 1, (n) => n));
   const card = glide(l, 47, 120), gone = tw(l, 80, 96, 0, 1, INOUT);
 
-  const n = LINEUP.length;
-  const slots = n === 3
-    ? [{ x: 296, y: 768, w: 390, z: 1 }, { x: 784, y: 768, w: 390, z: 1 }, { x: 540, y: 802, w: 500, z: 2 }]
-    : [{ x: 235, y: 800, w: 350, z: 1 }, { x: 845, y: 800, w: 350, z: 1 }, { x: 400, y: 860, w: 380, z: 2 }, { x: 690, y: 860, w: 380, z: 2 }];
-  // bottoms share one floor line
+  const slots = [{ x: 306, y: 582, w: 360, z: 1 }, { x: 774, y: 582, w: 360, z: 1 }, { x: 306, y: 866, w: 360, z: 2 }, { x: 774, y: 866, w: 360, z: 2 }];
+  // 2 x 2 grid so every pack stays readable; each row shares one floor line
   const slotCy = (i: number) => slots[i].y + 150 - (slots[i].w * pack(LINEUP[i]).full.h) / pack(LINEUP[i]).full.w / 2;
   const heroSlot = LINEUP.indexOf(PACK_01_IMAGE);
   const hero = { cx: mix(560, slots[heroSlot].x, gone), cy: mix(1180, slotCy(heroSlot), gone) + (1 - card) * 1250, w: mix(760, slots[heroSlot].w, gone) };
@@ -81,8 +78,8 @@ export const Offer: React.FC<{ l: number; publishDate: string }> = ({ l, publish
         <div dir="rtl" style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: AR, fontWeight: 700, fontSize: 68, color: "#fff", opacity: tw(l, 87, 93), transform: `scale(${0.85 + 0.15 * pop(l, 87)})`, whiteSpace: "nowrap" }}>{COPY.cta2}</div>
       </div>
 
-      <Kinetic text={COPY.cta1} f={l} at={98} y={1000} size={88} stagger={3} />
-      {([[COPY.website, 1308, 50, COLORS.blue, 112], [COPY.phone, 1384, 58, COLORS.ink, 117]] as const).map(([t, y, s, c, at]) => (
+      <Kinetic text={COPY.cta1} f={l} at={98} y={1048} size={88} stagger={3} />
+      {([[COPY.website, 1350, 50, COLORS.blue, 112], [COPY.phone, 1420, 58, COLORS.ink, 117]] as const).map(([t, y, s, c, at]) => (
         <div key={t} dir="ltr" style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", fontFamily: LAT, fontWeight: 800, fontSize: s, lineHeight: 1.3, color: c, letterSpacing: "-0.01em", opacity: tw(l, at, at + 6), transform: `translateY(${(1 - pop(l, at)) * 34}px)` }}>{t}</div>
       ))}
     </Abs>
