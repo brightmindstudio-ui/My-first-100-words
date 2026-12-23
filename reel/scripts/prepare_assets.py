@@ -193,7 +193,6 @@ def main():
         img = (img * (1 - m) + t * m).astype(np.uint8)
         man["packs"][k] = dict(canvas=[img.shape[1], img.shape[0]], full=save(OUT / f"{k.lower()}_cut.webp", img, alpha, .5))
         if k != "IMG_7875": continue
-        man["screen_outline"] = "M218 128L2378 132L2456 1118L382 1118Z"
 
         # ---- component layers of IMG_7875 (4x, for the assembly + macro shots) ----
         H, W = alpha.shape; yy, xx = np.mgrid[0:H, 0:W]
@@ -222,8 +221,6 @@ def main():
         t, m, off = paste_paper(img, PAPER[k], 1.7)
         man["layers"]["paper"] = save(OUT / "p4_paper.webp", t, m); man["layers"]["paper"]["y"] += off
         man["slot_y"] = 1524
-        dm = np.maximum(alpha, top) * edge * (yy > 1432) * (yy < 2352)
-        man["outline"] = [svg_path((v > .5).astype(np.uint8), 5)[0] for v in (pm, dm, np.minimum(alpha, mon))]
     for k, f in FILES.items(): man["hashes"][k] = dict(file=f, md5=hashlib.md5((SRC / f).read_bytes()).hexdigest())
     (ROOT / "src/generated/assets.json").write_text(json.dumps(man, indent=1))
     print("colors", man["colors"]); print("assets written to", OUT)

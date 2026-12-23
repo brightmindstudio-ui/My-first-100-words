@@ -1,11 +1,12 @@
 import { interpolate } from "remotion";
 import { COLORS, COPY, assets } from "../config";
-import { Abs, INOUT, Kinetic, Logo, OUT, Receipt, Studio, glide, pop, tw } from "../lib";
+import { Abs, INOUT, Kinetic, LayerImg, Logo, OUT, Receipt, Studio, glide, pop, tw } from "../lib";
 
 const SIL_W = 860, SIL_S = SIL_W / 3480, SIL_X = 110, SIL_Y = 1010;
+const L = assets.layers, HOOK_BLUR = 18; // px on the 1080 frame
 const SLOT_X = SIL_X + 2978 * SIL_S, SLOT_Y = SIL_Y + 1520 * SIL_S;
 
-/** 0-66: headline over an empty, dashed till outline (the thing the viewer has not found yet). */
+/** 0-66: headline over a till that is still out of focus (the thing the viewer has not found yet). */
 export const Hook: React.FC<{ f: number }> = ({ f }) => {
   const feed = 70 + 70 * tw(f, 0, 9) + 80 * tw(f, 12, 21) + 80 * tw(f, 24, 33) + 60 * tw(f, 38, 47); // prints in steps
   const g = tw(f, 51, 66, 0, 1, INOUT);
@@ -18,14 +19,13 @@ export const Hook: React.FC<{ f: number }> = ({ f }) => {
     <Abs>
       <Studio floor={1560} />
       <Abs style={{ transform: `scale(${1 + f * 0.0007})`, transformOrigin: "540px 300px" }}>
-        <svg width={1080} height={1920} style={{ position: "absolute" }}>
-          <g transform={`translate(${SIL_X} ${SIL_Y}) scale(${SIL_S})`} fill="none" strokeLinejoin="round">
-            {assets.outline.map((d) => (
-              <path key={d.length} d={d} fill="#f1f5fa" stroke={COLORS.blue} strokeWidth={15} strokeLinecap="round" strokeDasharray="46 44" strokeDashoffset={-f * 9} />
-            ))}
-            <path d={assets.screen_outline} stroke={COLORS.blue} strokeWidth={10} strokeLinecap="round" strokeDasharray="30 36" strokeDashoffset={f * 7} opacity={0.5} />
-          </g>
-        </svg>
+        {/* out-of-focus PACK_04: recognisable as a till, not readable; the printed receipt stays sharp */}
+        <div style={{ position: "absolute", left: SIL_X + 40, top: SIL_Y + 2290 * SIL_S, width: SIL_W - 60, height: 60, borderRadius: "50%", background: "rgba(14,20,34,.45)", filter: "blur(26px)" }} />
+        <div style={{ position: "absolute", left: SIL_X, top: SIL_Y, width: SIL_W, height: 2432 * SIL_S, filter: `blur(${HOOK_BLUR}px)` }}>
+          <div style={{ position: "absolute", width: 3480, height: 2432, transform: `scale(${SIL_S})`, transformOrigin: "0 0" }}>
+            <LayerImg l={L.printer} /><LayerImg l={L.drawer} /><LayerImg l={L.screen} />
+          </div>
+        </div>
         <Kinetic text={COPY.hook1} f={f} at={-14} y={284} size={118} />
         <Kinetic text={COPY.hook2} f={f} at={2} y={438} size={74} weight={800} latin />
         <Kinetic text={COPY.hook3} f={f} at={11} y={528} size={134} />

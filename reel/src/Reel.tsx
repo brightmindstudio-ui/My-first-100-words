@@ -39,7 +39,6 @@ export const Reel: React.FC<{ audio: boolean; guides: boolean; publishDate: stri
       <BrandLogo f={f} />
       {audio ? (
         <>
-          <Audio src={staticFile("audio/music.wav")} />
           <Audio src={staticFile("audio/sfx.wav")} />
           {getStaticFiles().some((x) => x.name === VO) ? <Audio src={staticFile(VO)} /> : null}
         </>

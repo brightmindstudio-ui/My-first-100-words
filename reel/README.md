@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| `out/caisse-pro-maroc-reel-2026.mp4` | Final reel with music and effects |
+| `out/caisse-pro-maroc-reel-2026.mp4` | Final reel with sound effects, no music |
 | `out/caisse-pro-maroc-reel-2026-silent.mp4` | Silent master |
 | `docs/voice-over.md` | Timed Darija voice-over script |
 | `docs/timing-manifest.md` | Every shot and sound effect with in/out times |
@@ -17,10 +17,10 @@ pip install numpy scipy opencv-python-headless onnx onnxruntime   # only for ass
 npm run preview                  # Remotion Studio (set guides=true to see the safe area)
 npm run render                   # silent master, then final MP4 with mastered audio
 npm run render -- --date=2026-12-26   # posting on another day: recomputes the days left
-npm run render -- --audio-only   # new voice-over or music, same picture (seconds)
+npm run render -- --audio-only   # new voice-over or effects level, same picture (seconds)
 npm run verify                   # specs, glitch frames, price OCR (OCR needs tesseract)
 npm run assets                   # rebuild cut-outs from public/reel-assets/source
-npm run audio                    # rebuild music.wav and sfx.wav from src/timeline.json
+npm run audio                    # rebuild sfx.wav from src/timeline.json
 npm run manifest                 # rebuild docs/timing-manifest.md
 ```
 
@@ -31,8 +31,9 @@ npm run manifest                 # rebuild docs/timing-manifest.md
 | Any on-screen text, phone, website, CTA | `COPY` in `src/config.ts` |
 | Days-left countdown | `PUBLISH_DATE` in `src/config.ts`, or `--date=` when rendering. Offer end is `OFFER_END` |
 | Colours | `COLORS` in `src/config.ts` (blue and light green are sampled from the logo) |
-| Voice-over | Add `public/audio/voiceover.wav`, then `npm run render -- --audio-only`. Music ducks under it automatically |
-| Music | Replace `public/audio/music.wav` (25 s, 48 kHz) |
+| Voice-over | Add `public/audio/voiceover.wav`, then `npm run render -- --audio-only`. The effects dip under it automatically |
+| Effects level | `SFX_GAIN` in `scripts/render.sh`, then `npm run render -- --audio-only` |
+| Blur of the opening pack | `HOOK_BLUR` in `src/scenes/HookBrand.tsx` |
 | Pack images | Replace the file in `public/reel-assets/source/`, update its coordinates in `scripts/prepare_assets.py`, run `npm run assets` |
 | Logo | Extracted from `IMG_7875.WEBP`. Overwrite `logo_symbol.webp` and `logo_wordmark.webp` in `public/reel-assets/` and adjust `logo` in `src/generated/assets.json` |
 | Shot timing | The picture timing lives in `src/scenes/`; `src/timeline.json` holds the shot list and the effect cues |
@@ -57,4 +58,4 @@ If you supply a genuinely different third image, add its crop, masks and coordin
 
 ## Licences
 
-Fonts: IBM Plex Sans Arabic and Plus Jakarta Sans (OFL, in `public/fonts`). Icons: Lucide (ISC). Music and effects: synthesised by `scripts/make_audio.py`, no third-party samples. Remotion is free for individuals and companies of up to three people; larger companies need a [licence](https://remotion.dev/license).
+Fonts: IBM Plex Sans Arabic and Plus Jakarta Sans (OFL, in `public/fonts`). Icons: Lucide (ISC). Sound effects: synthesised by `scripts/make_audio.py`, no third-party samples. Remotion is free for individuals and companies of up to three people; larger companies need a [licence](https://remotion.dev/license).
