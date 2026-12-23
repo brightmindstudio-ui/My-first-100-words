@@ -63,29 +63,28 @@ Fonts: IBM Plex Sans Arabic and Plus Jakarta Sans (OFL, in `public/fonts`). Icon
 
 ---
 
-# iPhone reel (50 s, no voice-over)
+# iPhone reel (15 s, no voice-over)
 
-A second, separate composition, `IPhoneReel`: the approved photo of the room, the real iPhone in it, a Google search for "Caisse Pro Maroc", the website, the five business categories, the packs and the end card.
+A second, separate composition, `IPhoneReel`: a lit iPhone on a blue velvet armchair, a liquid-glass notification, swipe up to Google, the website's categories, a tap on Minimarket, then the packs burst out of the phone and are swiped one by one. It ends with the offer date and the contact details.
 
 | Task | Command |
 |---|---|
 | Preview | `npm run preview`, then choose **IPhoneReel** |
 | Render | `npm run iphone:render` (`-- --audio-only` keeps the picture and only redoes the sound) |
 | Check the export | `npm run iphone:verify` |
-| Rebuild photo layers and website pictures | `npm run iphone:assets` |
+| Rebuild the background, wallpaper and website pictures | `npm run iphone:assets` |
 | Rebuild music and effects | `npm run iphone:audio` |
 | Rewrite the timing manifest | `npm run iphone:manifest` → `docs/iphone-timing-manifest.md` |
 
 Files in `out/`: `caisse-pro-maroc-iphone-reel.mp4` (music and effects), `-no-music.mp4` (effects only, for adding a song inside Instagram), `-silent.mp4` (picture master).
 
 **Where to change things**
-- Text: `src/iphone/copy.ts`. Times and camera: `src/iphone/timeline.json` (sound follows after `iphone:audio`).
-- Room photo: `public/iphone/source/background.png`. A different photo needs new screen corners and phone outline in `scripts/iphone_plate.py`.
-- Category pictures: `public/iphone/source/site/`, downloaded from caissepromaroc.com. `scripts/iphone_site.py` covers every amount on the tills, the customer display and the receipts; a new picture needs its own rectangles there.
+- Text: `src/iphone/copy.ts`. Pack names: `src/config.ts`. Times: `src/iphone/timeline.json` (120 BPM, half a second per beat).
+- Background: `public/iphone/source/phone_off.png` and `phone_on.png`. A new picture needs its crop in `scripts/iphone_plate.py` and the phone and screen rectangles in `src/iphone/stage.ts`.
+- Category pictures: `public/iphone/source/site/`, downloaded from caissepromaroc.com. `scripts/iphone_site.py` covers every amount; a new picture needs its own rectangles there.
 - Levels: `MUSIC_GAIN=-6dB SFX_GAIN=0dB npm run iphone:render -- --audio-only`.
 
 **Notes**
-- The iPhone is the one in the approved photo. It has a notch, so no Dynamic Island was painted over it.
-- The Google and Safari screens are rebuilt for the film. The website uses its own title, text, photos and category names; the category list is laid out for the film, and prices are left out.
-- The hand is a 3D render (`scripts/iphone_hand.py`) from CC0 MakeHuman data. Music and effects are original and synthesised.
-- Google Sans, Inter and Lato are under the SIL Open Font License (`public/fonts/OFL-*.txt`).
+- The glass bends the real picture behind it (SVG displacement inside `backdrop-filter`), which only Chromium draws. Render with Chrome.
+- The Google and Safari screens are rebuilt for the film. The website uses its own title, photos and category names; prices are left out.
+- Music and effects are original and synthesised. Google Sans, Inter and Lato are under the SIL Open Font License (`public/fonts/OFL-*.txt`).

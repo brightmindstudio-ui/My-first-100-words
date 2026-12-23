@@ -3,17 +3,17 @@ import { Img, staticFile } from "remotion";
 import { assets } from "../config";
 import { AR, GOOGLE, IOS } from "./fonts";
 import { Icon } from "./Icon";
-import { INOUT, OUT, SH, SW, T, mix, tw } from "./stage";
+import { INOUT, OUT, SH, T, mix, tw } from "./stage";
 
 const q = T.type.text;
 export const typed = (t: number) => Math.max(0, Math.min(q.length, Math.floor((t - T.type.from) / T.type.step) + 1));
 const abs = (s: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...s });
 
-/** Real position of the iPhone status row in the photo (left and right of the notch). */
-export const StatusBar: React.FC<{ color?: string }> = ({ color = "#16202f" }) => (
+/** Status row, left and right of the Dynamic Island. */
+export const StatusBar: React.FC<{ color?: string; time?: boolean }> = ({ color = "#16202f", time = true }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 49, color, fontFamily: IOS, fontWeight: 600, zIndex: 30 }}>
-    <span style={abs({ left: 28, top: 15, fontSize: 16.5, letterSpacing: "-.02em" })}>12:29</span>
-    <div style={abs({ right: 22, top: 18, display: "flex", gap: 5, alignItems: "center" })}>
+    <span style={abs({ left: 42, top: 17, fontSize: 17, letterSpacing: "-.02em" })}>{time ? "9:41" : ""}</span>
+    <div style={abs({ right: 30, top: 21, display: "flex", gap: 5, alignItems: "center" })}>
       <svg width="17" height="12">{[4, 6.5, 9, 11.5].map((h, i) => <rect key={i} x={i * 4.5} y={12 - h} width="3" height={h} rx="1" fill="currentColor" />)}</svg>
       <span style={{ fontSize: 12.5 }}>5G</span>
       <svg width="26" height="13"><rect x=".6" y=".6" width="21.800" height="11.800" rx="3.600" fill="none" stroke="currentColor" strokeOpacity=".45" /><rect x="2.200" y="2.200" width="15.500" height="8.600" rx="2.200" fill="currentColor" /><path d="M24 4.500v4c1-.400 1.500-1.100 1.500-2S25 4.900 24 4.500Z" fill="currentColor" opacity=".5" /></svg>
@@ -81,7 +81,7 @@ const Keyboard: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** Position of the elements the finger touches (screen units). */
-export const FIELD = [150, 338], SEARCH_KEY = [336, 804], RESULT = [170, 262];
+export const FIELD = [150, 338], SEARCH_KEY = [336, SH - 79], RESULT = [170, 262];
 
 const Pill: React.FC<{ y: number; x: number; focus: number; t: number }> = ({ y, x, focus, t }) => {
   const n = typed(t), blink = t < T.type.from ? Math.floor((t - T.field) * 2.4) % 2 === 0 : t < T.search;
@@ -136,20 +136,3 @@ export const SafariGoogleSearch: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-/** Lock screen shown when the phone wakes, swiped away to reveal Safari. */
-export const LockScreen: React.FC<{ t: number }> = ({ t }) => {
-  const on = tw(t, T.wake, T.wake + 0.55, 0, 1, OUT), up = tw(t, T.unlock + 0.12, T.unlock + 0.72, 0, 1, INOUT), l = assets.logo;
-  if (up >= 1) return null;
-  return (
-    <div style={abs({ inset: 0, zIndex: 40, transform: `translateY(${-up * SH * 1.02}px)`, background: "#05080d", overflow: "hidden", borderRadius: up > 0 ? 40 : 0 })}>
-      <div style={abs({ inset: 0, opacity: on, transform: `scale(${1.09 - 0.09 * on})`, background: "radial-gradient(420px 380px at 82% 12%, #7fc136 0%, rgba(127,193,54,0) 70%), radial-gradient(520px 520px at 10% 88%, #0a3f86, rgba(10,63,134,0) 75%), linear-gradient(165deg,#0f7fcb,#0b4a93 55%,#0b2a5b)" })} />
-      <div style={{ opacity: on }}>
-        <StatusBar color="#fff" />
-        <div style={abs({ left: 0, right: 0, top: 118, textAlign: "center", fontFamily: IOS, fontWeight: 600, fontSize: 86, letterSpacing: "-.04em", lineHeight: 1, color: "#fff" })}>12:29</div>
-        <div style={abs({ left: SW / 2 - 62, top: 392, width: 124, height: 124, borderRadius: 32, background: "rgba(255,255,255,.94)", display: "grid", placeItems: "center", boxShadow: "0 14px 40px rgba(4,20,50,.35)" })}><Img src={staticFile(l.symbol.src)} style={{ height: 84, width: (84 * l.symbol.w) / l.symbol.h }} /></div>
-        <div style={abs({ left: "50%", bottom: 9, width: 134, height: 5, marginLeft: -67, borderRadius: 3, background: "#fff" })} />
-      </div>
-    </div>
-  );
-};
-export { AR };

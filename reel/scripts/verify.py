@@ -8,7 +8,7 @@ import cv2, numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 f = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "out/caisse-pro-maroc-reel-2026.mp4")
-SEC = 50 if "iphone" in Path(f).name else 25; EVERY = 9 if SEC == 50 else 6      # expected length, OCR sampling step
+SEC = 15 if "iphone" in Path(f).name else 25; EVERY = 3 if SEC == 15 else 6      # expected length, OCR sampling step
 bad = []
 def ok(name, cond, info=""):
     print(("PASS " if cond else "FAIL ") + name, info); bad.append(name) if not cond else None
@@ -46,7 +46,7 @@ if shutil.which("tesseract"):
         def ocr(x):
             s = subprocess.run(["tesseract", str(x), "-", "--psm", "11", "-l", "eng"], capture_output=True, text=True, env={"OMP_THREAD_LIMIT": "1", "PATH": "/usr/bin:/bin"}).stdout
             s = re.sub(r"(?i)page?\s*1\s*[/1l|]\s*2|\b112\b", "", s)   # pager "Page 1 / 2" on the IMG_7876 screen
-            s = re.sub(r"31\s*/\s*12\s*/\s*2026|\+?212\s*660\s*29\s*23\s*16", "", s)
+            s = re.sub(r"31\s*/\s*12\s*/\s*2026|\b2026\b|\+?212\s*660\s*29\s*23\s*16", "", s)
             return (int(x.stem) - 1) * EVERY, re.findall(r"\b\d+[.,]\d{2}\b|\bDHS?\b|\bMAD\b|\b\d{4,5}\b|\d{2,}\s*%", s)
         with ThreadPoolExecutor(4) as ex: hits = [h for h in ex.map(ocr, sorted(Path(t).glob("*.jpg"))) if h[1]]
     def again(n):   # one-off misreads of JPEG noise do not repeat on a lossless, enlarged copy of the same frame

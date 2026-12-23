@@ -19,6 +19,7 @@ const D: Record<string, React.ReactNode> = {
   sparkle: <path d="M12 3l2 6.500L20.500 12 14 14.500 12 21l-2-6.500L3.500 12 10 9.500 12 3Z" />,
   store: <><path d="M4 11v9h16v-9M2.500 8 5 3.500h14L21.500 8a3 3 0 0 1-6.300 0 3.200 3.200 0 0 1-6.400 0 3 3 0 0 1-6.300 0ZM9.500 20v-5.500h5V20" /></>,
   dots: <><circle cx="5" cy="12" r="1.300" fill="currentColor" /><circle cx="12" cy="12" r="1.300" fill="currentColor" /><circle cx="19" cy="12" r="1.300" fill="currentColor" /></>,
+  unlock: <><rect x="4" y="11" width="16" height="10" rx="2.5" fill="currentColor" /><path d="M7.500 11V7a4.500 4.500 0 0 1 8.700-1.600" /></>,
   up: <path d="M12 20V4M5 11l7-7 7 7" />,
 };
 export const Icon: React.FC<{ n: string; s?: number; w?: number; color?: string; style?: React.CSSProperties }> = ({ n, s = 24, w = 2, color, style }) => (

@@ -1,114 +1,164 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
-import { COLORS, COPY, LINEUP, PACK_01_IMAGE, PACK_02_IMAGE, PACK_03_IMAGE, PACK_04_IMAGE, pack } from "../config";
-import { Logo } from "../lib";
+import { assets, COLORS, COPY, LINEUP, PACK_01_IMAGE, PACK_02_IMAGE, PACK_03_IMAGE, PACK_04_IMAGE, pack } from "../config";
 import { TXT } from "./copy";
-import { AR, LAT } from "./fonts";
-import { glass } from "./Glass";
+import { AR, IOS, LAT } from "./fonts";
+import { AppTile, LiquidGlass, Notification } from "./Glass";
 import { Icon } from "./Icon";
-import { Cam, INOUT, LIN, OUT, T, mix, pop, tw, uiToCanvas } from "./stage";
+import { INOUT, OUT, SCREEN, SH, T, U, hump, mix, pop, toCanvas, tw } from "./stage";
+import { cardRect } from "./Website";
 
 const abs = (s: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...s });
-export const PACKS = [PACK_01_IMAGE, PACK_02_IMAGE, PACK_03_IMAGE, PACK_04_IMAGE];
-/** Where the product picture sits on the website page when it is lifted out (screen units). */
-export const PRODUCT_RECT = { x: 24, y: 572, w: 342, h: 216 };
+const LIME = "#9be04a";
 
-const Cut: React.FC<{ id: string; w: number; sweep?: number; shadow?: number }> = ({ id, w, sweep = -1, shadow = 1 }) => {
-  const l = pack(id).full, h = (w * l.h) / l.w, u = `url(${staticFile(l.src)})`;
+/** Directional motion blur, in pixels. */
+export const Smear: React.FC<{ id: string; x?: number; y?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ id, x = 0, y = 0, style, children }) => {
+  const on = Math.abs(x) > 0.6 || Math.abs(y) > 0.6;
   return (
-    <div style={{ position: "relative", width: w, height: h }}>
-      <div style={abs({ left: "4%", right: "2%", bottom: -h * 0.03, height: h * 0.1, borderRadius: "50%", background: "#0b1c3a", opacity: 0.4 * shadow, filter: `blur(${w * 0.02}px)` })} />
-      <Img src={staticFile(l.src)} style={abs({ inset: 0, width: w, height: h })} />
-      {sweep > 0 && sweep < 1 ? <div style={abs({ inset: 0, WebkitMaskImage: u, maskImage: u, WebkitMaskSize: "100% 100%", maskSize: "100% 100%", background: `linear-gradient(105deg, transparent ${sweep * 150 - 42}%, rgba(127,193,54,.22) ${sweep * 150 - 32}%, rgba(255,255,255,.5) ${sweep * 150 - 24}%, rgba(60,150,230,.28) ${sweep * 150 - 16}%, transparent ${sweep * 150 - 6}%)` })} /> : null}
+    <div style={{ ...style, filter: on ? `url(#sm-${id})` : undefined }}>
+      {on ? <svg width="0" height="0" style={{ position: "absolute" }}><filter id={`sm-${id}`} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation={`${Math.abs(x).toFixed(2)} ${Math.abs(y).toFixed(2)}`} /></filter></svg> : null}
+      {children}
     </div>
   );
 };
 
-/** The scanner pack lifts out of the website, floats, then docks back. During the calendar scene the same card returns beside the tag. */
-export const ProductExtraction: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
-  const first = t < 38, at = first ? T.extract : T.tag - 0.35, out = first ? T.dock : T.endcard - 0.35;
-  if (t < at || t > out + 0.75) return null;
-  const r = PRODUCT_RECT, [x0, y0] = uiToCanvas(cam, r.x, r.y), [x1, y1] = uiToCanvas(cam, r.x + r.w, r.y + r.h);
-  const k = first ? tw(t, at, at + 1.25, 0, 1, INOUT) * (1 - tw(t, out, out + 0.7, 0, 1, INOUT)) : 1;
-  const show = first ? 1 : tw(t, at, at + 0.35) * (1 - tw(t, out, out + 0.4));
-  const enter = first ? 1 : pop(t, at, 17, 110);
-  const W = 890, Hh = 800, w = mix(x1 - x0, W, k), h = mix(y1 - y0, Hh, k), cx = mix((x0 + x1) / 2, 540, k), cy = mix((y0 + y1) / 2, first ? 1010 : 985, k) + (1 - enter) * 120 + Math.sin(t * 1.3) * 5 * k;
-  const rz = -2.6 * Math.sin(Math.min(1, Math.max(0, (t - at) / 2.4)) * Math.PI) * (first ? 1 : 0.4), sep = tw(k, 0.45, 1, 0, 1, LIN);
-  const sweep = first ? tw(t, T.extract + 1.1, T.extract + 2.5, 0, 1, INOUT) : tw(t, T.tag + 0.5, T.tag + 1.7, 0, 1, INOUT);
-  const g = glass(mix(0.98, 0.74, k), 26);
+/** One line of type that slams in from a side and leaves fast. */
+const Slam: React.FC<{ t: number; id: string; at: number; out: number; y: number; dx?: number; dy?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ t, id, at, out, y, dx = 0, dy = 0, children, style }) => {
+  if (t < at || t > out + 0.2) return null;
+  const p = pop(t, at, 16, 230), v = 1 - tw(t, at, at + 0.26, 0, 1, OUT), o = tw(t, out, out + 0.16);
   return (
-    <div style={abs({ left: cx - w / 2, top: cy - h / 2, width: w, height: h, opacity: show, perspective: 1900 })}>
-      <div style={abs({ left: "7%", right: "7%", bottom: -34 * k, height: 80, borderRadius: "50%", background: "#0a1730", opacity: 0.42 * k, filter: "blur(34px)" })} />
-      <div style={abs({ inset: 0, transform: `rotateX(${5 * Math.sin(k * Math.PI)}deg) rotateY(${mix(0, -3, k) + Math.sin(t * 0.9) * 1.4 * k}deg) rotateZ(${rz}deg)`, transformStyle: "flat" })}>
-        <div style={abs({ inset: 0, ...g, borderRadius: mix(8, 46, k), boxShadow: k > 0.02 ? g.boxShadow : "none" })} />
-        <div style={abs({ left: "50%", top: `${mix(50, 42, k)}%`, transform: `translate(-50%,-50%) translateY(${-14 * sep}px) scale(${1 + 0.035 * sep})` })}><Cut id={PACK_03_IMAGE} w={w * mix(0.9, 0.87, k)} sweep={sweep} shadow={1 + 0.2 * sep} /></div>
-        <div dir="rtl" style={abs({ left: 0, right: 0, bottom: 44, textAlign: "center", fontFamily: AR, opacity: tw(k, 0.82, 1, 0, 1, LIN) })}>
-          <div style={{ fontWeight: 700, fontSize: 60, lineHeight: 1.35, color: COLORS.ink }}>{COPY.packs[2].title}</div>
-          <div style={{ fontWeight: 600, fontSize: 33, lineHeight: 1.5, color: COLORS.mute }}>{COPY.packs[2].parts}</div>
-        </div>
+    <Smear id={id} x={dx ? v * 34 + o * 20 : 0} y={dy ? v * 30 : 0} style={abs({ left: 0, right: 0, top: y, transform: `translate(${(1 - p) * dx - o * dx * 0.7}px,${(1 - p) * dy}px) rotate(${(1 - p) * (dx ? -5 : 0)}deg)`, opacity: Math.min(1, tw(t, at, at + 0.08)) * (1 - o), textAlign: "center", ...style })}>{children}</Smear>
+  );
+};
+
+// ---------------------------------------------------------------- lock screen (inside the phone): the approved wallpaper, swiped up
+export const LockScreen: React.FC<{ t: number }> = ({ t }) => {
+  const up = tw(t, T.unlock, T.unlock + 0.36, 0, 1, INOUT); if (up >= 1) return null;
+  return (
+    <div style={abs({ inset: 0, zIndex: 40, transform: `translateY(${-up * SH * 1.02}px)`, borderRadius: 52 * Math.min(1, up * 8), overflow: "hidden", boxShadow: "0 20px 60px rgba(2,10,30,.5)" })}>
+      <Img src={staticFile("iphone/wallpaper.jpg")} style={abs({ inset: 0, width: "100%", height: "100%", transform: `scale(${1.06 - 0.06 * tw(t, 0, 1.4, 0, 1, OUT)})` })} />
+      <div style={abs({ left: 0, right: 0, top: 92, textAlign: "center", fontFamily: IOS, fontWeight: 500, fontSize: 108, letterSpacing: "-.055em", lineHeight: 1, color: "#fff" })}>9:41</div>
+      <div style={abs({ left: "50%", bottom: 9, width: 122, height: 5, marginLeft: -61, borderRadius: 3, background: "#fff" })} />
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- packs leave the phone
+const CARDS = [
+  { id: PACK_03_IMAGE, copy: COPY.packs[2], room: 3 }, // the scanner pack, on the minimarket that was tapped
+  { id: PACK_02_IMAGE, copy: COPY.packs[1], room: 1 },
+  { id: PACK_04_IMAGE, copy: COPY.packs[3], room: 4 },
+  { id: PACK_01_IMAGE, copy: COPY.packs[0], room: 2 },
+];
+const CW = 610, CH = 580, CY = 978, STEP = 452;
+const position = (t: number) => T.swipes.reduce((p, s) => p + pop(t, s, 17, 165), 0);
+
+const PackCard: React.FC<{ i: number; focus: number }> = ({ i, focus }) => {
+  const c = CARDS[i], l = pack(c.id).full, w = Math.min(CW * 1.0, (CH * 0.80 * l.w) / l.h), h = (w * l.h) / l.w;
+  return (
+    <>
+      <div style={abs({ inset: 0, borderRadius: 74, overflow: "hidden", background: "#e9f0f7", boxShadow: "0 46px 80px -20px rgba(1,8,28,.75), 0 10px 26px rgba(1,8,28,.35)" })}>
+        <Img src={staticFile(`iphone/cat${c.room}.webp`)} style={abs({ left: "-22%", top: "-30%", width: "144%", filter: "blur(9px) saturate(1.15) brightness(1.22)" })} />
+        <div style={abs({ inset: 0, background: "radial-gradient(78% 62% at 50% 56%, rgba(255,255,255,.90), rgba(255,255,255,.42) 62%, rgba(255,255,255,.10))" })} />
+        <div style={abs({ inset: 0, borderRadius: 74, boxShadow: "inset 0 0 0 3px rgba(255,255,255,.75), inset 0 3px 8px rgba(255,255,255,.9)" })} />
       </div>
-    </div>
+      <div style={abs({ left: (CW - w) / 2, top: CH * 0.53 - h / 2, width: w, height: h, transform: `scale(${1 + 0.07 * focus})` })}>
+        <div style={abs({ left: "4%", right: "2%", bottom: -h * 0.03, height: h * 0.1, borderRadius: "50%", background: "#0b1c3a", opacity: 0.45, filter: "blur(13px)" })} />
+        <Img src={staticFile(l.src)} style={abs({ inset: 0, width: w, height: h })} />
+      </div>
+    </>
   );
 };
 
-/** December 2026 on glass; it closes into a green tag next to the product. */
-export const CalendarMorph: React.FC<{ t: number }> = ({ t }) => {
-  const at = T.calendar, end = T.endcard - 0.35;
-  if (t < at || t > end + 0.4) return null;
-  const p = pop(t, at + 0.05, 16, 130), k = tw(t, T.tag, T.tag + 0.7, 0, 1, INOUT), o = tw(t, end, end + 0.35);
-  const w = mix(640, 410, k), h = mix(600, 104, k), cx = mix(540, 762, k), cy = mix(860, 578, k), g = glass(0.8, 26);
-  const mark = pop(t, at + 0.75, 12, 170), days = Array.from({ length: 31 }, (_, i) => i + 1); // 1 December 2026 is a Tuesday
-  const l1 = tw(t, T.tag + 0.55, T.tag + 0.95, 0, 1, OUT);
+export const PackCarousel: React.FC<{ t: number }> = ({ t }) => {
+  const at = T.burst, out = T.offer - 0.12; if (t < at || t > out + 0.3) return null;
+  const p = position(t), v = (position(t + 1 / 60) - position(t - 1 / 60)) * STEP, o = tw(t, out, out + 0.24);
+  const r = cardRect(2), [x0, y0] = toCanvas(r.x, r.y), w0 = r.w * U, h0 = r.h * U;
+  const k = pop(t, at, 13, 120), fan = pop(t, at + 0.16, 15, 130), leap = hump(t, at, at + 0.5);
+  const order = CARDS.map((_, i) => ({ i, d: ((((i - p + 2) % 4) + 4) % 4) - 2 })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+  const cur = ((Math.round(p) % 4) + 4) % 4, last = [at + 0.42, ...T.swipes.map((s) => s + 0.1)].filter((s) => t >= s).pop() ?? 99;
+  const n = tw(t, last, last + 0.3, 0, 1, OUT);
+  return (
+    <>
+      <Smear id="swipe" x={v * 0.17} y={leap * 9 + o * 22} style={abs({ inset: 0, opacity: 1 - o, transform: `translateY(${o * 260}px) scale(${1 - 0.25 * o})`, transformOrigin: "540px 978px" })}>
+        {order.map(({ i, d }) => {
+          const a = Math.abs(d), main = i === 0 && t < T.swipes[0], q = main ? k : 1, dd = d * (main ? 1 : fan);
+          if (!main && t < at + 0.16) return null;
+          const s = mix(1, 0.78, Math.min(1, a)), cx = 540 + dd * STEP, cy = CY + Math.min(1, a) * 34, sx = main ? mix(w0 / CW, s, q) : s, sy = main ? mix(h0 / CH, s, q) : s;
+          const X = main ? mix(x0 + w0 / 2, cx, q) : cx, Y = main ? mix(y0 + h0 / 2, cy, q) - leap * 60 : cy;
+          return <div key={i} style={abs({ left: X - CW / 2, top: Y - CH / 2, width: CW, height: CH, opacity: 1 - tw(a, 1.35, 1.8), transform: `rotate(${dd * 6.5 + (main ? leap * -4 : 0)}deg) scale(${sx},${sy})` })}>
+            <PackCard i={i} focus={Math.max(0, 1 - a) * (main ? k : 1)} />
+            <div style={abs({ inset: 0, borderRadius: 74, background: "#071a40", opacity: 0.34 * Math.min(1, a) })} />
+          </div>;
+        })}
+      </Smear>
+      <Notification t={t} id="pack" from={at + 0.34} to={out} y={1408} w={948} h={206} size={62}
+        title={<div style={{ opacity: n, transform: `translateX(${(1 - n) * 60}px)` }}>{CARDS[cur].copy.title}</div>}
+        sub={<div style={{ opacity: n, transform: `translateX(${(1 - n) * 100}px)` }}>{CARDS[cur].copy.parts}</div>} />
+    </>
+  );
+};
+
+/** Headline in the darkened screen while the packs go by. */
+export const PackHeadline: React.FC<{ t: number }> = ({ t }) => {
+  const at = T.burst + 0.3, out = T.offer - 0.12, f: React.CSSProperties = { fontFamily: AR, fontWeight: 700, fontSize: 73, lineHeight: 1.3 };
+  return (
+    <>
+      <Slam t={t} id="h1" at={at} out={out} y={512} dx={420} style={{ ...f, color: "#fff" }}>{TXT.ready1} <span style={{ color: LIME }}>{TXT.ready2}</span></Slam>
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- offer
+export const Offer: React.FC<{ t: number }> = ({ t }) => {
+  const at = T.offer, out = T.end - 0.14; if (t < at || t > out + 0.25) return null;
+  const p = pop(t, at + 0.02, 12, 210), v = 1 - tw(t, at, at + 0.24, 0, 1, OUT), o = tw(t, out, out + 0.18), f: React.CSSProperties = { fontFamily: AR, fontWeight: 700, color: "#fff" };
+  const w = 590, h = 640, y = 1000;
   return (
     <div style={{ opacity: 1 - o }}>
-      <div style={abs({ left: cx - w / 2, top: cy - h / 2 + (1 - p) * 90, width: w, height: h, opacity: tw(t, at, at + 0.3), transform: `scale(${0.96 + 0.04 * p}) rotate(${-3 * k * 1}deg)` })}>
-        <div style={abs({ inset: 0, ...g, borderRadius: mix(44, 30, k), overflow: "hidden" })} />
-        <div style={abs({ inset: 0, borderRadius: mix(44, 30, k), background: "linear-gradient(150deg,#5fb332,#3f8f22)", opacity: k, boxShadow: "inset 0 2px 0 rgba(255,255,255,.5), 0 18px 40px rgba(50,120,30,.4)" })} />
-        <div style={abs({ left: 0, right: 0, top: 0, height: h, overflow: "hidden", opacity: 1 - tw(k, 0, 0.5, 0, 1, LIN) })}>
-          <div style={abs({ left: 40, right: 40, top: 150, display: "grid", gridTemplateColumns: "repeat(7,1fr)", rowGap: 4, fontFamily: LAT, fontWeight: 700, fontSize: 30, textAlign: "center", color: COLORS.mute })}>
-            <span />
-            {days.map((d) => <span key={d} style={{ height: 78, lineHeight: "78px", position: "relative", color: d === 31 && mark > 0.4 ? "#fff" : undefined }}>{d === 31 ? <i style={abs({ left: "50%", top: "50%", width: 74, height: 74, margin: -37, borderRadius: 37, background: "linear-gradient(150deg,#6cbf2c,#3f8f22)", transform: `scale(${mark})`, boxShadow: "0 8px 20px rgba(60,140,30,.45)" })} /> : null}<b style={{ position: "relative" }}>{d}</b></span>)}
-          </div>
+      <Smear id="box" x={v * 10} y={v * 26} style={abs({ left: 540 - w / 2, top: y - h / 2, width: w, height: h, transform: `scale(${1.5 - 0.5 * p})`, opacity: tw(t, at, at + 0.1) })}>
+        <div style={abs({ inset: 0, borderRadius: 60, border: "5px solid rgba(255,255,255,.92)" })} />
+      </Smear>
+      <Slam t={t} id="o1" at={at + 0.05} out={out} y={690} dx={-420} style={{ ...f, fontSize: 112, lineHeight: 1.3 }}>{TXT.offer1}</Slam>
+      <Slam t={t} id="o2" at={at + 0.13} out={out} y={830} dx={420} style={{ ...f, fontSize: 116, lineHeight: 1.3, color: LIME }}>{TXT.offer2}</Slam>
+      <Slam t={t} id="o3" at={at + 0.24} out={out} y={1010} dy={120} style={{ ...f, fontSize: 62, lineHeight: 1.4 }}>{TXT.offer3}</Slam>
+      <Slam t={t} id="o4" at={at + 0.34} out={out} y={1112} dy={140} style={{ fontFamily: LAT, fontWeight: 800, fontSize: 98, lineHeight: 1.25, letterSpacing: "-.035em", color: "#fff" }}>{TXT.date}</Slam>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- end card
+export const EndCard: React.FC<{ t: number }> = ({ t }) => {
+  const at = T.end; if (t < at) return null;
+  const p = pop(t, at, 14, 150), W = 940, cw = W / 2 - 20;
+  return (
+    <>
+      <Slam t={t} id="site" at={at + 0.75} out={99} y={1512} dy={70} style={{ fontFamily: LAT, fontWeight: 800, fontSize: 60, letterSpacing: "-.02em", color: "#fff" }}>{TXT.site}</Slam>
+      <div style={abs({ left: 540 - W / 2, top: 505, width: W, height: 560, borderRadius: 66, background: "linear-gradient(170deg,#ffffff,#dfeaf5)", boxShadow: "0 40px 80px -20px rgba(1,8,28,.7), inset 0 3px 0 #fff", opacity: tw(t, at, at + 0.1), transform: `scale(${0.45 + 0.55 * p})` })}>
+        {LINEUP.map((id, i) => {
+          const q = pop(t, at + 0.05 + i * 0.07, 13, 170), l = pack(id).full, w = Math.min(cw - 40, (238 * l.w) / l.h), h = (w * l.h) / l.w;
+          return <div key={id} style={abs({ left: 20 + (i % 2) * cw, top: 22 + Math.floor(i / 2) * 264 + 238 - h, width: cw, height: h, display: "grid", placeItems: "end center", opacity: Math.min(1, q * 2), transform: `translateY(${(1 - q) * 110}px) scale(${0.7 + 0.3 * q})` })}>
+            <i style={abs({ left: 14, right: 14, bottom: -8, height: 18, borderRadius: "50%", background: "#0b1c3a", opacity: 0.35, filter: "blur(8px)" })} />
+            <Img src={staticFile(l.src)} style={{ position: "relative", width: w, height: h }} />
+          </div>;
+        })}
+      </div>
+      <Notification t={t} id="cta" from={at + 0.4} y={1204} w={980} h={228} size={72} title={TXT.cta1} sub={<span style={{ color: LIME, fontWeight: 700, fontSize: 52 }}>{TXT.cta2}</span>} />
+      <ContactBar t={t} at={at + 0.62} />
+    </>
+  );
+};
+const ContactBar: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  if (t < at) return null;
+  const p = pop(t, at, 13, 170), W = 860, H = 158, beat = 1 + 0.05 * hump((t - at - 0.8) % 1, 0, 0.36) * (t > at + 0.8 && t < T.durationInFrames / T.fps - 0.75 ? 1 : 0);
+  return (
+    <div style={abs({ left: 540 - W / 2, top: 1416 - H / 2, width: W, height: H, opacity: tw(t, at, at + 0.1), transform: `translateY(${(1 - p) * 90}px) scale(${0.7 + 0.3 * p})` })}>
+      <LiquidGlass id="tel" w={W} h={H} r={79}>
+        <div style={abs({ inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 32, fontFamily: LAT, fontWeight: 800, fontSize: 67, letterSpacing: "-.025em", color: "#fff", textShadow: "0 2px 14px rgba(2,14,44,.55)" })}>
+          <div style={{ transform: `scale(${beat})` }}><AppTile s={98} bg="linear-gradient(150deg,#77cf3c,#3f9a22)"><span style={{ color: "#fff" }}><Icon n="phone" s={54} w={2.2} /></span></AppTile></div>{TXT.phone}
         </div>
-        <div style={abs({ left: 0, right: 0, top: mix(34, 0, k), height: mix(100, h, k), display: "flex", alignItems: "center", justifyContent: "center", fontFamily: LAT, fontWeight: 800, fontSize: mix(76, 62, k), letterSpacing: "-.03em", color: k > 0.5 ? "#fff" : COLORS.ink })}>{TXT.date}</div>
-      </div>
-      <div dir="rtl" style={abs({ left: 90, right: 90, top: 1440, height: 216, borderRadius: 40, ...glass(0.78), opacity: l1, transform: `translateY(${(1 - l1) * 50}px)`, textAlign: "center", fontFamily: AR, fontWeight: 700, color: COLORS.ink, lineHeight: 1.4, display: "grid", alignContent: "center" })}>
-        <div style={{ fontSize: 60 }}>{TXT.offer1}</div>
-        <div style={{ fontSize: 50, color: COLORS.blue }}>{TXT.offer2} <span dir="ltr" style={{ fontFamily: LAT, fontWeight: 800, letterSpacing: "-.02em" }}>{TXT.date}</span></div>
-      </div>
+      </LiquidGlass>
     </div>
   );
 };
-
-/** Persistent transparent logo; on the end card it is traced once and grows. */
-export const ReelLogo: React.FC<{ t: number }> = ({ t }) => {
-  const k = tw(t, T.endcard - 0.1, T.endcard + 0.8), d = tw(t, T.logo, T.logo + 1.1, 0, 1, INOUT);
-  return (
-    <div style={{ filter: "drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.8)) drop-shadow(0 0 30px rgba(255,255,255,.75))" }}>
-      <Logo cx={540} cy={mix(228, 300, k)} width={mix(350, 560, k)} draw={d} drawOpacity={1 - tw(t, T.logo + 1.15, T.logo + 1.6)} />
-    </div>
-  );
-};
-
-/** 44-50 s: four packs, call to action, site and phone on one sheet of glass, in front of the real phone. */
-export const CaisseProEndCard: React.FC<{ t: number }> = ({ t }) => {
-  const at = T.endcard; if (t < at) return null;
-  const p = tw(t, at, at + 0.9, 0, 1, OUT), c = T.cta, L = (d: number) => { const k = tw(t, c + d, c + d + 0.55, 0, 1, OUT); return { opacity: k, transform: `translateY(${(1 - k) * 34}px)` }; };
-  const cell = 218;
-  return (
-    <div style={abs({ left: 80, width: 920, top: 868, height: 822, borderRadius: 56, ...glass(0.78, 30), opacity: tw(t, at, at + 0.35), transform: `translateY(${(1 - p) * 220}px)`, fontFamily: AR, color: COLORS.ink })}>
-      {LINEUP.map((id, i) => {
-        const k = pop(t, at + 0.45 + i * 0.14, 17, 120), l = pack(id).full, w = Math.min(cell - 8, (178 * l.w) / l.h);
-        return <div key={id} style={abs({ left: 24 + i * cell, top: 34, width: cell, height: 190, display: "grid", placeItems: "end center", opacity: Math.min(1, k * 1.6), transform: `translateY(${(1 - k) * 90}px) scale(${0.9 + 0.1 * k})` })}><Cut id={id} w={w} sweep={tw(t, at + 2.8 + i * 0.12, at + 3.8 + i * 0.12, 0, 1, INOUT)} /></div>;
-      })}
-      <div dir="rtl" style={abs({ left: 0, right: 0, top: 250, textAlign: "center", fontWeight: 700 })}>
-        <div style={{ fontSize: 82, lineHeight: 1.4, ...L(0) }}>{TXT.cta1}</div>
-        <div style={{ ...L(0.22), display: "inline-block", marginTop: 8, padding: "8px 56px 15px", borderRadius: 60, fontSize: 58, lineHeight: 1.45, color: "#fff", background: "linear-gradient(150deg,#58ab2e,#43911f)", boxShadow: "inset 0 2px 0 rgba(255,255,255,.45), 0 16px 34px rgba(60,140,30,.36)" }}>{TXT.cta2}</div>
-      </div>
-      <div style={abs({ left: 0, right: 0, top: 536, textAlign: "center", fontFamily: LAT, fontWeight: 800, letterSpacing: "-.02em" })}>
-        <div style={{ ...L(0.44), fontSize: 58, lineHeight: 1.3, color: COLORS.blue }}>{TXT.site}</div>
-        <div style={{ ...L(0.62), fontSize: 68, lineHeight: 1.2, marginTop: 28, display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}><span style={{ width: 78, height: 78, borderRadius: 24, background: "linear-gradient(150deg,#2a8fd6,#0366ac)", color: "#fff", display: "grid", placeItems: "center" }}><Icon n="phone" s={42} w={2.2} /></span>{TXT.phone}</div>
-      </div>
-    </div>
-  );
-};
+export { SCREEN };
