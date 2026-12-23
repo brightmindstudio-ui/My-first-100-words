@@ -82,9 +82,9 @@ export const CalendarMorph: React.FC<{ t: number }> = ({ t }) => {
 
 /** Persistent transparent logo; on the end card it is traced once and grows. */
 export const ReelLogo: React.FC<{ t: number }> = ({ t }) => {
-  const k = tw(t, T.endcard - 0.1, T.endcard + 0.8), a = tw(t, 0, 0.6, 0, 1, OUT), d = tw(t, T.logo, T.logo + 1.1, 0, 1, INOUT);
+  const k = tw(t, T.endcard - 0.1, T.endcard + 0.8), d = tw(t, T.logo, T.logo + 1.1, 0, 1, INOUT);
   return (
-    <div style={{ opacity: a, filter: "drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.8)) drop-shadow(0 0 30px rgba(255,255,255,.75))" }}>
+    <div style={{ filter: "drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.8)) drop-shadow(0 0 30px rgba(255,255,255,.75))" }}>
       <Logo cx={540} cy={mix(228, 300, k)} width={mix(350, 560, k)} draw={d} drawOpacity={1 - tw(t, T.logo + 1.15, T.logo + 1.6)} />
     </div>
   );
