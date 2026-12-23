@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| `out/caisse-pro-maroc-reel-2026.mp4` | Final reel with sound effects, no music |
+| `out/caisse-pro-maroc-reel-2026.mp4` | Final reel with voice-over and sound effects, no music |
 | `out/caisse-pro-maroc-reel-2026-silent.mp4` | Silent master |
 | `docs/voice-over.md` | Timed Darija voice-over script |
 | `docs/timing-manifest.md` | Every shot and sound effect with in/out times |
@@ -18,6 +18,7 @@ npm run preview                  # Remotion Studio (set guides=true to see the s
 npm run render                   # silent master, then final MP4 with mastered audio
 npm run render -- --date=2026-12-26   # posting on another day: recomputes the days left
 npm run render -- --audio-only   # new voice-over or effects level, same picture (seconds)
+npm run voice                    # recording -> pauses removed, phrases placed on their scenes
 npm run verify                   # specs, glitch frames, price OCR (OCR needs tesseract)
 npm run assets                   # rebuild cut-outs from public/reel-assets/source
 npm run audio                    # rebuild sfx.wav from src/timeline.json
@@ -31,7 +32,7 @@ npm run manifest                 # rebuild docs/timing-manifest.md
 | Any on-screen text, phone, website, CTA | `COPY` in `src/config.ts` |
 | Days-left countdown | `PUBLISH_DATE` in `src/config.ts`, or `--date=` when rendering. Offer end is `OFFER_END` |
 | Colours | `COLORS` in `src/config.ts` (blue and light green are sampled from the logo) |
-| Voice-over | Add `public/audio/voiceover.wav`, then `npm run render -- --audio-only`. The effects dip under it automatically |
+| Voice-over | Put the recording at `voice/recording.wav`, set the phrase cuts and times under `voice` in `src/timeline.json`, then `npm run voice` and `npm run render -- --audio-only`. The effects dip under it automatically |
 | Effects level | `SFX_GAIN` in `scripts/render.sh`, then `npm run render -- --audio-only` |
 | Blur of the opening pack | `HOOK_BLUR` in `src/scenes/HookBrand.tsx` |
 | Pack images | Replace the file in `public/reel-assets/source/`, update its coordinates in `scripts/prepare_assets.py`, run `npm run assets` |

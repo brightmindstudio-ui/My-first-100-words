@@ -16,6 +16,15 @@
     {"id": "urgency", "in": 549, "out": 639, "title": "Stack folds into calendar tile, tile morphs into tag on product card", "copy": "عرض نهاية العام كيسالي نهار 31/12/2026 / بقاو غير 8 أيام (computed from the publish date)"},
     {"id": "endcard", "in": 639, "out": 750, "title": "Tag becomes CTA button, logo lands and its symbol is traced, line-up, still hold", "copy": "ماتخليش العرض يفوتك / تواصل معانا دابا / caissepromaroc.com / +212 660 29 23 16"}
   ],
+  "voice": [
+    {"in": 0, "out": 1.98, "at": 0.03},
+    {"in": 2.12, "out": 3.12, "at": 2.13},
+    {"in": 3.8, "out": 5.24, "at": 5.0},
+    {"in": 5.74, "out": 6.6, "at": 9.5},
+    {"in": 6.85, "out": 9.34, "at": 10.52},
+    {"in": 9.97, "out": 12.07, "at": 18.4},
+    {"in": 12.57, "out": 14.96, "at": 21.55}
+  ],
   "sfx": [
     {"f": 0, "type": "hit", "g": 0.8}, {"f": 4, "type": "tick", "g": 0.7}, {"f": 13, "type": "tick", "g": 0.7}, {"f": 12, "type": "print", "g": 0.6}, {"f": 24, "type": "print", "g": 0.6}, {"f": 25, "type": "whoosh", "g": 0.45}, {"f": 38, "type": "print", "g": 0.5},
     {"f": 54, "type": "paper", "g": 1.0}, {"f": 54, "type": "whoosh", "g": 0.9}, {"f": 72, "type": "impact", "g": 0.7}, {"f": 118, "type": "whoosh", "g": 0.7},

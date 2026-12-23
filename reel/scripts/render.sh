@@ -20,10 +20,11 @@ fi
 
 SFX_GAIN=-5dB   # effects level in the final file; lower = quieter. There is no music.
 SFX="volume=7dB,alimiter=limit=0.72:attack=3:release=60:level=false,volume=$SFX_GAIN"
+VO_GAIN=3dB     # voice level (3 dB makes up for mono -> stereo)
 END='aresample=48000,atrim=0:25,asetpts=PTS-STARTPTS'
-if [ -f public/audio/voiceover.wav ]; then   # VO: levelled, and the effects dip while the voice speaks
+if [ -f public/audio/voiceover.wav ]; then   # VO: on top, and the effects dip while the voice speaks
   ffmpeg -y -v error -i "$OUT-silent.mp4" -i public/audio/sfx.wav -i public/audio/voiceover.wav -filter_complex \
-    "[2:a]loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=25,asplit[v1][v2];[1:a]$SFX[s];[s][v1]sidechaincompress=threshold=0.03:ratio=3:attack=15:release=250[d];[d][v2]amix=2:normalize=0,alimiter=limit=0.8:level=false,$END[a]" \
+    "[2:a]volume=$VO_GAIN,aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=25,asplit[v1][v2];[1:a]$SFX[s];[s][v1]sidechaincompress=threshold=0.01:ratio=6:attack=3:release=300[d];[d][v2]amix=2:normalize=0,alimiter=limit=0.85:level=false,$END[a]" \
     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -movflags +faststart "$OUT.mp4"
 else
   ffmpeg -y -v error -i "$OUT-silent.mp4" -i public/audio/sfx.wav -filter_complex "[1:a]$SFX,$END[a]" \
