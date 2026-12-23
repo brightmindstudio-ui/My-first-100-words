@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "durationInFrames": 750,
+  "shots": [
+    {"id": "hook", "in": 0, "out": 66, "title": "Logo on screen from frame 0 to the end; kinetic hook, empty dashed till outline, receipt starts printing", "copy": "مازال ما وجدتيش la Caisse enregistreuse ديالك؟ / قبل ما تسالي العام"},
+    {"id": "brand", "in": 66, "out": 126, "title": "Receipt-paper wipe, the logo grows from the top to the centre", "copy": "باكات واجدين للخلاص / Caisse Pro Maroc"},
+    {"id": "pack1", "in": 126, "out": 162, "title": "Carousel: PACK_01 tablet pack (ring match-cut in)", "copy": "باك الطابليت"},
+    {"id": "pack2", "in": 162, "out": 198, "title": "Carousel: PACK_02 touch-screen pack (vertical slide)", "copy": "باك الشاشة التاكتيل"},
+    {"id": "pack3", "in": 198, "out": 234, "title": "3D card flip: PACK_03 (duplicate file, so shown as a close view of the same pack)", "copy": "واجد للخدمة"},
+    {"id": "pack4", "in": 234, "out": 270, "title": "Receipt wipe: PACK_04 wireless pack", "copy": "باك تاكتيل بلا خيوط"},
+    {"id": "assembly", "in": 270, "out": 360, "title": "Magnetic assembly: screen, printer, drawer separate, scan line, snap", "copy": "كلشي فبلاصة وحدة / باش تخدم بسهولة"},
+    {"id": "macro-screen", "in": 360, "out": 387, "title": "Macro 1: touch screen, tap on the button", "copy": "سهلة."},
+    {"id": "macro-printer", "in": 387, "out": 415, "title": "Macro 2: printer, blank receipt feeds", "copy": "منظمة."},
+    {"id": "macro-drawer", "in": 415, "out": 450, "title": "Macro 3: cash drawer, lock detail, scan line", "copy": "واجدة. / واجدة باش تبدا"},
+    {"id": "usecases", "in": 450, "out": 549, "title": "Drawer slot opens into category stack", "copy": "قهوة · مطعم · بوتيك · ميني ماركت / المهم هو تلقى الحل اللي مناسب ليك"},
+    {"id": "urgency", "in": 549, "out": 639, "title": "Stack folds into calendar tile, tile morphs into tag on product card", "copy": "عرض نهاية العام كيسالي نهار 31/12/2026 / بقاو غير 8 أيام (computed from the publish date)"},
+    {"id": "endcard", "in": 639, "out": 750, "title": "Tag becomes CTA button, logo lands and its symbol is traced, line-up, still hold", "copy": "ماتخليش العرض يفوتك / تواصل معانا دابا / caissepromaroc.com / +212 660 29 23 16"}
+  ],
+  "sfx": [
+    {"f": 0, "type": "hit", "g": 0.8}, {"f": 4, "type": "tick", "g": 0.7}, {"f": 13, "type": "tick", "g": 0.7}, {"f": 12, "type": "print", "g": 0.6}, {"f": 24, "type": "print", "g": 0.6}, {"f": 25, "type": "whoosh", "g": 0.45}, {"f": 38, "type": "print", "g": 0.5},
+    {"f": 54, "type": "paper", "g": 1.0}, {"f": 54, "type": "whoosh", "g": 0.9}, {"f": 72, "type": "impact", "g": 0.7}, {"f": 118, "type": "whoosh", "g": 0.7},
+    {"f": 129, "type": "impact", "g": 0.6}, {"f": 160, "type": "whoosh", "g": 0.6}, {"f": 167, "type": "impact", "g": 0.6}, {"f": 196, "type": "flick", "g": 0.9}, {"f": 205, "type": "impact", "g": 0.5}, {"f": 228, "type": "paper", "g": 0.9}, {"f": 240, "type": "impact", "g": 0.6},
+    {"f": 272, "type": "whoosh", "g": 0.6}, {"f": 284, "type": "scan", "g": 0.6}, {"f": 311, "type": "magnet", "g": 0.9}, {"f": 318, "type": "magnet", "g": 1.0}, {"f": 325, "type": "magnet", "g": 1.1}, {"f": 331, "type": "settle", "g": 0.9}, {"f": 350, "type": "whoosh", "g": 0.7},
+    {"f": 375, "type": "tap", "g": 1.1}, {"f": 377, "type": "beep", "g": 0.7}, {"f": 382, "type": "whoosh", "g": 0.7}, {"f": 389, "type": "print", "g": 1.0}, {"f": 397, "type": "print", "g": 1.0}, {"f": 410, "type": "whoosh", "g": 0.7}, {"f": 419, "type": "lock", "g": 1.1}, {"f": 428, "type": "scan", "g": 0.5}, {"f": 443, "type": "whoosh", "g": 0.8},
+    {"f": 452, "type": "flick", "g": 0.8}, {"f": 459, "type": "flick", "g": 0.8}, {"f": 466, "type": "flick", "g": 0.8}, {"f": 474, "type": "lock", "g": 0.8}, {"f": 494, "type": "tick", "g": 0.5}, {"f": 502, "type": "tick", "g": 0.5}, {"f": 510, "type": "tick", "g": 0.5}, {"f": 518, "type": "tick", "g": 0.5}, {"f": 535, "type": "whoosh", "g": 0.7},
+    {"f": 547, "type": "flick", "g": 0.8}, {"f": 554, "type": "pop", "g": 1.0}, {"f": 599, "type": "whoosh", "g": 0.6}, {"f": 603, "type": "pop", "g": 1.0}, {"f": 612, "type": "settle", "g": 0.8}, {"f": 632, "type": "whoosh", "g": 0.7}, {"f": 639, "type": "rise", "g": 0.8}, {"f": 677, "type": "bass", "g": 1.0}, {"f": 703, "type": "tap", "g": 0.5}
+  ]
+}
