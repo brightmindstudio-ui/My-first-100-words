@@ -9,6 +9,7 @@
     "preview": "node src/renderer.js --format square --preview",
     "render": "node src/renderer.js --format square",
     "render:vertical": "node src/renderer.js --format vertical",
+    "nomusic": "node src/nomusic.js",
     "qa": "node src/renderer.js --format square --stills",
     "all": "npm run audio && npm run beatmap && npm run preview && npm run render && npm run render:vertical"
   },

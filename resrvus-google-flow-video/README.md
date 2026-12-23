@@ -20,6 +20,7 @@ npm run audio            # once more, so interface sounds follow the new times
 npm run preview
 npm run render           # square
 npm run render:vertical
+npm run nomusic          # copies without music, interface sounds only
 npm run qa               # stills of every scene in qa/frames
 ```
 
