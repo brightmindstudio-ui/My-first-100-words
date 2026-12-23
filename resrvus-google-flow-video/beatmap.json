@@ -1,0 +1,301 @@
+{
+ "note": "Edit \"events\" by hand to retime the film, then render again. \"npm run beatmap\" rebuilds this file from the audio.",
+ "audio": "assets/audio/resrvus-original-track.wav",
+ "offset": 0,
+ "duration": 15,
+ "bpmEstimate": 128,
+ "events": {
+  "search": 0.229,
+  "click": 1.866,
+  "select": 3.273,
+  "drop": 5.148,
+  "scan": 6.094,
+  "rows": 7.493,
+  "publish": 8.89,
+  "share": 9.838,
+  "link": 10.536,
+  "service": 11.244,
+  "slot": 11.713,
+  "confirm": 12.382,
+  "land": 13.11,
+  "logo": 13.829
+ },
+ "shiftFromPlan": {
+  "search": -0.005,
+  "click": -0.009,
+  "select": -0.008,
+  "drop": -0.008,
+  "scan": 0,
+  "rows": -0.007,
+  "publish": -0.016,
+  "share": -0.006,
+  "link": -0.011,
+  "service": -0.006,
+  "slot": -0.006,
+  "confirm": -0.04,
+  "land": -0.015,
+  "logo": 0.001
+ },
+ "onsets": [
+  {
+   "time": 0.01,
+   "strength": 0.016
+  },
+  {
+   "time": 0.229,
+   "strength": 0.079
+  },
+  {
+   "time": 1.616,
+   "strength": 0.04
+  },
+  {
+   "time": 1.866,
+   "strength": 1
+  },
+  {
+   "time": 2.155,
+   "strength": 0.304
+  },
+  {
+   "time": 2.265,
+   "strength": 0.208
+  },
+  {
+   "time": 2.335,
+   "strength": 0.452
+  },
+  {
+   "time": 2.454,
+   "strength": 0.149
+  },
+  {
+   "time": 2.584,
+   "strength": 0.164
+  },
+  {
+   "time": 2.804,
+   "strength": 0.519
+  },
+  {
+   "time": 3.043,
+   "strength": 0.184
+  },
+  {
+   "time": 3.273,
+   "strength": 0.565
+  },
+  {
+   "time": 3.512,
+   "strength": 0.187
+  },
+  {
+   "time": 3.741,
+   "strength": 0.667
+  },
+  {
+   "time": 3.891,
+   "strength": 0.173
+  },
+  {
+   "time": 3.981,
+   "strength": 0.23
+  },
+  {
+   "time": 4.21,
+   "strength": 0.545
+  },
+  {
+   "time": 4.36,
+   "strength": 0.169
+  },
+  {
+   "time": 4.45,
+   "strength": 0.231
+  },
+  {
+   "time": 4.679,
+   "strength": 0.514
+  },
+  {
+   "time": 4.829,
+   "strength": 0.152
+  },
+  {
+   "time": 4.919,
+   "strength": 0.214
+  },
+  {
+   "time": 5.148,
+   "strength": 0.706
+  },
+  {
+   "time": 5.298,
+   "strength": 0.211
+  },
+  {
+   "time": 5.388,
+   "strength": 0.204
+  },
+  {
+   "time": 5.617,
+   "strength": 0.565
+  },
+  {
+   "time": 5.857,
+   "strength": 0.227
+  },
+  {
+   "time": 7.493,
+   "strength": 0.765
+  },
+  {
+   "time": 7.673,
+   "strength": 0.204
+  },
+  {
+   "time": 7.752,
+   "strength": 0.247
+  },
+  {
+   "time": 7.862,
+   "strength": 0.224
+  },
+  {
+   "time": 7.962,
+   "strength": 0.515
+  },
+  {
+   "time": 8.132,
+   "strength": 0.136
+  },
+  {
+   "time": 8.201,
+   "strength": 0.21
+  },
+  {
+   "time": 8.431,
+   "strength": 0.578
+  },
+  {
+   "time": 8.6,
+   "strength": 0.181
+  },
+  {
+   "time": 8.67,
+   "strength": 0.223
+  },
+  {
+   "time": 8.89,
+   "strength": 0.78
+  },
+  {
+   "time": 9.079,
+   "strength": 0.196
+  },
+  {
+   "time": 9.369,
+   "strength": 0.528
+  },
+  {
+   "time": 9.608,
+   "strength": 0.192
+  },
+  {
+   "time": 9.838,
+   "strength": 0.542
+  },
+  {
+   "time": 10.077,
+   "strength": 0.181
+  },
+  {
+   "time": 10.307,
+   "strength": 0.536
+  },
+  {
+   "time": 10.536,
+   "strength": 0.202
+  },
+  {
+   "time": 10.776,
+   "strength": 0.532
+  },
+  {
+   "time": 11.015,
+   "strength": 0.188
+  },
+  {
+   "time": 11.244,
+   "strength": 0.667
+  },
+  {
+   "time": 11.384,
+   "strength": 0.161
+  },
+  {
+   "time": 11.444,
+   "strength": 0.248
+  },
+  {
+   "time": 11.713,
+   "strength": 0.568
+  },
+  {
+   "time": 11.853,
+   "strength": 0.157
+  },
+  {
+   "time": 11.913,
+   "strength": 0.255
+  },
+  {
+   "time": 12.182,
+   "strength": 0.473
+  },
+  {
+   "time": 12.322,
+   "strength": 0.127
+  },
+  {
+   "time": 12.382,
+   "strength": 0.086
+  },
+  {
+   "time": 12.571,
+   "strength": 0.05
+  },
+  {
+   "time": 12.881,
+   "strength": 0.047
+  },
+  {
+   "time": 13.11,
+   "strength": 0.809
+  },
+  {
+   "time": 13.33,
+   "strength": 0.154
+  },
+  {
+   "time": 13.39,
+   "strength": 0.267
+  },
+  {
+   "time": 13.459,
+   "strength": 0.171
+  },
+  {
+   "time": 13.589,
+   "strength": 0.475
+  },
+  {
+   "time": 13.829,
+   "strength": 0.514
+  },
+  {
+   "time": 14.567,
+   "strength": 0.048
+  }
+ ]
+}

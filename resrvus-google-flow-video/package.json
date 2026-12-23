@@ -1,0 +1,16 @@
+{
+  "name": "resrvus-google-flow-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "15-second Resrvus product film: search -> web app -> PDF menu -> booking page -> reservation",
+  "scripts": {
+    "audio": "node src/audio.js",
+    "beatmap": "node src/beatmap.js",
+    "preview": "node src/renderer.js --format square --preview",
+    "render": "node src/renderer.js --format square",
+    "render:vertical": "node src/renderer.js --format vertical",
+    "qa": "node src/renderer.js --format square --stills",
+    "all": "npm run audio && npm run beatmap && npm run preview && npm run render && npm run render:vertical"
+  },
+  "dependencies": { "playwright": "*" }
+}
