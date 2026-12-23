@@ -19,6 +19,7 @@ export const Offer: React.FC<{ l: number; publishDate: string }> = ({ l, publish
   const w = mix(mix(TILE.w, TAG.w, m1), PILL.w, m2), h = mix(mix(TILE.h, TAG.h, m1), PILL.h, m2);
   const rot = TAG.rot * m1 * (1 - m2) + sway;
   const pulse = 1 - 0.05 * Math.sin(Math.PI * tw(l, 153, 161, 0, 1, (n) => n));
+  const call = 1 + 0.08 * Math.sin(Math.PI * tw(l, 167, 175, 0, 1, (n) => n)); // the voice reads the number here
   const card = glide(l, 47, 120), gone = tw(l, 80, 96, 0, 1, INOUT);
 
   const slots = [{ x: 306, y: 582, w: 360, z: 1 }, { x: 774, y: 582, w: 360, z: 1 }, { x: 306, y: 866, w: 360, z: 2 }, { x: 774, y: 866, w: 360, z: 2 }];
@@ -80,7 +81,7 @@ export const Offer: React.FC<{ l: number; publishDate: string }> = ({ l, publish
 
       <Kinetic text={COPY.cta1} f={l} at={98} y={1048} size={88} stagger={3} />
       {([[COPY.website, 1350, 50, COLORS.blue, 112], [COPY.phone, 1420, 58, COLORS.ink, 117]] as const).map(([t, y, s, c, at]) => (
-        <div key={t} dir="ltr" style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", fontFamily: LAT, fontWeight: 800, fontSize: s, lineHeight: 1.3, color: c, letterSpacing: "-0.01em", opacity: tw(l, at, at + 6), transform: `translateY(${(1 - pop(l, at)) * 34}px)` }}>{t}</div>
+        <div key={t} dir="ltr" style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", fontFamily: LAT, fontWeight: 800, fontSize: s, lineHeight: 1.3, color: c, letterSpacing: "-0.01em", opacity: tw(l, at, at + 6), transform: `translateY(${(1 - pop(l, at)) * 34}px) scale(${t === COPY.phone ? call : 1})` }}>{t}</div>
       ))}
     </Abs>
   );

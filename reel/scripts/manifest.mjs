@@ -2,6 +2,10 @@
 import fs from "fs";
 const t = JSON.parse(fs.readFileSync(new URL("../src/timeline.json", import.meta.url)));
 const s = (f) => (f / t.fps).toFixed(2);
+// storyboard frame -> reel frame, see "sync"
+const at = (f) => { const x = f / t.fps, i = Math.max(1, t.sync.findIndex((k) => k[1] >= x)), [a, b] = [t.sync[i - 1], t.sync[i]]; return Math.round(t.fps * (a[0] + ((x - a[1]) * (b[0] - a[0])) / (b[1] - a[1]))); };
+t.shots = t.shots.map((x) => ({ ...x, in: at(x.in), out: at(x.out) }));
+t.sfx = t.sfx.map((x) => ({ ...x, f: at(x.f) }));
 const rows = t.shots.map((x, i) => `| ${i + 1} | ${x.id} | ${x.in}–${x.out - 1} | ${s(x.in)} | ${s(x.out)} | ${s(x.out - x.in)} | ${x.title} | ${x.copy} |`);
 const sfx = t.sfx.map((x) => `| ${x.f} | ${s(x.f)} | ${x.type} |`);
 fs.writeFileSync(new URL("../docs/timing-manifest.md", import.meta.url), `# Timing manifest

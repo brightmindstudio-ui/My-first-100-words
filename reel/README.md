@@ -6,7 +6,7 @@
 |---|---|
 | `out/caisse-pro-maroc-reel-2026.mp4` | Final reel with voice-over and sound effects, no music |
 | `out/caisse-pro-maroc-reel-2026-silent.mp4` | Silent master |
-| `docs/voice-over.md` | Timed Darija voice-over script |
+| `docs/voice-over.md` | Voice-over text with its times |
 | `docs/timing-manifest.md` | Every shot and sound effect with in/out times |
 
 ## Commands
@@ -37,7 +37,7 @@ npm run manifest                 # rebuild docs/timing-manifest.md
 | Blur of the opening pack | `HOOK_BLUR` in `src/scenes/HookBrand.tsx` |
 | Pack images | Replace the file in `public/reel-assets/source/`, update its coordinates in `scripts/prepare_assets.py`, run `npm run assets` |
 | Logo | Extracted from `IMG_7875.WEBP`. Overwrite `logo_symbol.webp` and `logo_wordmark.webp` in `public/reel-assets/` and adjust `logo` in `src/generated/assets.json` |
-| Shot timing | The picture timing lives in `src/scenes/`; `src/timeline.json` holds the shot list and the effect cues |
+| Shot timing | The scenes in `src/scenes/` and the cues in `src/timeline.json` use storyboard frames. `sync` in `src/timeline.json` maps reel seconds to storyboard seconds, so the picture follows the voice |
 
 ## Packs
 

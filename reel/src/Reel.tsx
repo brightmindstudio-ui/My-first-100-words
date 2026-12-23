@@ -1,7 +1,7 @@
 import { Audio, AbsoluteFill, getStaticFiles, staticFile, useCurrentFrame } from "remotion";
 import "./fonts";
 import { COLORS } from "./config";
-import { Abs, INOUT, tw } from "./lib";
+import { Abs, INOUT, synced, tw } from "./lib";
 import { Brand, BrandLogo, Hook, RING } from "./scenes/HookBrand";
 import { Carousel } from "./scenes/Carousel";
 import { SLOT, Stage } from "./scenes/Stage";
@@ -12,7 +12,7 @@ import { Offer } from "./scenes/Offer";
 const VO = "audio/voiceover.wav";
 
 export const Reel: React.FC<{ audio: boolean; guides: boolean; publishDate: string }> = ({ audio, guides, publishDate }) => {
-  const f = useCurrentFrame();
+  const f = synced(useCurrentFrame());
   const ring = tw(f, 118, 131, 0, 1, (n) => n * n * (3 - 2 * n)); // logo ring -> window into the carousel
   const r = RING.r + (1650 - RING.r) * ring * ring;
   const slot = tw(f, 443, 455, 0, 1, INOUT); // drawer slot -> window into the use cases

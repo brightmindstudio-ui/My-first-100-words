@@ -24,8 +24,16 @@ def small(path):
     return np.frombuffer(raw, np.uint8).reshape(-1, 320, 180).astype(np.float32)
 A = small(f)
 # a glitch frame differs from both neighbours while the neighbours agree with each other
-n1, n2 = np.abs(A[1:-1] - A[:-2]).mean((1, 2)), np.abs(A[1:-1] - A[2:]).mean((1, 2)); nn = np.abs(A[2:] - A[:-2]).mean((1, 2))
-g = [i + 1 for i in range(len(nn)) if min(n1[i], n2[i]) > 2.5 and nn[i] < .8 * min(n1[i], n2[i])]
+# Fast receipt-paper wipes can look like that too, so a frame must stand out both as is and blurred over 40 rows.
+def isolated(X):
+    n1, n2 = np.abs(X[1:-1] - X[:-2]).mean((1, 2)), np.abs(X[1:-1] - X[2:]).mean((1, 2)); nn = np.abs(X[2:] - X[:-2]).mean((1, 2))
+    return {i + 1 for i in range(len(nn)) if min(n1[i], n2[i]) > 2.5 and nn[i] < .8 * min(n1[i], n2[i])}
+def glitches(X):
+    c = np.cumsum(np.pad(X, ((0, 0), (1, 0), (0, 0))), 1)
+    return sorted(isolated(X) & isolated((c[:, 40:] - c[:, :-40]) / 40))
+B = A.copy(); B[205, 60:] = 245          # planted fault: a frame whose products failed to draw
+g = glitches(A)
+ok("glitch control: the same test does see a planted fault", 205 in glitches(B))
 ok("no isolated glitch frames", not g, g)
 ok("last 10 frames are still", np.abs(A[-10:] - A[-1]).max(0).mean() < .4)
 if len(sys.argv) > 2:

@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, Img, interpolate, spring, staticFile } from "remotion";
 import { COLORS, Layer, assets, pack } from "./config";
 import { AR, LAT } from "./fonts";
+import timeline from "./timeline.json";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const OUT = Easing.bezier(0.16, 1, 0.3, 1);
@@ -15,6 +16,10 @@ export const pop = (f: number, s: number, stiffness = 190, damping = 17) =>
   spring({ frame: f - s, fps: 30, config: { stiffness, damping, mass: 0.7 } });
 /** critically damped spring, no overshoot */
 export const glide = (f: number, s: number, stiffness = 150) => pop(f, s, stiffness, 24);
+
+/** Picture follows the voice: reel seconds -> storyboard seconds ("sync" in timeline.json). Shots and effects are authored in storyboard frames. */
+export const synced = (frame: number) =>
+  30 * interpolate(frame / 30, timeline.sync.map((k) => k[0]), timeline.sync.map((k) => k[1]), clamp);
 
 export const Abs: React.FC<React.PropsWithChildren<{ style?: React.CSSProperties }>> = ({ style, children }) => (
   <div style={{ position: "absolute", inset: 0, ...style }}>{children}</div>

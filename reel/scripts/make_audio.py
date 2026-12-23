@@ -13,6 +13,7 @@ from scipy.signal import butter, sosfilt
 ROOT = Path(__file__).resolve().parent.parent
 T = json.loads((ROOT / "src/timeline.json").read_text())
 SR, FPS = 48000, T["fps"]; DUR = T["durationInFrames"] / FPS; N = int(DUR * SR)
+REEL, SRC = zip(*T["sync"])               # cues are storyboard frames; the reel is re-timed to the voice
 rng = np.random.default_rng(2026)
 t_ = lambda d: np.arange(int(d * SR)) / SR
 
@@ -65,7 +66,7 @@ def main():
     out = ROOT / "public/audio"; out.mkdir(exist_ok=True, parents=True)
     s = np.zeros((2, N))
     for i, e in enumerate(T["sfx"]):
-        put(s, fx(e["type"]), e["f"] / FPS, e["g"], [0, .22, -.22][i % 3] if e["type"] in ("flick", "magnet", "tick") else 0)
+        put(s, fx(e["type"]), np.interp(e["f"] / FPS, SRC, REEL), e["g"], [0, .22, -.22][i % 3] if e["type"] in ("flick", "magnet", "tick") else 0)
     tail = int(.5 * SR); s[:, -tail:] *= np.cos(np.linspace(0, np.pi / 2, tail))
     s *= .887 / np.abs(s).max()
     wavfile.write(out / "sfx.wav", SR, (s.T * 32767).astype(np.int16))

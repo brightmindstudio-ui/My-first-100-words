@@ -1,18 +1,18 @@
-# Voice-over script (Darija)
+# Voice-over (Darija)
 
-Record as one WAV (48 kHz, mono or stereo, no music), max 25 s, first word at 0:00.
-Save it as `voice/recording.wav`; the README explains how it is cut and placed.
-The recording in use says these five lines in 15 s; it is placed at 0:00, 0:05, 0:09.5, 0:18.4 and 0:21.5.
-Tone: fast, friendly, like talking to a shop owner you know. Not a radio advert.
+The recording in use is `voice/recording.wav` (31.7 s). `npm run voice` removes its pauses, speeds it up by 1.15 without
+changing the pitch, and writes `public/audio/voiceover.wav`. The picture is re-timed to it with `sync` in `src/timeline.json`.
 
-| Time | On screen | Say | Pronunciation (Latin letters) |
-|---|---|---|---|
-| 0:00 – 0:03.8 | Hook, then logo | مازال ما وجدتيش la Caisse enregistreuse ديالك؟ قبل ما يسالي العام، | Mazal ma wjedtich la caisse enregistreuse dyalek? Qbel ma ysali l'3am, |
-| 0:04.2 – 0:06.5 | Packs | اختار الباك اللي مناسب ليك. | khtar l'pack lli mnaseb lik. |
-| 0:09 – 0:14 | Assembly, details | Caisse Pro Maroc: باكات واجدين للخلاص، باش تبدا بسهولة. | Caisse Pro Maroc: packat wajdin l'lkhlass, bach tebda b'souhoula. |
-| 0:18.3 – 0:21.2 | Calendar, days left | عرض نهاية العام بقاو ليه غير 8 أيام. | 3ard nihayat l'3am bqaw lih ghir 8 iyam. |
-| 0:21.5 – 0:24.5 | End card | ماتخليش العرض يفوتك — تواصل معانا دابا. | Ma tkhellich l'3ard yfoutek, twasel m3ana daba. |
+| Time | On screen | Says |
+|---|---|---|
+| 0:00 – 0:02.7 | Hook | مازال ما وجدتيش la Caisse enregistreuse ديالك؟ قبل ما يسالي العام، |
+| 0:02.7 – 0:04.9 | Logo | Caisse Pro Maroc جابت ليك باكات واجدين للخدمة. |
+| 0:04.9 – 0:07.2 | Packs 1–3 | باك الطابليت، باك التاكتيل، باك بالسكانر. |
+| 0:07.3 – 0:08.4 | Pack 4 | اختار اللي مناسب ليك. |
+| 0:08.4 – 0:10.2 | Assembly | كلشي فبلاصة وحدة، باش تخدم بسهولة. |
+| 0:10.3 – 0:12.2 | Close-ups | سهلة، منظمة، وواجدة باش تبدا. |
+| 0:12.2 – 0:15.9 | Shop types | عند قهوة، مطعم، بوتيك ولا ميني ماركت؟ كاين الحل ديالك. |
+| 0:15.9 – 0:17.9 | Calendar, days left | عرض نهاية العام بقاو ليه غير تمن أيام. |
+| 0:17.9 – 0:24.8 | End card | ماتخليش العرض يفوتك، تواصل معانا دابا ف Caisse Pro Maroc point com ولا ف واتساب 06 60 29 23 16. |
 
-Leave 0:15 – 0:18 empty: the shop types are on screen there.
-
-"8 أيام" is correct for a reel posted on 23 December 2026. If you post on another day, change the number in the recording and render with `npm run render -- --date=YYYY-MM-DD`. To keep one recording valid until the end, say instead: عرض نهاية العام كيسالي نهار 31 دجنبر. (3ard nihayat l'3am kaysali nhar 31 décembre.)
+"تمن أيام" is correct for a reel posted on 23 December 2026. If you post on another day, change that sentence in the recording and render with `npm run render -- --date=YYYY-MM-DD`. A sentence that stays valid until the end: عرض نهاية العام كيسالي نهار واحد وتلاتين دجنبر.

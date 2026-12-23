@@ -22,7 +22,7 @@ export const COPY = {
   hook2: "la Caisse enregistreuse", // Latin line, set left-to-right
   hook3: "ديالك؟",
   hookAccent: "قبل ما يسالي العام",
-  tagline: "باكات واجدين للخلاص",
+  tagline: "باكات واجدين للخدمة",
   packs: [
     { title: "باك الطابليت", parts: "طابليت + طابعة + درج النقود" },
     { title: "باك الشاشة التاكتيل", parts: "شاشة + طابعة + درج النقود" },

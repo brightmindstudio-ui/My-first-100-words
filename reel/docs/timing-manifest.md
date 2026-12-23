@@ -4,73 +4,73 @@
 
 | # | Shot | Frames | In (s) | Out (s) | Length (s) | Picture | Copy |
 |---|---|---|---|---|---|---|---|
-| 1 | hook | 0–65 | 0.00 | 2.20 | 2.20 | Logo on screen from frame 0 to the end; kinetic hook, blurred till (PACK_04), receipt starts printing | مازال ما وجدتيش la Caisse enregistreuse ديالك؟ / قبل ما يسالي العام |
-| 2 | brand | 66–125 | 2.20 | 4.20 | 2.00 | Receipt-paper wipe, the logo grows from the top to the centre | باكات واجدين للخلاص / Caisse Pro Maroc |
-| 3 | pack1 | 126–161 | 4.20 | 5.40 | 1.20 | Carousel: PACK_01 tablet pack (ring match-cut in) | باك الطابليت |
-| 4 | pack2 | 162–197 | 5.40 | 6.60 | 1.20 | Carousel: PACK_02 touch-screen pack (vertical slide) | باك الشاشة التاكتيل |
-| 5 | pack3 | 198–233 | 6.60 | 7.80 | 1.20 | 3D card flip: PACK_03 touch pack with scanner | باك تاكتيل بالسكانر / شاشة + سكانر + طابعة + درج النقود |
-| 6 | pack4 | 234–269 | 7.80 | 9.00 | 1.20 | Receipt wipe: PACK_04 wireless pack | باك تاكتيل بلا خيوط |
-| 7 | assembly | 270–359 | 9.00 | 12.00 | 3.00 | Magnetic assembly: screen, printer, drawer separate, scan line, snap | كلشي فبلاصة وحدة / باش تخدم بسهولة |
-| 8 | macro-screen | 360–386 | 12.00 | 12.90 | 0.90 | Macro 1: touch screen, tap on the button | سهلة. |
-| 9 | macro-printer | 387–414 | 12.90 | 13.83 | 0.93 | Macro 2: printer, blank receipt feeds | منظمة. |
-| 10 | macro-drawer | 415–449 | 13.83 | 15.00 | 1.17 | Macro 3: cash drawer, lock detail, scan line | واجدة. / واجدة باش تبدا |
-| 11 | usecases | 450–548 | 15.00 | 18.30 | 3.30 | Drawer slot opens into category stack | قهوة · مطعم · بوتيك · ميني ماركت / المهم هو تلقى الحل اللي مناسب ليك |
-| 12 | urgency | 549–638 | 18.30 | 21.30 | 3.00 | Stack folds into calendar tile, tile morphs into tag on product card | عرض نهاية العام كيسالي نهار 31/12/2026 / بقاو غير 8 أيام (computed from the publish date) |
-| 13 | endcard | 639–749 | 21.30 | 25.00 | 3.70 | Tag becomes CTA button, logo lands and its symbol is traced, line-up, still hold | ماتخليش العرض يفوتك / تواصل معانا دابا / caissepromaroc.com / +212 660 29 23 16 |
+| 1 | hook | 0–82 | 0.00 | 2.77 | 2.77 | Logo on screen from frame 0 to the end; kinetic hook, blurred till (PACK_04), receipt starts printing | مازال ما وجدتيش la Caisse enregistreuse ديالك؟ / قبل ما يسالي العام |
+| 2 | brand | 83–143 | 2.77 | 4.80 | 2.03 | Receipt-paper wipe, the logo grows from the top to the centre | باكات واجدين للخدمة / Caisse Pro Maroc |
+| 3 | pack1 | 144–170 | 4.80 | 5.70 | 0.90 | Carousel: PACK_01 tablet pack (ring match-cut in) | باك الطابليت |
+| 4 | pack2 | 171–192 | 5.70 | 6.43 | 0.73 | Carousel: PACK_02 touch-screen pack (vertical slide) | باك الشاشة التاكتيل |
+| 5 | pack3 | 193–222 | 6.43 | 7.43 | 1.00 | 3D card flip: PACK_03 touch pack with scanner | باك تاكتيل بالسكانر / شاشة + سكانر + طابعة + درج النقود |
+| 6 | pack4 | 223–250 | 7.43 | 8.37 | 0.93 | Receipt wipe: PACK_04 wireless pack | باك تاكتيل بلا خيوط |
+| 7 | assembly | 251–306 | 8.37 | 10.23 | 1.87 | Magnetic assembly: screen, printer, drawer separate, scan line, snap | كلشي فبلاصة وحدة / باش تخدم بسهولة |
+| 8 | macro-screen | 307–319 | 10.23 | 10.67 | 0.43 | Macro 1: touch screen, tap on the button | سهلة. |
+| 9 | macro-printer | 320–335 | 10.67 | 11.20 | 0.53 | Macro 2: printer, blank receipt feeds | منظمة. |
+| 10 | macro-drawer | 336–368 | 11.20 | 12.30 | 1.10 | Macro 3: cash drawer, lock detail, scan line | واجدة. / واجدة باش تبدا |
+| 11 | usecases | 369–476 | 12.30 | 15.90 | 3.60 | Drawer slot opens into category stack | قهوة · مطعم · بوتيك · ميني ماركت / المهم هو تلقى الحل اللي مناسب ليك |
+| 12 | urgency | 477–559 | 15.90 | 18.67 | 2.77 | Stack folds into calendar tile, tile morphs into tag on product card | عرض نهاية العام كيسالي نهار 31/12/2026 / بقاو غير 8 أيام (computed from the publish date) |
+| 13 | endcard | 560–749 | 18.67 | 25.00 | 6.33 | Tag becomes CTA button, logo lands and its symbol is traced, line-up, still hold | ماتخليش العرض يفوتك / تواصل معانا دابا / caissepromaroc.com / +212 660 29 23 16 |
 
 ## Sound effects
 
 | Frame | Time (s) | Effect |
 |---|---|---|
 | 0 | 0.00 | hit |
-| 4 | 0.13 | tick |
-| 13 | 0.43 | tick |
-| 12 | 0.40 | print |
-| 24 | 0.80 | print |
-| 25 | 0.83 | whoosh |
-| 38 | 1.27 | print |
-| 54 | 1.80 | paper |
-| 54 | 1.80 | whoosh |
-| 72 | 2.40 | impact |
-| 118 | 3.93 | whoosh |
-| 129 | 4.30 | impact |
-| 160 | 5.33 | whoosh |
-| 167 | 5.57 | impact |
-| 196 | 6.53 | flick |
-| 205 | 6.83 | impact |
-| 228 | 7.60 | paper |
-| 240 | 8.00 | impact |
-| 272 | 9.07 | whoosh |
-| 284 | 9.47 | scan |
-| 311 | 10.37 | magnet |
-| 318 | 10.60 | magnet |
-| 325 | 10.83 | magnet |
-| 331 | 11.03 | settle |
-| 350 | 11.67 | whoosh |
-| 375 | 12.50 | tap |
-| 377 | 12.57 | beep |
-| 382 | 12.73 | whoosh |
-| 389 | 12.97 | print |
-| 397 | 13.23 | print |
-| 410 | 13.67 | whoosh |
-| 419 | 13.97 | lock |
-| 428 | 14.27 | scan |
-| 443 | 14.77 | whoosh |
-| 452 | 15.07 | flick |
-| 459 | 15.30 | flick |
-| 466 | 15.53 | flick |
-| 474 | 15.80 | lock |
-| 494 | 16.47 | tick |
-| 502 | 16.73 | tick |
-| 510 | 17.00 | tick |
-| 518 | 17.27 | tick |
-| 535 | 17.83 | whoosh |
-| 547 | 18.23 | flick |
-| 554 | 18.47 | pop |
-| 599 | 19.97 | whoosh |
-| 603 | 20.10 | pop |
-| 612 | 20.40 | settle |
-| 632 | 21.07 | whoosh |
-| 639 | 21.30 | rise |
-| 677 | 22.57 | bass |
-| 703 | 23.43 | tap |
+| 5 | 0.17 | tick |
+| 16 | 0.53 | tick |
+| 15 | 0.50 | print |
+| 30 | 1.00 | print |
+| 32 | 1.07 | whoosh |
+| 48 | 1.60 | print |
+| 68 | 2.27 | paper |
+| 68 | 2.27 | whoosh |
+| 89 | 2.97 | impact |
+| 136 | 4.53 | whoosh |
+| 146 | 4.87 | impact |
+| 169 | 5.63 | whoosh |
+| 174 | 5.80 | impact |
+| 192 | 6.40 | flick |
+| 199 | 6.63 | impact |
+| 218 | 7.27 | paper |
+| 228 | 7.60 | impact |
+| 252 | 8.40 | whoosh |
+| 258 | 8.60 | scan |
+| 271 | 9.03 | magnet |
+| 275 | 9.17 | magnet |
+| 278 | 9.27 | magnet |
+| 281 | 9.37 | settle |
+| 299 | 9.97 | whoosh |
+| 315 | 10.50 | tap |
+| 315 | 10.50 | beep |
+| 318 | 10.60 | whoosh |
+| 321 | 10.70 | print |
+| 326 | 10.87 | print |
+| 333 | 11.10 | whoosh |
+| 340 | 11.33 | lock |
+| 348 | 11.60 | scan |
+| 362 | 12.07 | whoosh |
+| 372 | 12.40 | flick |
+| 379 | 12.63 | flick |
+| 387 | 12.90 | flick |
+| 395 | 13.17 | lock |
+| 417 | 13.90 | tick |
+| 426 | 14.20 | tick |
+| 435 | 14.50 | tick |
+| 443 | 14.77 | tick |
+| 462 | 15.40 | whoosh |
+| 475 | 15.83 | flick |
+| 481 | 16.03 | pop |
+| 516 | 17.20 | whoosh |
+| 519 | 17.30 | pop |
+| 529 | 17.63 | settle |
+| 552 | 18.40 | whoosh |
+| 560 | 18.67 | rise |
+| 604 | 20.13 | bass |
+| 644 | 21.47 | tap |
