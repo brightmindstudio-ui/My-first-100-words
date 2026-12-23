@@ -4,7 +4,7 @@
 
 | # | Shot | Frames | In (s) | Out (s) | Length (s) | Picture | Copy |
 |---|---|---|---|---|---|---|---|
-| 1 | hook | 0–65 | 0.00 | 2.20 | 2.20 | Logo on screen from frame 0 to the end; kinetic hook, empty dashed till outline, receipt starts printing | مازال ما وجدتيش la Caisse enregistreuse ديالك؟ / قبل ما تسالي العام |
+| 1 | hook | 0–65 | 0.00 | 2.20 | 2.20 | Logo on screen from frame 0 to the end; kinetic hook, empty dashed till outline, receipt starts printing | مازال ما وجدتيش la Caisse enregistreuse ديالك؟ / قبل ما يسالي العام |
 | 2 | brand | 66–125 | 2.20 | 4.20 | 2.00 | Receipt-paper wipe, the logo grows from the top to the centre | باكات واجدين للخلاص / Caisse Pro Maroc |
 | 3 | pack1 | 126–161 | 4.20 | 5.40 | 1.20 | Carousel: PACK_01 tablet pack (ring match-cut in) | باك الطابليت |
 | 4 | pack2 | 162–197 | 5.40 | 6.60 | 1.20 | Carousel: PACK_02 touch-screen pack (vertical slide) | باك الشاشة التاكتيل |

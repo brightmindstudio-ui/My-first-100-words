@@ -2,7 +2,7 @@
   "fps": 30,
   "durationInFrames": 750,
   "shots": [
-    {"id": "hook", "in": 0, "out": 66, "title": "Logo on screen from frame 0 to the end; kinetic hook, empty dashed till outline, receipt starts printing", "copy": "مازال ما وجدتيش la Caisse enregistreuse ديالك؟ / قبل ما تسالي العام"},
+    {"id": "hook", "in": 0, "out": 66, "title": "Logo on screen from frame 0 to the end; kinetic hook, empty dashed till outline, receipt starts printing", "copy": "مازال ما وجدتيش la Caisse enregistreuse ديالك؟ / قبل ما يسالي العام"},
     {"id": "brand", "in": 66, "out": 126, "title": "Receipt-paper wipe, the logo grows from the top to the centre", "copy": "باكات واجدين للخلاص / Caisse Pro Maroc"},
     {"id": "pack1", "in": 126, "out": 162, "title": "Carousel: PACK_01 tablet pack (ring match-cut in)", "copy": "باك الطابليت"},
     {"id": "pack2", "in": 162, "out": 198, "title": "Carousel: PACK_02 touch-screen pack (vertical slide)", "copy": "باك الشاشة التاكتيل"},

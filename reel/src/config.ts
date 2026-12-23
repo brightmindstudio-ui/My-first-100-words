@@ -21,7 +21,7 @@ export const COPY = {
   hook1: "مازال ما وجدتيش",
   hook2: "la Caisse enregistreuse", // Latin line, set left-to-right
   hook3: "ديالك؟",
-  hookAccent: "قبل ما تسالي العام",
+  hookAccent: "قبل ما يسالي العام",
   tagline: "باكات واجدين للخلاص",
   packs: [
     { title: "باك الطابليت", parts: "طابليت + طابعة + درج النقود" },

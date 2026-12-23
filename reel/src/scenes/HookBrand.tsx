@@ -30,7 +30,7 @@ export const Hook: React.FC<{ f: number }> = ({ f }) => {
         <Kinetic text={COPY.hook2} f={f} at={2} y={438} size={74} weight={800} latin />
         <Kinetic text={COPY.hook3} f={f} at={11} y={528} size={134} />
         <Kinetic text={COPY.hookAccent} f={f} at={22} y={722} size={104} color={COLORS.blue} stagger={2} />
-        <div style={{ position: "absolute", right: 150, top: 870, width: 780 * tw(f, 34, 46), height: 12, borderRadius: 6, background: COLORS.greenLight }} />
+        <div style={{ position: "absolute", right: 150, top: 890, width: 780 * tw(f, 34, 46), height: 12, borderRadius: 6, background: COLORS.greenLight }} />
       </Abs>
       {g > 0 ? (
         <div style={{ position: "absolute", left: b.x, top: b.y, width: b.w, height: b.h, background: `linear-gradient(120deg, ${COLORS.blue}, #0a7fce)`, borderRadius: 60 * (1 - g) + 8 }} />

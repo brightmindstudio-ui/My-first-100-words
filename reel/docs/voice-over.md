@@ -6,7 +6,7 @@ Tone: fast, friendly, like talking to a shop owner you know. Not a radio advert.
 
 | Time | On screen | Say | Pronunciation (Latin letters) |
 |---|---|---|---|
-| 0:00 – 0:03.8 | Hook, then logo | مازال ما وجدتيش la Caisse enregistreuse ديالك؟ قبل ما تسالي العام، | Mazal ma wjedtich la caisse enregistreuse dyalek? Qbel ma tsali l'3am, |
+| 0:00 – 0:03.8 | Hook, then logo | مازال ما وجدتيش la Caisse enregistreuse ديالك؟ قبل ما يسالي العام، | Mazal ma wjedtich la caisse enregistreuse dyalek? Qbel ma ysali l'3am, |
 | 0:04.2 – 0:06.5 | Packs | اختار الباك اللي مناسب ليك. | khtar l'pack lli mnaseb lik. |
 | 0:09 – 0:14 | Assembly, details | Caisse Pro Maroc: باكات واجدين للخلاص، باش تبدا بسهولة. | Caisse Pro Maroc: packat wajdin l'lkhlass, bach tebda b'souhoula. |
 | 0:18.3 – 0:21.2 | Calendar, days left | عرض نهاية العام بقاو ليه غير 8 أيام. | 3ard nihayat l'3am bqaw lih ghir 8 iyam. |
