@@ -11,10 +11,18 @@
     "render": "bash scripts/render.sh",
     "verify": "python3 scripts/verify.py",
     "manifest": "node scripts/manifest.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "iphone:assets": "python3 scripts/iphone_plate.py && python3 scripts/iphone_site.py",
+    "iphone:audio": "python3 scripts/iphone_audio.py",
+    "iphone:render": "bash scripts/render_iphone.sh",
+    "iphone:verify": "python3 scripts/verify.py out/caisse-pro-maroc-iphone-reel.mp4",
+    "iphone:manifest": "node scripts/iphone_manifest.mjs"
   },
   "dependencies": {
+    "@fontsource/google-sans": "^5.3.5",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/lato": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@remotion/cli": "^4.0.551",
     "react": "^19.3.1",

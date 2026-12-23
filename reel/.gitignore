@@ -4,3 +4,4 @@ out/*
 !out/caisse-pro-maroc-reel-2026.mp4
 !out/caisse-pro-maroc-reel-2026-silent.mp4
 __pycache__/
+!out/caisse-pro-maroc-iphone-reel*.mp4

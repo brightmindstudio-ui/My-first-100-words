@@ -1,0 +1,43 @@
+{
+  "fps": 30,
+  "durationInFrames": 1500,
+  "scenes": [
+    { "name": "Establishing shot", "component": "RealBackgroundScene", "from": 0, "to": 4 },
+    { "name": "Close-up, the iPhone wakes", "component": "IPhoneCloseUp", "from": 4, "to": 8 },
+    { "name": "Safari and Google search", "component": "SafariGoogleSearch", "from": 8, "to": 13 },
+    { "name": "The website opens", "component": "Website", "from": 13, "to": 17 },
+    { "name": "Natural scrolling", "component": "Website", "from": 17, "to": 23 },
+    { "name": "Category selection", "component": "CategorySelector", "from": 23, "to": 31 },
+    { "name": "Product extraction", "component": "ProductExtraction", "from": 31, "to": 36 },
+    { "name": "Three glass widgets", "component": "GlassNotificationWidget", "from": 36, "to": 40 },
+    { "name": "Calendar becomes a tag", "component": "CalendarMorph", "from": 40, "to": 44 },
+    { "name": "End card", "component": "CaisseProEndCard", "from": 44, "to": 50 }
+  ],
+  "camera": [
+    [0, 792, 1408, 0.7], [3.6, 797, 1424, 0.775], [7.3, 806, 1452, 1.2], [9.4, 806, 1524, 1.2], [11.6, 806, 1516, 1.22], [13.2, 806, 1452, 1.22],
+    [17, 806, 1448, 1.24], [23, 806, 1446, 1.24], [25, 806, 1420, 1.31], [30.4, 806, 1424, 1.32], [31.9, 806, 1478, 1.27], [33.6, 806, 1490, 1.16],
+    [36.4, 806, 1500, 1.05], [40, 806, 1490, 1.02], [44, 804, 1500, 0.98], [46.2, 802, 1610, 0.85], [50, 801, 1622, 0.84]
+  ],
+  "wake": 4.7,
+  "unlock": 5.95,
+  "field": 8.35,
+  "keyboard": 8.5,
+  "type": { "from": 9.05, "step": 0.112, "text": "Caisse Pro Maroc" },
+  "search": 11.2,
+  "result": 13.35,
+  "scrolls": [
+    { "at": 17.45, "by": 430 },
+    { "at": 19.35, "by": 520 },
+    { "at": 21.2, "by": 330 }
+  ],
+  "menu": 23.3,
+  "categories": [24.45, 25.85, 27.15, 28.35, 29.55],
+  "extract": 31.7,
+  "dock": 35.7,
+  "trio": [36.5, 37.4, 38.3],
+  "calendar": 40.1,
+  "tag": 41.9,
+  "endcard": 44.4,
+  "logo": 44.9,
+  "cta": 46.2
+}

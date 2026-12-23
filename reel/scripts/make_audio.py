@@ -73,4 +73,4 @@ def main():
     print(f"{DUR}s, {len(T['sfx'])} effects")
 
 
-main()
+if __name__ == "__main__": main()
