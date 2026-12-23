@@ -44,6 +44,7 @@ export const Notification: React.FC<{ t: number; id: string; from: number; to?: 
     <div style={abs({ left: 540 - w / 2, top: y - h / 2, width: w, height: h, opacity: tw(t, from, from + 0.1, 0, 1, OUT) * (1 - o), transform: `translateY(${(1 - p) * 70 - o * 60}px) translateX(${buzz * 13}px) rotate(${buzz * 1.1}deg) scale(${s})` })}>
       {alarm === undefined ? null : <div style={abs({ inset: 0, borderRadius: h * 0.34, boxShadow: `0 0 0 5px rgba(255,40,52,${0.75 + 0.2 * Math.abs(buzz)}), 0 0 ${70 + 50 * Math.abs(buzz)}px 10px rgba(255,24,40,${0.55 + 0.35 * Math.abs(buzz)})` })} />}
       <LiquidGlass id={id} w={w} h={h} r={Math.min(70, h * 0.34)} tint={tint}>
+        {alarm === undefined ? null : <div style={abs({ inset: 0, borderRadius: h * 0.34, background: "rgba(2,8,30,.5)" })} />}
         <div dir="rtl" style={abs({ inset: 0, display: "flex", alignItems: "center", gap: 30, padding: "0 40px", fontFamily: AR, color: "#fff" })}>
           {tile ?? <AppTile s={h * 0.6} />}
           <div style={{ flex: 1, minWidth: 0, textShadow: "0 2px 14px rgba(2,14,44,.55)" }}>

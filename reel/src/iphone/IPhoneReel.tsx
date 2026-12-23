@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
-import { COLORS, PUBLISH_DATE, daysLeft } from "../config";
+import { COLORS, COPY, PUBLISH_DATE, daysLeft } from "../config";
 import { Logo } from "../lib";
 import { CATEGORIES, TXT } from "./copy";
 import { AR } from "./fonts";
@@ -78,8 +78,8 @@ export const IPhoneReel: React.FC<{ audio?: string | null; guides?: boolean; pub
         {T.swipes.map((s) => <TouchDot key={s} t={t} at={s - 0.05} p={[800, 1130]} to={[330, 1130]} dur={0.24} />)}
         <Offer t={t} />
         <EndCard t={t} />
-        <Notification t={t} id="hook" from={-0.2} to={T.hook} y={1020} w={984} h={284} size={98} subSize={49} alarm={0.3} sub={TXT.hook}
-          title={<span style={{ display: "flex", alignItems: "center", gap: 22 }}>{left.lead}<b style={{ color: COLORS.red, background: "#fff", borderRadius: 30, padding: "4px 30px 6px", fontWeight: 700, lineHeight: 1.3, textShadow: "none", transform: `scale(${1 + 0.09 * hump(t, 0.3, 0.6) + 0.09 * hump(t, 0.6, 0.9)})` }}>{left.value}</b></span>} />
+        <Notification t={t} id="hook" from={-0.2} to={T.hook} y={1020} size={60} alarm={0.3} sub={TXT.hook}
+          title={<span style={{ display: "flex", alignItems: "center", gap: 14 }}>{left.lead === COPY.leftLead ? TXT.hookLead : left.lead}<b style={{ color: "#ff2633", fontWeight: 700, transformOrigin: "100% 60%", textShadow: "0 2px 10px rgba(2,8,28,.75)", transform: `scale(${1 + 0.09 * hump(t, 0.3, 0.6) + 0.09 * hump(t, 0.6, 0.9)})` }}>{left.value}</b></span>} />
       </div>
       {guides ? <div style={abs({ left: 60, top: 110, width: 960, height: 1490, border: "3px dashed magenta" })} /> : null}
       {audio ? <Audio src={staticFile(audio)} /> : null}
