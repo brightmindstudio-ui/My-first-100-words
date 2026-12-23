@@ -75,9 +75,15 @@ def glassy(): return tone([2349, 3520, 5274], .5, 13) * .8
 def key(): return click(rng.uniform(1700, 2100), .03, 210, .8) * rng.uniform(.75, 1)
 def bloom(): d = .9; t = t_(d); return tone([523, 784, 1047, 1568], d, 4, .05) * np.minimum(1, t / .05) + swell(d, 700, 9000, .3) * .16
 def slide(): return swell(.38, 900, 5200, .35) * .7
+def buzz():
+    """Phone vibration on a table, one short burst."""
+    d = np.arange(int(.22 * SR)) / SR
+    return np.tanh(2.2 * np.sin(2 * np.pi * 165 * d)) * (.75 + .25 * np.sin(2 * np.pi * 31 * d)) * np.minimum(1, d / .01) * np.minimum(1, (.22 - d) / .05)
+
 def sfx():
     x = np.zeros((2, N)); P = lambda s, at, g=1.0, p=0.0: put(x, s, max(0, at), g, p)
     P(glassy(), .03, .26); P(tone([1319, 1976], .7, 7, .07), .05, .22)                                                             # notification
+    P(buzz(), .30, .13); P(buzz(), .60, .13); P(fx("hit"), .02, .20)                                                                 # alarm: 8 days left
     P(slide(), T["unlock"] - .02, .24); P(tone([988, 1319], .35, 13, .05), T["unlock"] + .28, .10)
     for i, c in enumerate(T["type"]["text"]): P(key(), T["type"]["from"] + i * T["type"]["step"], .17 if c != " " else .22, rng.uniform(-.2, .2))
     P(tap(), T["search"], .40); P(tone([1047, 1568], .5, 9, .07), T["search"] + .2, .16)

@@ -2,10 +2,15 @@
 # iPhone reel, 15 s: silent master from Remotion, then two finals (music + effects, effects only). No voice-over.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+PROPS='"audio":null,"guides":false'; ONLY=
+for a in "$@"; do case $a in
+  --audio-only) ONLY=1 ;;
+  --date=*) PROPS="$PROPS,\"publishDate\":\"${a#--date=}\"" ;;   # day the reel is posted: sets the days-left number
+esac; done
 OUT=out/caisse-pro-maroc-iphone-reel; mkdir -p out
 BROWSER=(); [ -x /opt/pw-browsers/chromium ] && BROWSER=(--browser-executable=/opt/pw-browsers/chromium --chrome-mode=chrome-for-testing)
-if [ "${1:-}" != "--audio-only" ]; then
-  npx remotion render src/index.ts IPhoneReel "$OUT-silent.mp4" --props='{"audio":null,"guides":false}' --muted \
+if [ -z "$ONLY" ]; then
+  npx remotion render src/index.ts IPhoneReel "$OUT-silent.mp4" --props="{$PROPS}" --muted \
     --codec=h264 --crf=15 --image-format=jpeg --jpeg-quality=95 --pixel-format=yuv420p --color-space=bt709 --x264-preset=medium \
     --concurrency="${CONCURRENCY:-4}" --log=error "${BROWSER[@]}"
 fi

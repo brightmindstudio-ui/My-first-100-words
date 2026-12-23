@@ -79,6 +79,7 @@ A second, separate composition, `IPhoneReel`: a lit iPhone on a blue velvet armc
 Files in `out/`: `caisse-pro-maroc-iphone-reel.mp4` (music and effects), `-no-music.mp4` (effects only, for adding a song inside Instagram), `-silent.mp4` (picture master).
 
 **Where to change things**
+- **Days left:** the red number in the first notification is counted from the posting day (`PUBLISH_DATE` in `src/config.ts`) to 31/12/2026. For another day: `npm run iphone:render -- --date=2026-12-26`.
 - Text: `src/iphone/copy.ts`. Pack names: `src/config.ts`. Times: `src/iphone/timeline.json` (120 BPM, half a second per beat).
 - Background: `public/iphone/source/phone_off.png` and `phone_on.png`. A new picture needs its crop in `scripts/iphone_plate.py` and the phone and screen rectangles in `src/iphone/stage.ts`.
 - Category pictures: `public/iphone/source/site/`, downloaded from caissepromaroc.com. `scripts/iphone_site.py` covers every amount; a new picture needs its own rectangles there.

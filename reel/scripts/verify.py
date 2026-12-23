@@ -33,7 +33,9 @@ def glitches(X):
     c = np.cumsum(np.pad(X, ((0, 0), (1, 0), (0, 0))), 1)
     return sorted(isolated(X) & isolated((c[:, 40:] - c[:, :-40]) / 40))
 B = A.copy(); B[205, 60:] = 245          # planted fault: a frame whose products failed to draw
-g = glitches(A)
+SHAKE = range(9, 26) if SEC == 15 else ()      # the first notification buzzes left and right here on purpose (alarm in src/iphone/Glass.tsx)
+g = [i for i in glitches(A) if i not in SHAKE]
+if SHAKE: print("  not judged, intentional shake:", [i for i in glitches(A) if i in SHAKE])
 ok("glitch control: the same test does see a planted fault", 205 in glitches(B))
 ok("no isolated glitch frames", not g, g)
 ok("last 10 frames are still", np.abs(A[-10:] - A[-1]).max(0).mean() < .4)

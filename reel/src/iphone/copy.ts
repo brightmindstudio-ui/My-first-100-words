@@ -1,6 +1,6 @@
 /** All Darija copy of the iPhone reel. Prices are never shown. */
 export const TXT = {
-  ask: "كتقلب على حل لمشروعك؟",
+  hook: "ما بقا والو وعرض نهاية العام يسالي", // under "بقاو غير N أيام" (daysLeft in config.ts)
   now: "دابا",
   ready1: "باكات واجدين",
   ready2: "للخدمة", // the owner's wording (replaces للخلاص)

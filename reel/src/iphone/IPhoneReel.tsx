@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
-import { COLORS } from "../config";
+import { COLORS, PUBLISH_DATE, daysLeft } from "../config";
 import { Logo } from "../lib";
 import { CATEGORIES, TXT } from "./copy";
 import { AR } from "./fonts";
@@ -56,7 +56,8 @@ const CategoryTag: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-export const IPhoneReel: React.FC<{ audio?: string | null; guides?: boolean }> = ({ audio, guides }) => {
+export const IPhoneReel: React.FC<{ audio?: string | null; guides?: boolean; publishDate?: string }> = ({ audio, guides, publishDate = PUBLISH_DATE }) => {
+  const left = daysLeft(publishDate);
   const t = useCurrentFrame() / FPS, end = T.durationInFrames / FPS;
   const z = 1 + 0.05 * (1 - tw(t, 0, 0.7, 0, 1, OUT)) + 0.055 * (tw(t, 1.9, 2.4) - tw(t, 3.7, 4.2)) + 0.03 * hump(t, T.tap, T.tap + 0.5) + 0.02 * hump(t, T.offer, T.offer + 0.4) + 0.02 * hump(t, T.end, T.end + 0.5) + 0.012 * tw(t, T.end + 0.6, end - 0.5, 0, 1, INOUT);
   const g = T.unlock, C = (x: number, y: number) => toCanvas(x, y);
@@ -77,7 +78,8 @@ export const IPhoneReel: React.FC<{ audio?: string | null; guides?: boolean }> =
         {T.swipes.map((s) => <TouchDot key={s} t={t} at={s - 0.05} p={[800, 1130]} to={[330, 1130]} dur={0.24} />)}
         <Offer t={t} />
         <EndCard t={t} />
-        <Notification t={t} id="hook" from={-0.2} to={T.hook} y={1020} size={60} title={TXT.ask} sub={`${TXT.ready1} ${TXT.ready2}`} tag={TXT.now} />
+        <Notification t={t} id="hook" from={-0.2} to={T.hook} y={1020} w={984} h={284} size={98} subSize={49} alarm={0.3} sub={TXT.hook}
+          title={<span style={{ display: "flex", alignItems: "center", gap: 22 }}>{left.lead}<b style={{ color: COLORS.red, background: "#fff", borderRadius: 30, padding: "4px 30px 6px", fontWeight: 700, lineHeight: 1.3, textShadow: "none", transform: `scale(${1 + 0.09 * hump(t, 0.3, 0.6) + 0.09 * hump(t, 0.6, 0.9)})` }}>{left.value}</b></span>} />
       </div>
       {guides ? <div style={abs({ left: 60, top: 110, width: 960, height: 1490, border: "3px dashed magenta" })} /> : null}
       {audio ? <Audio src={staticFile(audio)} /> : null}
