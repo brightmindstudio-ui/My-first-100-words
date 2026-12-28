@@ -10,12 +10,14 @@
     "typecheck": "tsc",
     "render:youtube": "remotion render src/index.ts CaisseProMarocYouTube renders/caisse-pro-maroc-youtube.mp4 --codec h264 --crf 18 --audio-bitrate 320k",
     "thumbnail": "remotion still src/index.ts YouTubeThumbnail renders/youtube-thumbnail.png",
-    "render:promo": "remotion render src/index.ts PromoFinAnnee renders/promo-fin-annee.mp4 --codec h264 --crf 17 --audio-bitrate 320k"
+    "render:promo": "remotion render src/index.ts PromoFinAnnee renders/promo-fin-annee.mp4 --codec h264 --crf 17 --audio-bitrate 320k",
+    "render:ticket": "remotion render src/index.ts PromoTicket renders/promo-ticket.mp4 --codec h264 --crf 17 --audio-bitrate 320k"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/permanent-marker": "^6.0.0",
     "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "^4.0.549",
     "@remotion/fonts": "^4.0.549",

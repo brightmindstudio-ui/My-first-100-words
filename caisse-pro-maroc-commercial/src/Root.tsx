@@ -1,3 +1,4 @@
+import { Ticket, TICKET_FPS, TICKET_SECONDS } from "./promo/Ticket";
 import { Promo, PROMO_FPS, PROMO_SECONDS } from "./promo/Promo";
 import React from "react";
 import { Composition, Still } from "remotion";
@@ -10,6 +11,7 @@ import { FPS, TOTAL_FRAMES } from "./data/timeline";
 export const RemotionRoot: React.FC = () => (
   <>
     {/* Instagram Reels / TikTok */}
+    <Composition id="PromoTicket" component={Ticket} durationInFrames={TICKET_FPS * TICKET_SECONDS} fps={TICKET_FPS} width={1080} height={1920} />
     <Composition id="PromoFinAnnee" component={Promo} durationInFrames={PROMO_FPS * PROMO_SECONDS} fps={PROMO_FPS} width={1080} height={1920} />
     <Composition id="CaisseProMaroc" component={CaisseProCommercial} durationInFrames={TOTAL_FRAMES} fps={FPS}
       width={1080} height={1920} defaultProps={{ landscape: false }} />
