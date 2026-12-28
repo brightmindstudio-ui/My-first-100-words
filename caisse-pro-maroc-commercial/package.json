@@ -9,7 +9,8 @@
     "still": "remotion still src/index.ts CaisseProMaroc",
     "typecheck": "tsc",
     "render:youtube": "remotion render src/index.ts CaisseProMarocYouTube renders/caisse-pro-maroc-youtube.mp4 --codec h264 --crf 18 --audio-bitrate 320k",
-    "thumbnail": "remotion still src/index.ts YouTubeThumbnail renders/youtube-thumbnail.png"
+    "thumbnail": "remotion still src/index.ts YouTubeThumbnail renders/youtube-thumbnail.png",
+    "render:promo": "remotion render src/index.ts PromoFinAnnee renders/promo-fin-annee.mp4 --codec h264 --crf 17 --audio-bitrate 320k"
   },
   "keywords": [],
   "author": "",
