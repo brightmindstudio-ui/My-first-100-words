@@ -18,13 +18,10 @@ window.init = async format => {
   const year = (p, str) => { const box = el(p, '', '', `width:${tw}px;height:${thh}px;transform-origin:50% 50%`), T = []; [...str].forEach((n, i) => G[n].forEach((row, r) => [...row].forEach((v, c) => { if (v === '0') return; const k = R[n]['' + r + c], q = [0, 1, 2, 3].map(j => (j === k ? .92 : .2) * TS + 'px').join(' '), g = (n === '7' && r === 0 && c === 2) || (n === '6' && r === 2 && c === 2); T.push({ d: el(box, '', '', `width:${TS}px;height:${TS}px;border-radius:${q};transform-origin:50% 50%`), x: (i % per) * (dw + DG) + c * st, y: Math.floor(i / per) * (dh + DG) + r * st, i, r, c, g, n: rnd(), m: rnd() }); }))); return { box, T }; };
   const zero = { x: (1 % per) * (dw + DG) + dw / 2, y: dh / 2 }; // middle of the 0
 
-  // ===== 0–2  the eyes =====
+  // ===== 0–2  the eyes: 3D frames from blender/eyes.py, one per film frame =====
   scene(0, 2, C.black, p => {
-    const glow = el(p, '', '', `width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(1,92,187,.75),rgba(1,92,187,0) 62%)`), im = el(p, '', `<img src="../assets/robot.png" style="width:1230px;height:1279px;display:block">`), lid = el(p, '', '', `background:${C.black};width:${W}px;height:${H}px`), lid2 = el(p, '', '', `background:${C.black};width:${W}px;height:${H}px`);
-    const shots = [{ x: 662, y: 428, s: tall ? 2.35 : 2.2, r: 12 }, { x: 625, y: 400, s: 1.32, r: 5 }, { x: 625, y: 640, s: tall ? .92 : .8, r: 0 }];
-    return b => { const c = b < 1 ? shots[0] : b < 1.5 ? mix(shots[0], shots[1], snap(b, 1, .28)) : mix(shots[1], shots[2], snap(b, 1.5, .3)), s = c.s * (1 + .05 * b), a = c.r * Math.PI / 180;
-      tf(im, CX - s * (c.x * Math.cos(a) - c.y * Math.sin(a)), CY - s * (c.x * Math.sin(a) + c.y * Math.cos(a)), s, c.r); tf(glow, CX - 750, CY - 750, 1 + .3 * hit(b, 1.5), 0, .25 + .5 * snap(b, 1, .3));
-      const open = seg(b, .04, .42, Ease.out) * (1 - .97 * pulse(b, .58, .66, .68, .8)); tf(lid, 0, -H * (.5 + .5 * open), 1); tf(lid2, 0, H * (.5 + .5 * open), 1); };
+    const n = Math.ceil(CONFIG.toBeat(2) * BEAT * CONFIG.fps), F = Array.from({ length: n }, (_, i) => el(p, '', `<img src="../assets/eyes/e${String(i).padStart(3, '0')}.jpg" style="width:1080px;height:1920px;display:block">`, `top:${(H - 1920) / 2}px`));
+    return b => { const k = Math.min(n - 1, Math.round(CONFIG.toBeat(b) * BEAT * CONFIG.fps)); F.forEach((d, i) => d.style.visibility = i === k ? 'visible' : 'hidden'); };
   });
 
   // ===== 2–4  2026 -> 2027 =====
@@ -75,31 +72,23 @@ window.init = async format => {
   flash(15, 15.5, 'Open', 'day', C.light, C.ink, p => { const s = el(p, '', '', `width:760px;height:760px;border-radius:50%;background:#ffd35c`); return u => tf(s, CX - 380, CY - 380 - (tall ? 60 : 0), .9 + .5 * u, 0, .9); });
   flash(15.5, 16, '& all', 'night.', C.black, '#fff', p => { const s = el(p, '', '', `width:760px;height:760px;border-radius:50%;box-shadow:inset -120px -60px 0 0 ${C.blue}`); return u => tf(s, CX - 380, CY - 380 - (tall ? 60 : 0), .9 + .5 * u, -20, .9); });
 
-  // ===== 16–18  the smoke clears =====
-  const puffs = (p, n) => Array.from({ length: n }, (_, i) => ({ d: el(p, '', `<img src="../assets/smoke${i % 3}.png" style="width:768px;height:768px;display:block">`, 'transform-origin:50% 50%;filter:brightness(.62)'), a: i * 2.4, r: 60 + rnd() * 560, s: 1.5 + rnd() * 1.5, v: .6 + rnd() * .8, q: (rnd() - .5) * 90, o: .42 + rnd() * .3, rot: rnd() * 360 }));
-  scene(16, 18, C.black, p => {
-    const glow = el(p, '', '', `width:1700px;height:1700px;border-radius:50%;background:radial-gradient(circle,rgba(1,110,225,.95),rgba(1,92,187,0) 64%)`), im = el(p, '', `<img src="../assets/robot.png" style="width:1230px;height:1279px;display:block">`, 'transform-origin:50% 50%'), P = puffs(p, 24);
-    return b => { const u = b - 16, c = seg(u, .3, 1.25, Ease.io), s = (tall ? .8 : .72) * (1 + .1 * u + .09 * hit(u, 1, 6)); tf(glow, CX - 850, CY - 850, 1 + .25 * hit(u, 1, 5), 0, .5 + .5 * c); tf(im, CX - 615 + 10, CY - 640 + 20 - 24 * hit(u, 1, 5), s, 3 * Math.sin(u * 3) + 5 * hit(u, 1.5, 6), 1); im.style.filter = `brightness(${lerp(.7, 1.05, c).toFixed(3)})`;
-      P.forEach(f => { const R0 = f.r * (1 + .25 * u) + c * 1500 * f.v; tf(f.d, CX - 384 + Math.cos(f.a) * R0, CY - 384 + Math.sin(f.a) * R0 * (tall ? 1.35 : 1), f.s * (1.05 + .2 * u + .6 * c), f.rot + f.q * u, f.o * seg(u, -.05, .08) * (1 - .95 * seg(u, .5, 1.3))); }); };
-  });
+  // ===== 16–18  2027 =====
+  scene(16, 17, C.blue, (p, root) => { const burst = confetti(p, 110, CX, CY, [C.green, C.sky, '#fff'], 1500), Y = year(p, '2027');
+    return b => { const u = b - 16, inv = u >= .5; root.style.background = inv ? C.green : C.blue; burst(b, 16, 1.6); const s = 1 + 1.6 * (1 - snap(u, 0, .26)) + .05 * u + .12 * hit(u, .5, 9); tf(Y.box, CX - tw / 2, CY - thh / 2, s, 0); Y.T.forEach(t => { tf(t.d, t.x, t.y - 46 * pulse(u, .5 + t.i * .05, .58 + t.i * .05, .58 + t.i * .05, .85 + t.i * .05, Ease.out, Ease.io), 1, 0); t.d.style.background = inv ? (t.g ? C.blue : C.ink) : t.g ? C.green : '#fff'; }); }; });
+  flash(17, 17.5, 'Happy', '', C.light, C.ink); flash(17.5, 18, 'New', 'Year.', C.black, '#fff');
 
-  // ===== 18–20  2027 =====
-  scene(18, 19, C.blue, (p, root) => { const burst = confetti(p, 110, CX, CY, [C.green, C.sky, '#fff'], 1500), Y = year(p, '2027');
-    return b => { const u = b - 18, inv = u >= .5; root.style.background = inv ? C.green : C.blue; burst(b, 18, 1.6); const s = 1 + 1.6 * (1 - snap(u, 0, .26)) + .05 * u + .12 * hit(u, .5, 9); tf(Y.box, CX - tw / 2, CY - thh / 2, s, 0); Y.T.forEach(t => { tf(t.d, t.x, t.y - 46 * pulse(u, .5 + t.i * .05, .58 + t.i * .05, .58 + t.i * .05, .85 + t.i * .05, Ease.out, Ease.io), 1, 0); t.d.style.background = inv ? (t.g ? C.blue : C.ink) : t.g ? C.green : '#fff'; }); }; });
-  flash(19, 19.5, 'Happy', '', C.light, C.ink); flash(19.5, 20, 'New', 'Year.', C.black, '#fff');
-
-  // ===== 20–24  logo =====
-  scene(20, 99, C.light, p => {
+  // ===== 18–24  logo =====
+  scene(18, 99, C.light, p => {
     const g1 = el(p, '', '', `width:1200px;height:1200px;border-radius:50%;background:radial-gradient(circle,rgba(47,141,255,.3),rgba(47,141,255,0) 65%)`), ring = [0, 1, 2].map(() => el(p, '', '', `width:400px;height:400px;border-radius:94px;border:10px solid ${C.blue};transform-origin:50% 50%`)), burst = confetti(p, 120, CX, CY - 150, [C.blue, C.green, C.sky, '#2f8dff'], 1500), LS = (tall ? 430 : 350) / .804, ly = tall ? CY - 190 : CY - 165, logo = el(p, '', `<img src="../assets/resrvus-logo.png" style="width:100%;height:100%;display:block">`, `width:${LS}px;height:${LS}px;transform-origin:50% 50%;filter:drop-shadow(0 34px 50px rgba(1,60,130,.3))`), nm = word(p, 'Resrvus.', tall ? 190 : 165, C.ink), hp = word(p, 'Happy 2027', tall ? 66 : 58, C.blue), pill = el(p, '', 'resrvus.com', `font-size:${tall ? 50 : 42}px;font-weight:600;color:#fff;background:${C.ink};border-radius:60px;padding:${tall ? '24px 52px' : '18px 42px'};transform-origin:50% 50%`), pw = pill.offsetWidth, ph = pill.offsetHeight, ny = ly + LS * .402 + (tall ? 150 : 115);
     hp.d.style.letterSpacing = '-.03em';
-    return b => { const u = b - 20, bump = .045 * (hit(b, 21, 6) + hit(b, 22, 6) + hit(b, 23, 6)); tf(g1, CX - 600, ly - 600, 1 + .25 * bump * 10, 0); burst(b, 20, 3.4); ring.forEach((d, i) => { const q = clamp((u - .02 - i * .12) / .9); tf(d, CX - 200, ly - 200, 1 + 2.6 * Ease.out(q), 0, q <= 0 ? 0 : .5 * (1 - q)); });
+    return b => { const u = b - 18, bump = .045 * (hit(b, 19, 6) + hit(b, 20, 6) + hit(b, 21, 6)); tf(g1, CX - 600, ly - 600, 1 + .25 * bump * 10, 0); burst(b, 18, 3.4); ring.forEach((d, i) => { const q = clamp((u - .02 - i * .12) / .9); tf(d, CX - 200, ly - 200, 1 + 2.6 * Ease.out(q), 0, q <= 0 ? 0 : .5 * (1 - q)); });
       tf(logo, CX - LS / 2, ly - LS / 2, 1 + 3.4 * (1 - snap(u, -.02, .24)) + .06 * hit(u, .2, 6) + bump, 14 * (1 - snap(u, 0, .34))); const q = snap(u, .5, .32); nm.at(CX, ny + 140 * (1 - q), 1 + bump * .5, 0, q); const r = snap(u, 1, .34); hp.at(CX, ny + (tall ? 138 : 116), .6 + .4 * r, 0, r); const s = seg(u, 1.5, 2.1, Ease.spring); tf(pill, CX - pw / 2, ny + (tall ? 250 : 205) - ph / 2, s, 0, u > 1.5 ? 1 : 0); };
   });
 
   // camera: a push on every beat, a kick on the big ones
-  const big = [1.5, 2, 3, 4, 8, 12, 14, 16, 18, 20], white = el(stage, '', '', `width:${W}px;height:${H}px;background:#fff`);
+  const big = [3, 4, 8, 12, 14, 16, 18], white = el(stage, '', '', `width:${W}px;height:${H}px;background:#fff`);
   window.renderFrame = t => { const sb = Math.max(0, (t - CONFIG.offset) / BEAT + 1e-6), b = CONFIG.toStep(sb); scenes.forEach(s => { const on = b >= s.a && b < s.z; s.d.style.display = on ? 'block' : 'none'; if (on) s.f(b); });
-    const k = big.reduce((a, x) => a + hit(b, x, 9), 0), e = b < 20 ? hit(sb % 1, 0, 6) * .022 : 0; tf(cam, 26 * k * Math.sin(b * 61), 22 * k * Math.cos(b * 53), 1 + e + .03 * k, .7 * k * Math.sin(b * 47));
-    white.style.opacity = Math.min(.75, [3, 18, 20].reduce((a, x) => a + .75 * hit(b, x, 16), 0)); };
+    const k = big.reduce((a, x) => a + hit(b, x, 9), 0), e = b >= 2 && b < 18 ? hit(sb % 1, 0, 6) * .022 : 0; tf(cam, 26 * k * Math.sin(b * 61), 22 * k * Math.cos(b * 53), 1 + e + .03 * k, .7 * k * Math.sin(b * 47));
+    white.style.opacity = Math.min(.75, [3, 16, 18].reduce((a, x) => a + .75 * hit(b, x, 16), 0)); };
   await Promise.all([...document.images].map(i => i.decode())); renderFrame(0);
 };

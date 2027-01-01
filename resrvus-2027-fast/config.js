@@ -3,9 +3,9 @@
     fps: 30,
     bpm: 119,    // tempo of the song: change it and every cut moves
     offset: 0,   // seconds before the first beat of the segment
-    beats: 42,   // length of the film in beats
+    beats: 38,   // length of the film in beats
     // [song beat, step of the film]: the word flashes run at double speed, the rest gets time to be read
-    map: [[0, 0], [8, 4], [12, 8], [36, 20], [44, 28]],
+    map: [[0, 0], [8, 4], [12, 8], [32, 18], [40, 26]],
     formats: { vertical: { width: 1080, height: 1920 }, square: { width: 1080, height: 1080 } },
     colors: { black: '#07090f', blue: '#015cbb', green: '#62d391', light: '#f6f7f9', ink: '#10131a', sky: '#8cc0f7' },
   };
