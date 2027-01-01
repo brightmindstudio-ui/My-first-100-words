@@ -92,8 +92,8 @@ window.init = async format => {
   scenes.forEach((s, i) => { s.cut = cuts[s.a]; s.at = CONFIG.toBeat(s.a); s.next = scenes[i + 1]; });
   window.renderFrame = t => { const sb = Math.max(0, (t - CONFIG.offset) / BEAT + 1e-6), b = CONFIG.toStep(sb), prog = s => s && s.cut ? io(clamp((sb - s.at + PRE) / (PRE + POST))) : s && sb >= s.at ? 1 : 0;
     scenes.forEach(s => { const q = s.a ? prog(s) : 1, o = prog(s.next), on = q > 0 && o < 1; s.d.style.display = on ? 'block' : 'none'; if (!on) return; s.f(b);
-      let x = 0, y = 0, k = 1, clip = ''; if (q < 1) { if (s.cut === 'c') clip = `circle(${(RAD * q).toFixed(1)}px at 50% 50%)`; else { x += s.cut[0] * (q - 1) * W; y += s.cut[1] * (q - 1) * H; } }
-      if (o > 0) { if (s.next.cut === 'c') k = 1 - .16 * o; else { x += s.next.cut[0] * o * W; y += s.next.cut[1] * o * H; } }
+      let x = 0, y = 0, k = 1, clip = ''; if (q < 1) { if (s.cut === 'c') clip = `circle(${(RAD * q).toFixed(1)}px at 50% 50%)`; else { x += s.cut[0] * (q - 1) * (W + 60); y += s.cut[1] * (q - 1) * (H + 60); } }
+      if (o > 0) { if (s.next.cut === 'c') k = 1 - .16 * o; else { x += s.next.cut[0] * o * (W + 60); y += s.next.cut[1] * o * (H + 60); } }
       s.d.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`; s.i.style.transformOrigin = '50% 50%'; s.i.style.transform = `scale(${k.toFixed(5)})`; s.d.style.clipPath = clip || 'none'; });
     const p = big.reduce((a, x) => a + hit(b, x, 7), 0), e = b >= 2 && b < 18 ? hit(sb % 1, 0, 5) * .014 : 0; tf(cam, 0, 0, 1 + e + .022 * p);
     white.style.opacity = Math.min(.16, [3, 16, 18].reduce((a, x) => a + .16 * hit(b, x, 12), 0)); };
