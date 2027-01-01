@@ -1,5 +1,5 @@
 # Cover still: 2027 in 3D logo tiles, with the eye of the opening as the 0. Reuses the meshes, lights and settings of eyes.py
-# python blender/cover.py OUT_DIR [--scale 50] [--samples 128]
+# python blender/cover.py OUT_DIR [--tall] [--scale 50] [--samples 128]
 import os, sys
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eyes.py')).read()
 exec(src[:src.index('SP = 2.5')]); exec(src[src.index('def area('):src.index('os.makedirs(out')])
@@ -30,5 +30,7 @@ to = cam.location - root.location; ball.rotation_euler = (-math.atan2(to.z, math
 wall.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = lin('#0a55c8')
 for l in bpy.data.lights: l.energy *= .74
 area((-3, -12, -5), 7, 620, (1, .98, .96), aim=(0, 0, -1.2)); col.objects[-1].visible_glossy = False
-S.render.resolution_x = S.render.resolution_y = 1080; S.render.use_motion_blur = False; S.cycles.samples = int(opt('--samples', 128)); S.cycles.max_bounces = 5; S.cycles.diffuse_bounces = 3; S.render.image_settings.file_format = 'PNG'
-os.makedirs(out, exist_ok=True); S.render.filepath = os.path.join(os.path.abspath(out), 'cover-3d.png'); bpy.ops.render.render(write_still=True)
+TALL = '--tall' in A; S.render.resolution_x, S.render.resolution_y = 1080, 1920 if TALL else 1080; cam.data.sensor_fit = 'HORIZONTAL'
+if TALL: cam.location *= .8
+S.render.use_motion_blur = False; S.cycles.samples = int(opt('--samples', 128)); S.cycles.max_bounces = 5; S.cycles.diffuse_bounces = 3; S.render.image_settings.file_format = 'PNG'
+os.makedirs(out, exist_ok=True); S.render.filepath = os.path.join(os.path.abspath(out), 'cover-3d-tall.png' if TALL else 'cover-3d.png'); bpy.ops.render.render(write_still=True)

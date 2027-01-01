@@ -13,3 +13,4 @@ Render (Node, FFmpeg, Playwright with Chromium):
 Add `--audio song.mp3 --start 42.5` to lay a song under the picture.
 
 Cover: `python blender/cover.py OUT_DIR` renders `cover-3d.png` (copy it to `assets/`), then `node src/cover.js` adds the logo and writes `render/resrvus-2027-cover-square.png`.
+For the 9:16 Reel cover add `--tall` to `cover.py` (writes `cover-3d-tall.png`) and run `node src/cover.js tall`.
