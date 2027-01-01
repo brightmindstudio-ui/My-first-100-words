@@ -21,14 +21,14 @@ window.init = async format => {
 
   // ===== 0–2  the eyes: 3D frames from blender/eyes.py, one per film frame =====
   scene(0, 2, C.black, p => {
-    const n = Math.ceil(CONFIG.toBeat(2) * BEAT * CONFIG.fps), F = Array.from({ length: n }, (_, i) => el(p, '', `<img src="../assets/eyes/e${String(i).padStart(3, '0')}.jpg" style="width:1080px;height:1920px;display:block">`, `top:${(H - 1920) / 2}px`));
-    return b => { const k = Math.min(n - 1, Math.round(CONFIG.toBeat(b) * BEAT * CONFIG.fps)); F.forEach((d, i) => d.style.visibility = i === k ? 'visible' : 'hidden'); };
+    const n = 61, F = Array.from({ length: n }, (_, i) => el(p, '', `<img src="../assets/eyes/e${String(i).padStart(3, '0')}.jpg" style="width:1080px;height:1920px;display:block">`, `top:${(H - 1920) / 2}px`));
+    return b => { const k = Math.min(n - 1, Math.round((CONFIG.offset + CONFIG.toBeat(b) * BEAT) * CONFIG.fps) + CONFIG.eyeLead); F.forEach((d, i) => d.style.visibility = i === k ? 'visible' : 'hidden'); };
   });
 
   // ===== 2–4  2026 -> 2027 =====
   scene(2, 4, C.black, (p, root) => {
     const A = year(p, '2026'), B = year(p, '2027');
-    return b => { const blue = b >= 3; const q1 = seg(b, 2.44, 2.58, Ease.io), q2 = seg(b, 2.94, 3.08, Ease.io); root.style.background = q2 > 0 ? blend(C.light, C.blue, q2) : blend(C.black, C.light, q1);
+    return b => { const blue = b >= 3; const q1 = seg(b, 2.492, 2.508, Ease.io), q2 = seg(b, 2.98, 3.03, Ease.io); root.style.background = q2 > 0 ? blend(C.light, C.blue, q2) : blend(C.black, C.light, q1);
       const z = seg(b, 3.55, 4, x => x * x * x), s = (1 + .9 * (1 - snap(b, 2, .3))) * (1 + .05 * (b - 2)) * (1 + .12 * hit(b, 2.5, 9) + .16 * hit(b, 3, 7)) * (1 + 15 * z), ox = lerp(tw / 2, zero.x, seg(b, 3.5, 3.72)), oy = lerp(thh / 2, zero.y, seg(b, 3.5, 3.72));
       [A, B].forEach((Y, k) => { tf(Y.box, CX - tw / 2 + (tw / 2 - ox) * s, CY - thh / 2 + (thh / 2 - oy) * s, s, 0, (k === 1) === blue ? 1 : 0); Y.T.forEach(t => { let x = t.x, y = t.y, r = 0, sc = 1; if (!k) { const e = (1 - snap(b, 2 + t.n * .1, .3)) * 900; y += (t.m > .5 ? 1 : -1) * e; r = e * .2; if (t.i === 3 && b > 2.7) { const q = seg(b, 2.7, 3, x => x * x); x += (t.n - .5) * 700 * q; y += (t.m - .5) * 700 * q; r = 300 * q * (t.n - .5); } }
           else if (t.i === 3) { const q = 1 - snap(b, 3, .34); x += (t.n - .5) * 1100 * q; y += (t.m - .5) * 1100 * q; r = 340 * q * (t.n - .5); } tf(t.d, x, y, sc, r); t.d.style.background = t.g ? C.green : q2 > 0 ? blend(C.ink, '#ffffff', q2) : blend('#ffffff', C.ink, q1); }); }); };
@@ -49,10 +49,10 @@ window.init = async format => {
     const pw = tall ? 640 : 560, sc = (pw - 28) / 780, phh = 1688 * sc + 28, w = word(p, label, tall ? 300 : 230, fg, 900), wy = tall ? 330 : 165, rig = el(p, '', '', `width:${W}px;height:${H}px;perspective:1900px;transform-style:preserve-3d`), ph = el(rig, 'ph', `<img src="../assets/screens/${img}.png">`, `width:${pw}px;height:${phh}px;transform-origin:50% 50%`), ring = el(ph, '', '', `width:170px;height:170px;border-radius:50%;border:12px solid ${C.green};left:${14 + tx * sc - 85}px;top:${14 + ty * sc - 85}px;transform-origin:50% 50%`);
     const bh = tall ? 480 : 265, band = el(p, '', '', `left:-60px;top:-60px;width:${W + 120}px;height:${bh + 100}px;z-index:2;background:linear-gradient(${bg} ${bh + 50}px,transparent)`);
     const fy0 = phh / 2 - (14 + ty * sc), top = tall ? 520 : 300;
-    return b => { const u = b - a, e = 1 - snap(u, 0, .42), z = snap(u, .5, .3), s = lerp(1, tall ? 1.75 : 1.6, z) * (1 + .05 * u), x = 0, y = lerp(top + phh / 2 - CY, fy0 * s + (tall ? 190 : 150), z);
+    return b => { const u = b - a, e = 1 - snap(u, 0, .42), z = snap(u, .33, .3), s = lerp(1, tall ? 1.75 : 1.6, z) * (1 + .05 * u) * (1 - .03 * pulse(u, .46, .5, .51, .7)), x = 0, y = lerp(top + phh / 2 - CY, fy0 * s + (tall ? 190 : 150), z);
       w.at(CX - dir * 1200 * (1 - snap(u, 0, .26)), wy, 1 + .05 * u + .1 * hit(u, .5, 9), 0); w.d.style.zIndex = 3;
       ph.style.transform = `translate3d(${(CX - pw / 2 + x + dir * 1100 * e).toFixed(1)}px,${(CY - phh / 2 + y + 240 * e).toFixed(1)}px,0) rotateY(${(-dir * (75 * e + 16 * (1 - z))).toFixed(2)}deg) rotateX(${(10 * (1 - z)).toFixed(2)}deg) rotateZ(${(dir * (18 * e + 4 * (1 - z))).toFixed(2)}deg) scale(${s.toFixed(4)})`;
-      const q = clamp((u - .56) / .34); tf(ring, 0, 0, .35 + 1.1 * Ease.out(q), 0, u < .56 ? 0 : 1 - q); };
+      const q = clamp((u - .5) / .36); tf(ring, 0, 0, .3 + 1.15 * Ease.out(q), 0, u < .5 ? 0 : 1 - q); ring.style.backgroundColor = `rgba(98,211,145,${(.55 * (1 - clamp(q * 2.2))).toFixed(3)})`; };
   });
   shot(8, 'Share.', 'booking-link', 526, 955, C.light, C.ink, 1); shot(9, 'Book.', 'booking-page', 390, 606, C.blue, '#fff', -1); shot(10, 'Confirm.', 'calendar', 195, 1098, C.black, '#fff', 1); shot(11, 'Relax.', 'today', 390, 940, C.green, C.ink, -1);
 
@@ -75,7 +75,7 @@ window.init = async format => {
 
   // ===== 16–18  2027 =====
   scene(16, 17, C.blue, (p, root) => { const burst = confetti(p, 110, CX, CY, [C.green, C.sky, '#fff'], 1500), Y = year(p, '2027');
-    return b => { const u = b - 16, q1 = seg(u, .44, .58, Ease.io); root.style.background = blend(C.blue, C.green, q1); burst(b, 16, 1.6); const s = 1 + 1.6 * (1 - snap(u, 0, .26)) + .05 * u + .12 * hit(u, .5, 9); tf(Y.box, CX - tw / 2, CY - thh / 2, s, 0); Y.T.forEach(t => { tf(t.d, t.x, t.y - 46 * pulse(u, .5 + t.i * .05, .58 + t.i * .05, .58 + t.i * .05, .85 + t.i * .05, Ease.out, Ease.io), 1, 0); t.d.style.background = t.g ? blend(C.green, C.blue, q1) : blend('#ffffff', C.ink, q1); }); }; });
+    return b => { const u = b - 16, q1 = seg(u, .46, .54, Ease.io); root.style.background = blend(C.blue, C.green, q1); burst(b, 16, 1.6); const s = 1 + 1.6 * (1 - snap(u, 0, .26)) + .05 * u + .12 * hit(u, .5, 9); tf(Y.box, CX - tw / 2, CY - thh / 2, s, 0); Y.T.forEach(t => { tf(t.d, t.x, t.y - 46 * pulse(u, .5 + t.i * .05, .58 + t.i * .05, .58 + t.i * .05, .85 + t.i * .05, Ease.out, Ease.io), 1, 0); t.d.style.background = t.g ? blend(C.green, C.blue, q1) : blend('#ffffff', C.ink, q1); }); }; });
   flash(17, 17.5, 'Happy', '', C.light, C.ink); flash(17.5, 18, 'New', 'Year.', C.black, '#fff');
 
   // ===== 18–24  logo =====
@@ -87,10 +87,10 @@ window.init = async format => {
   });
 
   // joined cuts: the new scene pushes the old one out (x, y) or opens from the centre ('c'); timed in song beats around the cut
-  const cuts = { 5: [0, 1], 6: [1, 0], 7: [0, 1], 8: [-1, 0], 9: [1, 0], 10: [-1, 0], 11: [1, 0], 12: 'c', 15: 'c', 15.5: 'c', 16: 'c', 17: 'c', 17.5: 'c', 18: 'c' }, PRE = .2, POST = .24, io = x => x < .5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4;
-  const big = [3, 4, 8, 12, 14, 16, 18], white = el(stage, '', '', `width:${W}px;height:${H}px;background:#fff`), RAD = Math.hypot(W, H) / 2 + 90;
+  const cuts = { 5: [0, 1], 6: [1, 0], 7: [0, 1], 8: [-1, 0], 9: [1, 0], 10: [-1, 0], 11: [1, 0], 12: 'c', 15: 'c', 15.5: 'c', 16: 'c', 17: 'c', 17.5: 'c', 18: 'c' }, PRE = .24, POST = .3, io = x => x < .5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4;
+  const big = [3, 4, 5, 7, 8, 9, 11, 12, 13, 15, 16, 18], white = el(stage, '', '', `width:${W}px;height:${H}px;background:#fff`), RAD = Math.hypot(W, H) / 2 + 90;
   scenes.forEach((s, i) => { s.cut = cuts[s.a]; s.at = CONFIG.toBeat(s.a); s.next = scenes[i + 1]; });
-  window.renderFrame = t => { const sb = Math.max(0, (t - CONFIG.offset) / BEAT + 1e-6), b = CONFIG.toStep(sb), prog = s => s && s.cut ? io(clamp((sb - s.at + PRE) / (PRE + POST))) : s && sb >= s.at ? 1 : 0;
+  window.renderFrame = t => { const sb = (t - CONFIG.offset) / BEAT + 1e-6, b = CONFIG.toStep(sb), prog = s => s && s.cut ? io(clamp((sb - s.at + PRE) / (PRE + POST))) : s && sb >= s.at ? 1 : 0;
     scenes.forEach(s => { const q = s.a ? prog(s) : 1, o = prog(s.next), on = q > 0 && o < 1; s.d.style.display = on ? 'block' : 'none'; if (!on) return; s.f(b);
       let x = 0, y = 0, k = 1, clip = ''; if (q < 1) { if (s.cut === 'c') clip = `circle(${(RAD * q).toFixed(1)}px at 50% 50%)`; else { x += s.cut[0] * (q - 1) * (W + 60); y += s.cut[1] * (q - 1) * (H + 60); } }
       if (o > 0) { if (s.next.cut === 'c') k = 1 - .16 * o; else { x += s.next.cut[0] * o * (W + 60); y += s.next.cut[1] * o * (H + 60); } }
