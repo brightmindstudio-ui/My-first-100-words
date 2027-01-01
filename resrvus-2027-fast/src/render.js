@@ -1,0 +1,16 @@
+// node src/render.js --format vertical|square [--beats 0.5,2 --out dir] [--audio file --start seconds] [--workers n] [--keep]
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright'), C = require('../config.js'), ROOT = path.join(__dirname, '..'), BEAT = 60 / C.bpm;
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; }, f = arg('format', 'vertical'), L = C.formats[f], tmp = path.join(ROOT, 'render/.tmp-' + f), ff = a => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a], { cwd: ROOT, stdio: 'inherit' });
+const open = async b => { const p = await b.newPage({ viewport: { width: L.width, height: L.height } }); p.on('pageerror', e => { console.error(e); process.exit(1); }); p.on('requestfailed', r => { console.error('missing', r.url()); process.exit(1); }); await p.goto('file://' + path.join(__dirname, 'index.html')); await p.evaluate(f => init(f), f); return p; };
+const shot = async (p, t, file) => { await p.evaluate(t => renderFrame(t), t); await p.screenshot({ path: file, type: file.endsWith('jpg') ? 'jpeg' : 'png', ...(file.endsWith('jpg') ? { quality: 97 } : {}) }); };
+(async () => {
+  const b = await chromium.launch();
+  if (arg('beats')) { const d = path.resolve(arg('out')); fs.mkdirSync(d, { recursive: true }); const p = await open(b); for (const x of arg('beats').split(',')) await shot(p, C.offset + C.toBeat(+x) * BEAT, path.join(d, `${f}-${(+x).toFixed(2).padStart(5, '0')}.png`)); return b.close(); }
+  fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true }); const dur = C.offset + C.beats * BEAT, n = Math.round(dur * C.fps), SUB = 6; let next = 0;
+  await Promise.all(Array.from({ length: +arg('workers', 4) }, async () => { const p = await open(b); for (let i; (i = next++) < n;) { const t = i / C.fps, file = path.join(tmp, `f${String(i).padStart(4, '0')}.png`), bt = C.toStep(Math.max(0, (t - C.offset) / BEAT + 1e-6)), u = bt * 2 % 1;
+    // motion blur right after each half beat and on the zoom through the 0; sub-frames never cross a cut
+    if ((u < .6 && bt < 22) || (bt > 3.5 && bt < 4)) { const d = path.join(tmp, 's' + i), nextCut = C.offset + C.toBeat((Math.floor(bt * 2) + 1) / 2) * BEAT - 1e-4; fs.mkdirSync(d); for (let k = 0; k < SUB; k++) await shot(p, Math.min(nextCut, t + k / SUB * .5 / C.fps), path.join(d, k + '.jpg')); ff(['-i', path.join(d, '%d.jpg'), '-vf', `format=gbrp,tmix=frames=${SUB},select=eq(n\\,${SUB - 1})`, '-frames:v', '1', '-pix_fmt', 'rgb24', file]); fs.rmSync(d, { recursive: true }); } else await shot(p, t, file); } }));
+  await b.close(); const out = `render/resrvus-2027-fast-${f}.mp4`, au = arg('audio');
+  ff(['-framerate', String(C.fps), '-i', path.join(tmp, 'f%04d.png'), ...(au ? ['-ss', arg('start', '0'), '-i', path.resolve(au)] : []), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', ...(au ? ['-c:a', 'aac', '-b:a', '256k'] : ['-an']), '-t', String(n / C.fps), '-movflags', '+faststart', out]);
+  if (!process.argv.includes('--keep')) fs.rmSync(tmp, { recursive: true, force: true }); console.log('wrote', out);
+})();
